@@ -15,6 +15,7 @@ def group(page):
     if page in ("settings", "about", "gaps"): return "settings"
     if page in ("navigator", "check", "path", "apps"): return "plan"
     if page in ("allowances", "migrate", "mother", "disaster", "map", "home"): return page
+    if page in ("daily", "online", "money", "scam", "wages", "calm", "iron", "digital", "ask"): return page
     return "extra"
 where = collections.defaultdict(list)
 for page, chunks in d["pages"]:

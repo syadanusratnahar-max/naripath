@@ -3,7 +3,7 @@
    Voice recordings live in their own cache so app updates don't make people download them again;
    bundle file names change whenever their content changes.
    Only same-origin files are handled; NariPath makes no third-party requests. */
-const CACHE = "naripath-v11";
+const CACHE = "naripath-v12";
 const VOICE = "naripath-voice";
 const FONTS = [
   "hind-siliguri-bengali-400-normal", "hind-siliguri-bengali-500-normal", "hind-siliguri-bengali-600-normal", "hind-siliguri-bengali-700-normal",

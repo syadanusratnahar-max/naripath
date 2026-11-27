@@ -14,7 +14,7 @@ async def main():
         gds=await pg.evaluate("GUIDES.map(g=>'g-'+g.id)")
         les=await pg.evaluate("PS_LESSONS.map(l=>'period-'+l.id)")
         routes=["home","explore","learn","path","settings","about","gaps","navigator","check","allowances","apps","migrate","mother","disaster","map","district",
-                "period","period-check","period-group","period-cal"]+les+gds+res
+                "period","period-check","period-group","period-cal","daily","online","money","scam","wages","calm","iron","digital","ask"]+les+gds+res
         out=[]
         async def grab(name):
             ch=await pg.evaluate("speechChunks(readableText(document.getElementById('view')))")
@@ -22,6 +22,21 @@ async def main():
         for r in routes:
             await pg.goto(U+"#"+r); await pg.wait_for_timeout(120)
             await grab(r)
+            ez=await pg.evaluate("EZ.say.flatMap(t=>speechChunks(t))")
+            if ez: out.append([r,ez])
+            if r=="wages":
+                await pg.click("[data-wtab='mat']"); await pg.wait_for_timeout(80); await grab(r)
+                out.append([r,await pg.evaluate("EZ.say.flatMap(t=>speechChunks(t))")])
+            if r=="scam":
+                for seq in (["1","1","1","1"],["0","0","0","0"]):
+                    await pg.evaluate("S.scam={i:0,a:[]}; render()")
+                    for k,v in enumerate(seq):
+                        await pg.click(f"[data-scam='{v}']"); await pg.wait_for_timeout(40)
+                        await grab(r); out.append([r,await pg.evaluate("EZ.say.flatMap(t=>speechChunks(t))")])
+            if r=="mother":
+                for st in ["t1","t2","t3","b0","b1","b6"]:
+                    ch=await pg.evaluate(f"(()=>{{EZ.say=[]; const h=mbTips('{st}'); const d=document.createElement('div'); d.innerHTML=h; document.body.appendChild(d); const t=speechChunks(d.innerText); d.remove(); return t.concat(EZ.say.flatMap(x=>speechChunks(x)));}})()")
+                    out.append([r,ch])
             if r=="migrate":
                 for k in ["abroad","home"]:
                     await pg.click(f"[data-migtab='{k}']"); await pg.wait_for_timeout(80); await grab(r)
@@ -37,7 +52,7 @@ async def main():
           PS_Q.forEach(q=>o.push(...speechChunks(raw(q[0]))));
           TOUR.forEach(s=>o.push(...speechChunks(raw(s.t)+'।\\n'+raw(s.b))));
           ['শুভ রাত্রি','শুভ সকাল','শুভ দুপুর','শুভ বিকেল','শুভ সন্ধ্যা'].forEach(g=>o.push(g));
-          o.push(...speechChunks('আমি নারীপথের কণ্ঠ। আমি আপনাকে প্রতিটি পাতা পড়ে শোনাতে পারি।'));
+          o.push(...speechChunks('আমি নারীপথের কণ্ঠ। আমি আপনাকে প্রতিটি পাতা পড়ে শোনাতে পারি।'),'শ্বাস নিন','শ্বাস ছাড়ুন','খুব ভালো।');
           return o; }""")
         out.append(["_extra",extra])
         months=await pg.evaluate("[...Array(12)].map((_,m)=>new Date(2026,m,18).toLocaleDateString('bn-BD',{day:'numeric',month:'short',year:'numeric'}))")

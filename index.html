@@ -1049,6 +1049,99 @@ html[data-motion="reduce"] .tour-spot,html[data-motion="reduce"] .tour-bub{trans
 .voice-found.no{background:color-mix(in srgb,#ffbb3d 12%,var(--surface))}
 .voice-pick{margin-top:8px}
 .voice-how ol{padding-left:20px;line-height:1.6;margin:8px 0}
+
+/* =================== Everyday help: easy-use picture cards =================== */
+.pic{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:20px;flex:none;color:var(--pc);background:color-mix(in srgb,var(--pc) 13%,var(--surface))}
+.pic svg{width:44px;height:44px}
+.ez-hero{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin:4px 0 14px;padding:16px;border-radius:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--gc) 14%,var(--surface)),var(--surface));border:1.5px solid color-mix(in srgb,var(--gc) 25%,var(--line))}
+.ez-hero .pic{width:76px;height:76px;border-radius:24px;background:var(--surface)}
+.ez-hero .pic svg{width:52px;height:52px}
+.ez-hero h1{font-size:1.55rem;margin:0 0 4px;color:color-mix(in srgb,var(--gc) 75%,var(--text))}
+.ez-hero p{margin:0;font-size:1.02rem;line-height:1.55}
+.ez-h2{font-size:1.2rem;margin:0 0 10px}
+.ez-cards{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+.ez-card{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:14px;border-radius:22px;background:var(--surface);border:1.5px solid color-mix(in srgb,var(--gc) 22%,var(--line));box-shadow:var(--shadow)}
+.ez-pic{position:relative}
+.ez-n{position:absolute;top:-8px;left:-8px;width:28px;height:28px;border-radius:50%;background:var(--gc);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.95rem;box-shadow:0 0 0 3px var(--surface)}
+.ez-body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ez-t{font-size:1.12rem;line-height:1.4}
+html[lang="bn"] .ez-t{font-size:1.18rem}
+.ez-body p{margin:0;font-size:1rem;line-height:1.65}
+html[lang="bn"] .ez-body p{font-size:1.04rem;line-height:1.75}
+.ez-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;align-items:center}
+.ez-say{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:99px;border:1.5px solid color-mix(in srgb,var(--gc,var(--primary)) 40%,var(--line));background:var(--surface);color:color-mix(in srgb,var(--gc,var(--primary)) 80%,var(--text));font:inherit;font-weight:700;cursor:pointer}
+.ez-say svg{width:20px;height:20px}
+.ez-say.wide{width:100%;justify-content:center;margin-top:10px}
+.ez-call{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:8px 16px 8px 12px;border-radius:16px;background:#17703f;color:#fff;text-decoration:none;font-weight:700}
+.ez-call svg{width:24px;height:24px;fill:#fff;stroke:none}
+.ez-call span{display:flex;flex-direction:column;line-height:1.15}
+.ez-call b{font-size:1.18rem;letter-spacing:.02em}
+.ez-call small{font-weight:500;font-size:.8rem}
+.ez-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:14px;background:color-mix(in srgb,var(--gc,var(--primary)) 12%,var(--surface));color:color-mix(in srgb,var(--gc,var(--primary)) 85%,var(--text));font-weight:700;text-decoration:none}
+.ez-all{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;min-height:56px;margin:0 0 16px;border-radius:18px;border:0;background:var(--grad);color:#fff;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;box-shadow:0 12px 26px -14px rgba(90,63,209,.7)}
+.ez-all svg{width:24px;height:24px}
+.ez-bigbtn{display:grid;grid-template-columns:auto 1fr 20px;gap:12px;align-items:center;padding:14px;margin:0 0 14px;border-radius:22px;text-decoration:none;color:var(--text);background:color-mix(in srgb,var(--gc) 10%,var(--surface));border:2px solid color-mix(in srgb,var(--gc) 35%,var(--line))}
+.ez-bigbtn span{display:flex;flex-direction:column;gap:2px}.ez-bigbtn b{font-size:1.08rem}.ez-bigbtn small{color:var(--muted)}
+.ez-bigbtn .chev{width:20px;height:20px;color:var(--gc)}
+.ez-note{padding:10px 12px;border-radius:14px;background:color-mix(in srgb,#ffbb3d 12%,var(--surface));margin:12px 0}
+/* hub and home strip */
+.ez-hub{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ez-tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;border-radius:24px;text-decoration:none;color:var(--text);background:linear-gradient(160deg,color-mix(in srgb,var(--gc) 12%,var(--surface)),var(--surface) 70%);border:1.5px solid color-mix(in srgb,var(--gc) 25%,var(--line));min-height:150px}
+.ez-tile b{font-size:1.1rem;line-height:1.3}.ez-tile span{font-size:.88rem;color:var(--muted)}
+.ez-strip-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ez-mini{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--text);text-align:center;font-size:.86rem;font-weight:600;line-height:1.25;padding:6px 2px;border-radius:16px}
+.ez-mini .pic{width:58px;height:58px;border-radius:18px}.ez-mini .pic svg{width:40px;height:40px}
+.ez-mini:active .pic{transform:scale(.94)}
+.ez-banner .pic{width:84px;height:64px;border-radius:14px}
+.ez-banner{background:linear-gradient(120deg,color-mix(in srgb,var(--gc) 12%,var(--surface)),var(--surface));border-color:color-mix(in srgb,var(--gc) 30%,var(--line))}
+.ez-banner b{color:color-mix(in srgb,var(--gc) 80%,var(--text))!important}
+/* yes/no questions and verdict */
+.ez-q{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.ez-q>.pic{width:96px;height:96px;border-radius:30px}.ez-q>.pic svg{width:64px;height:64px}
+.ez-qt{font-size:1.3rem;line-height:1.55;margin:0;font-weight:700}
+.ez-yn{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.yn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:22px;border:2px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:1.2rem;cursor:pointer;min-height:120px}
+.yn.yes{border-color:#f3b0c8}.yn.no{border-color:#9fdcb6}
+.ez-verdict{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.ez-verdict>.pic{width:96px;height:96px;border-radius:50%}.ez-verdict>.pic svg{width:66px;height:66px}
+.ez-verdict.bad{border:2px solid #c42b3a;background:color-mix(in srgb,#c42b3a 6%,var(--surface))}
+.ez-verdict.ok{border:2px solid #1d7a45}
+.ez-verdict h2{font-size:1.4rem}
+.ez-why{text-align:left;padding-left:20px;line-height:1.6}
+/* wages */
+.w-tabs{margin-bottom:12px}
+.w-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;font-size:1rem}
+.w-tabs .pic{width:38px;height:38px;border-radius:12px}.w-tabs .pic svg{width:28px;height:28px}
+.w-card{display:flex;flex-direction:column;gap:14px}
+.w-in label{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}.w-in small{color:var(--muted)}
+.w-step{display:grid;grid-template-columns:56px 1fr 56px;gap:8px}
+.w-step button{border-radius:16px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font-size:1.6rem;font-weight:700;cursor:pointer;min-height:56px}
+.w-step input{font-size:1.5rem;text-align:center;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--text);min-height:56px;width:100%;font-variant-numeric:tabular-nums}
+.w-res{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;border-radius:20px;background:color-mix(in srgb,var(--gc) 10%,var(--surface));border:2px solid color-mix(in srgb,var(--gc) 35%,var(--line))}
+.w-res b{font-size:2rem;color:color-mix(in srgb,var(--gc) 80%,var(--text));font-variant-numeric:tabular-nums}
+.w-res.muted{color:var(--muted);font-size:.95rem}
+.w-warn{padding:12px;border-radius:14px;background:color-mix(in srgb,#ffbb3d 16%,var(--surface));margin:0}
+.w-yn{display:flex;flex-direction:column;gap:8px}
+/* breathing */
+.breath{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.br-wrap{position:relative;width:200px;height:200px;display:grid;place-items:center}
+.br-circle{position:absolute;inset:0;margin:auto;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gc) 45%,#fff),color-mix(in srgb,var(--gc) 20%,var(--surface)));box-shadow:0 0 0 12px color-mix(in srgb,var(--gc) 10%,transparent)}
+.br-circle.in{width:190px;height:190px;transition:width 4s ease-in-out,height 4s ease-in-out}
+.br-circle.out{width:110px;height:110px;transition:width 6s ease-in-out,height 6s ease-in-out}
+.br-label{position:relative;font-size:1.25rem;font-weight:800;margin:0;color:color-mix(in srgb,var(--gc) 70%,var(--text))}
+.br-btn{min-height:56px;min-width:220px;justify-content:center;font-size:1.05rem}
+html[data-motion="reduce"] .br-circle.in,html[data-motion="reduce"] .br-circle.out{transition:none}
+.ez-urgent{border:2px solid color-mix(in srgb,#c41f63 30%,var(--line))}
+.mb-tips{display:flex;flex-direction:column;gap:12px}
+.ez-grid2 .ez-cards{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:640px){ .ez-grid2 .ez-cards{grid-template-columns:1fr 1fr} .ez-strip-row{grid-template-columns:repeat(8,1fr)} .ez-hub{grid-template-columns:repeat(4,1fr)} }
+@media (min-width:960px){ .ez-cards:not(.num){display:grid;grid-template-columns:1fr 1fr} .ez-q,.ez-verdict,.w-card,.breath{max-width:720px;margin-left:auto;margin-right:auto} }
+:root[data-theme="dark"] .ez-hero .pic{background:#2a2046}
+:root[data-theme="dark"] .ez-call{background:#17703f}
+:root[data-theme="dark"] .ez-hero h1,:root[data-theme="dark"] .w-res b,:root[data-theme="dark"] .br-label{color:color-mix(in srgb,var(--gc) 45%,#fff)}
+:root[data-theme="dark"] .ez-say,:root[data-theme="dark"] .ez-link,:root[data-theme="dark"] .ez-banner b{color:color-mix(in srgb,var(--gc,var(--primary)) 40%,#fff)!important}
+:root[data-theme="dark"] .pic{color:color-mix(in srgb,var(--pc) 60%,#fff)}
+html[data-simple="on"] .ez-strip .section-head a{display:none}
 /*NEWCSS-END*/
 </style>
 </head>
@@ -2046,6 +2139,7 @@ const ICONS = {
   chev:'<path d="M9 6l6 6-6 6"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
   moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  callh:'<path d="M6.5 3.5l3 .5 1 4-2 1.5c1 2.4 2.6 4 5 5l1.5-2 4 1 .5 3c-.5 1.5-2 2.5-3.5 2.5C9.8 19 5 14.2 4 7.5 4 5.5 5 4 6.5 3.5z"/>',
   phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
   cal:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6"/>',
@@ -2181,6 +2275,7 @@ function viewHome(){
 
   ${continueCard()}
   ${servicesGrid()}
+  ${dailyStrip()}
   ${periodBanner()}
 
   <section class="section" aria-labelledby="nav-h">
@@ -2260,7 +2355,7 @@ function viewExplore(){
       </div>
       ${st?`<div class="chips"><button type="button" class="chip" aria-pressed="true" data-clearstage="1">${t("stageOn")}: ${L(st)} ✕</button></div>`:""}
     </div>
-    ${S.pillar===2?periodBanner():""}
+    ${S.pillar===2?periodBanner()+ezBanner("calm")+ezBanner("iron"):""}${S.pillar===4?ezBanner("online"):""}${S.pillar===5?ezBanner("money")+ezBanner("wages"):""}
     ${S.district && S.district!=="nationwide" && !LOCAL_COUNT[S.district] ? `<p class="note">${t("noLocal").replace("{d}",L(DISTRICTS[S.district]))}</p>`:""}
     <h2 class="res-count small muted" id="res-count">${num(list.length)}${S.lang==="bn"?"":" "}${t("results")}</h2>
     <div class="list">
@@ -2628,6 +2723,7 @@ function viewLearn(){
       <p class="muted small">${t("learnSub")}</p>
     </section>
     ${periodBanner()}
+    <a class="ps-banner ez-banner" href="#daily" style="--gc:#5056e6">${pic("hands","#5056e6")}<span><b>${tx("Everyday help","প্রতিদিনের সাহায্য")}</b><span>${tx("Online safety, money, wages, feeling better, food and more","অনলাইন নিরাপত্তা, টাকা, মজুরি, মন ভালো রাখা, খাবার ও আরও")}</span></span>${icon("chev","chev")}</a>
     <h2>${t("docsTitle")}</h2><p class="small muted">${t("docsSub")}</p>
     <div class="list">${GUIDES.filter(g=>g.kind==="doc").map(g=>`<a class="res guide-card" href="#g-${g.id}" ${pc(g.p)}>
         <div style="display:flex;gap:12px;align-items:flex-start"><span class="ico">${icon(g.icon)}</span>
@@ -3498,11 +3594,12 @@ function viewMother(){
     ${!m.mode?`<p class="small muted">${tx("Choose one to see your dates.","তারিখ দেখতে একটি বাছুন।")}</p>`:""}
   </section>
   ${preg}${baby}
+  ${(()=>{ let st=""; if(m.mode==="preg"&&due){ const w=40-Math.round(isoDiff(due,today)/7); st=w<14?"t1":w<28?"t2":"t3"; } else if(m.mode==="baby"&&dob){ const d=isoDiff(today,dob); st=d<28?"b0":d<183?"b1":d<366?"b6":""; } return st?mbTips(st):""; })()}
   ${careFinder()}
   <section class="section card flags">
     <h2>${tx("Go to a hospital at once if you have","এসব হলে সঙ্গে সঙ্গে হাসপাতালে যান")}</h2>
     <ul>${DANGER.map(d=>`<li>${L(d)}</li>`).join("")}</ul>
-    <p class="small muted">${tx("In an emergency call 999. For medical advice any time, call Shastho Batayon 16263.","জরুরি অবস্থায় ৯৯৯-এ কল করুন। যেকোনো সময় চিকিৎসা পরামর্শের জন্য স্বাস্থ্য বাতায়ন ১৬২৬৩-এ কল করুন।")}</p>
+    <p class="small muted">${tx("In an emergency call 999. Shastho Batayon 16263 has offered medical advice by phone; news in 2026 reported funding problems, so if it doesn't connect, go to a health centre.","জরুরি অবস্থায় ৯৯৯-এ কল করুন। স্বাস্থ্য বাতায়ন ১৬২৬৩ ফোনে চিকিৎসা পরামর্শ দিয়ে আসছে; ২০২৬ সালে অর্থায়ন সমস্যার খবর এসেছে, কল না গেলে স্বাস্থ্যকেন্দ্রে যান।")}</p>
     <div class="btn-row"><a class="btn ghost" href="${esc(mapsUrl("hospital near me"))}" target="_blank" rel="noopener noreferrer">${icon("pin")}${tx("Nearest hospital","নিকটতম হাসপাতাল")}</a><a class="btn ghost" href="tel:16263" target="_top">${tx("Call 16263","১৬২৬৩-এ কল")}</a></div>
   </section>
   <section class="section">
@@ -4359,6 +4456,7 @@ const TOUR=[
   {sel:"header .lang",t:K("Choose your language","ভাষা বেছে নিন"),b:K("Switch between Bangla and English here at any time.","যেকোনো সময় এখানে বাংলা বা ইংরেজি বেছে নিন।")},
   {sel:"#home-search",t:K("Search","খুঁজুন"),b:K("Type what you are looking for, like scholarship, clinic or legal aid.","যা খুঁজছেন তা লিখুন, যেমন বৃত্তি, ক্লিনিক বা আইনি সহায়তা।")},
   {sel:".svc",t:K("Useful tools","দরকারি টুল"),b:K("Allowances, mother and baby care, disaster help, the map, the period calendar and more. Tap any picture to open it.","ভাতা, মা ও শিশুর যত্ন, দুর্যোগে সহায়তা, মানচিত্র, পিরিয়ড ক্যালেন্ডার ও আরও অনেক কিছু। যেকোনো ছবিতে চাপ দিয়ে খুলুন।")},
+  {sel:".ez-strip",t:K("Everyday help","প্রতিদিনের সাহায্য"),b:K("Big pictures for daily problems: online safety, money, wages, feeling better, food. Tap one. Every page can be read aloud.","প্রতিদিনের সমস্যার জন্য বড় ছবি: অনলাইন নিরাপত্তা, টাকা, মজুরি, মন ভালো রাখা, খাবার। একটিতে চাপ দিন। প্রতিটি পাতা শুনেও নেওয়া যায়।")},
   {sel:".ps-banner[href='#period']",t:K("Period Shikkha","পিরিয়ড শিক্ষা"),b:K("Simple lessons about periods for girls, with pictures and listening. No name or dates needed.","কিশোরীদের জন্য মাসিক নিয়ে সহজ পাঠ, ছবি ও শোনার সুবিধাসহ। নাম বা তারিখ লাগে না।")},
   {sel:".sit-list",t:K("Start with what you need","আপনার প্রয়োজন দিয়ে শুরু করুন"),b:K("Tap the card that matches your situation. NariPath shows matching help and the next steps.","আপনার অবস্থার সাথে মেলে এমন কার্ডে চাপ দিন। নারীপথ উপযুক্ত সহায়তা ও পরের ধাপ দেখাবে।")},
   {sel:"#listen",t:K("Listen","শুনুন"),b:K("Press here to hear the page read aloud in Bangla. Press again to stop.","এখানে চাপ দিলে পাতাটি বাংলায় পড়ে শোনানো হবে। থামাতে আবার চাপুন।")},
@@ -4434,6 +4532,465 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Tab"){ const f=[...document.querySelectorAll("#tour .tour-bub button")]; if(!f.length) return; const i=f.indexOf(document.activeElement);
     if(e.shiftKey&&i<=0){ e.preventDefault(); f[f.length-1].focus(); } else if(!e.shiftKey&&i===f.length-1){ e.preventDefault(); f[0].focus(); } }
 });
+
+/* ================= Everyday help (প্রতিদিনের সাহায্য) =================
+   Built for women who read little: one idea per card, a big picture, a short line,
+   a Listen button on every card, big call buttons, and yes/no picture questions.
+   Nothing typed here is saved. Health and legal content is marked for review. */
+Object.assign(GSRC,{
+  e_online89:{en:"BSS (May 2026): nearly 89% of women social media users have faced online violence (BBS–UNFPA study)",bn:"বাসস (মে ২০২৬): সামাজিক মাধ্যম ব্যবহারকারী প্রায় ৮৯% নারী অনলাইন সহিংসতার শিকার (বিবিএস–ইউএনএফপিএ গবেষণা)",url:"https://www.bssnews.net/others/386344"},
+  e_pcsw2024:{en:"The Daily Star: PCSW got 60,000+ complaints in 2024; 41% information leaks, 18% hacking, 17% blackmail",bn:"দ্য ডেইলি স্টার: ২০২৪ সালে পিসিএসডব্লিউ ৬০,০০০+ অভিযোগ পায়; ৪১% তথ্য ফাঁস, ১৮% হ্যাকিং, ১৭% ব্ল্যাকমেইল",url:"https://www.thedailystar.net/opinion/news/defeating-digital-violence-against-women-requires-unified-front-4235041"},
+  e_legalOnline:{en:"Daily Observer (July 2026): steps for legal action against online harassment",bn:"ডেইলি অবজারভার (জুলাই ২০২৬): অনলাইন হয়রানির বিরুদ্ধে আইনি পদক্ষেপের ধাপ",url:"https://observerbd.com/news/583873"},
+  e_fbHacked:{en:"The Daily Star: recover a hacked Facebook account at facebook.com/hacked",bn:"দ্য ডেইলি স্টার: হ্যাক হওয়া ফেসবুক অ্যাকাউন্ট facebook.com/hacked থেকে উদ্ধার করুন",url:"https://www.thedailystar.net/node/3091406"},
+  e_fb2fa:{en:"The Daily Star: after recovery, change your password and turn on two-factor authentication",bn:"দ্য ডেইলি স্টার: উদ্ধারের পর পাসওয়ার্ড বদলান ও টু-ফ্যাক্টর চালু করুন",url:"https://thedailystar.net/node/3465291"},
+  e_stopncii:{en:"StopNCII.org: free tool; the photo never leaves your phone (adults 18+)",bn:"StopNCII.org: বিনামূল্যের টুল; ছবি আপনার ফোন থেকে কোথাও যায় না (১৮+ বয়সীদের জন্য)",url:"https://stopncii.org/"},
+  e_bkashFraud:{en:"bKash: types of fraud and how to stay safe",bn:"বিকাশ: প্রতারণার ধরন ও নিরাপদ থাকার উপায়",url:"https://www.bkash.com/en/help/avoid-fraud"},
+  e_bkashHelp:{en:"bKash helpline 16247, 24 hours",bn:"বিকাশ হেল্পলাইন ১৬২৪৭, ২৪ ঘণ্টা",url:"https://www.bkash.com/en/help/contact-us"},
+  e_mfsCalls:{en:"The Daily Star: bKash calls from 16247, Nagad from 16167; 'head office' never calls from an ordinary number",bn:"দ্য ডেইলি স্টার: বিকাশ কল করে ১৬২৪৭ থেকে, নগদ ১৬১৬৭ থেকে; সাধারণ নম্বর থেকে 'হেড অফিস' কল করে না",url:"https://tds-images.thedailystar.net/supplements/cashless-exchange/news/your-safety-guide-4064936"},
+  e_999pin:{en:"Police Headquarters: 999 never asks for a mobile banking PIN",bn:"পুলিশ সদর দপ্তর: ৯৯৯ কখনো মোবাইল ব্যাংকিংয়ের পিন চায় না",url:"https://www.tbsnews.net/bangladesh/police-request-all-not-share-mfs-bank-pin-numbers-1027811"},
+  e_findex:{en:"The Daily Star: 36% of women vs 65% of men use formal financial services (World Bank)",bn:"দ্য ডেইলি স্টার: আনুষ্ঠানিক আর্থিক সেবা পান ৩৬% নারী, পুরুষ ৬৫% (বিশ্বব্যাংক)",url:"https://www.thedailystar.net/next-step/news/elevating-women-entrepreneurs-how-digital-payments-facilitate-female-empowerment-bangladesh-3711786"},
+  e_ot108:{en:"Labour Act s.108: overtime is twice the ordinary rate of basic wage, dearness and ad hoc pay",bn:"শ্রম আইন ধারা ১০৮: ওভারটাইম মূল মজুরি, মহার্ঘ ও অ্যাডহক ভাতার সাধারণ হারের দ্বিগুণ",url:"https://mihcm.com/blog/working-hours-overtime-and-attendance-compliance-in-bangladesh"},
+  e_ot208:{en:"Standard practice: hourly rate = monthly basic ÷ 208 hours (8 hours × 26 days)",bn:"প্রচলিত নিয়ম: ঘণ্টার হার = মাসিক মূল মজুরি ÷ ২০৮ ঘণ্টা (৮ ঘণ্টা × ২৬ দিন)",url:"https://mihcm.com/resources/blog/payroll-for-the-ready-made-garment-industry-in-bangladesh-managing-complexity-at-scale/"},
+  e_mat120:{en:"The Daily Star (2026): maternity leave raised from 112 to 120 days in the Nov 2025 amendment",bn:"দ্য ডেইলি স্টার (২০২৬): নভেম্বর ২০২৫ সংশোধনে মাতৃত্বকালীন ছুটি ১১২ থেকে ১২০ দিন",url:"https://online-d11.thedailystar.net/supplements/international-womens-day-2026/news/confronting-gender-inequality-bangladeshs-labour-laws-4122936"},
+  e_mat6060:{en:"MiHCM: 120 days, structured as 60 days before and 60 days after delivery",bn:"এমআইএইচসিএম: ১২০ দিন, প্রসবের আগে ৬০ ও পরে ৬০ দিন",url:"https://mihcm.com/blog/the-bangladesh-labour-amendment-act-2026-what-changed-and-what-hr-must-do-now"},
+  e_matElig:{en:"Mahbub & Company: 6 months' service still required; benefit excluded with two or more surviving children",bn:"মাহবুব অ্যান্ড কোম্পানি: এখনো ৬ মাস চাকরি লাগে; দুই বা তার বেশি জীবিত সন্তান থাকলে ভাতা নেই",url:"https://mahbub-law.com/bangladesh-labour-law-amendment-2025-a-new-era-of-compliance-challenges-for-employers/"},
+  e_sromik:{en:"BLAST Sromik Jigyasha app: legal advice for workers, overtime and maternity calculators",bn:"ব্লাস্টের শ্রমিক জিজ্ঞাসা অ্যাপ: শ্রমিকদের আইনি পরামর্শ, ওভারটাইম ও মাতৃত্ব হিসাব",url:"https://blast.org.bd/resources/sromik-jigyasha"},
+  e_kpr:{en:"LifeLine International: Kaan Pete Roi 09612119911, 3pm–3am every day",bn:"লাইফলাইন ইন্টারন্যাশনাল: কান পেতে রই ০৯৬১২১১৯৯১১, প্রতিদিন বিকেল ৩টা–রাত ৩টা",url:"https://lifeline-international.com/?p=2624"},
+  e_mayaMH:{en:"TechCrunch: Maya users increasingly ask about mental health",bn:"টেকক্রাঞ্চ: মায়া অ্যাপে মানসিক স্বাস্থ্য নিয়ে প্রশ্ন বাড়ছে",url:"https://techcrunch.com/2021/02/08/bangladesh-based-maya-a-startup-focused-on-accessible-healthcare-raises-2-2-million-seed-round"},
+  e_maya:{en:"Maya: anonymous health, mental health and legal questions answered by experts",bn:"মায়া: স্বাস্থ্য, মানসিক স্বাস্থ্য ও আইনি প্রশ্নের উত্তর দেন বিশেষজ্ঞরা, নাম গোপন রেখে",url:"https://en.wikipedia.org/wiki/Mayalogy"},
+  e_anaemia:{en:"PLOS ONE (2024), southern Bangladesh: anaemia in 50% of pregnant women, 46% of breastfeeding mothers, 38% of girls",bn:"প্লস ওয়ান (২০২৪), দক্ষিণাঞ্চল: রক্তস্বল্পতা ৫০% গর্ভবতী, ৪৬% দুগ্ধদানকারী মা, ৩৮% কিশোরীর",url:"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11236138/"},
+  e_ironFood:{en:"NHS: iron-rich foods; avoid tea and coffee for an hour before or after meals; liver not in pregnancy",bn:"এনএইচএস: আয়রনসমৃদ্ধ খাবার; খাবারের এক ঘণ্টা আগে-পরে চা-কফি নয়; গর্ভাবস্থায় কলিজা নয়",url:"https://www.rnoh.nhs.uk/patients-and-visitors/patient-information-guides/iron-your-diet"},
+  e_vitC:{en:"NHS Blood and Transplant: vitamin C with meals helps the body absorb iron",bn:"এনএইচএস: খাবারের সাথে ভিটামিন সি আয়রন শোষণে সাহায্য করে",url:"https://hospital.blood.co.uk/patient-services/patient-blood-management/patient-information-leaflets/iron-in-your-diet/"},
+  e_wifa:{en:"UNICEF/Govt operational guideline: weekly iron-folic acid (WIFA) for adolescents at secondary schools",bn:"ইউনিসেফ/সরকারি নির্দেশিকা: মাধ্যমিক বিদ্যালয়ে কিশোরীদের সাপ্তাহিক আয়রন-ফলিক অ্যাসিড",url:"https://www.unicef.org/bangladesh/en/media/12466/file/Operational%20Guideline%20for%20Adolescents_english%20version_v7.pdf.pdf"},
+  e_whoIFA:{en:"WHO: daily iron and folic acid tablets during pregnancy",bn:"বিশ্ব স্বাস্থ্য সংস্থা: গর্ভাবস্থায় প্রতিদিন আয়রন ও ফলিক অ্যাসিড ট্যাবলেট",url:"https://who.int/tools/elena/interventions/daily-iron-pregnancy"},
+  e_whoNewborn:{en:"WHO: caring for a newborn (delay first bath 24 hours, keep warm, keep cord dry)",bn:"বিশ্ব স্বাস্থ্য সংস্থা: নবজাতকের যত্ন (প্রথম গোসল ২৪ ঘণ্টা পরে, গরম রাখা, নাড়ি শুকনো রাখা)",url:"https://www.who.int/tools/your-life-your-health/life-phase/newborns-and-children-under-5-years/caring-for-newborns"},
+  e_whoBF:{en:"WHO/UNICEF: breastfeed within 1 hour, only breast milk for 6 months, then foods with breastfeeding",bn:"বিশ্ব স্বাস্থ্য সংস্থা/ইউনিসেফ: ১ ঘণ্টার মধ্যে বুকের দুধ, ৬ মাস শুধু বুকের দুধ, তারপর খাবারের সাথে বুকের দুধ",url:"https://www.who.int/News-Room/Fact-Sheets/Detail/Infant-and-Young-Child-Feeding"},
+  e_aponjon:{en:"BMC (2019): mothers using Aponjon messages 6+ months were about 3 times as likely to have better care knowledge",bn:"বিএমসি (২০১৯): ৬ মাসের বেশি আপনজন বার্তা শোনা মায়েদের যত্নের জ্ঞান প্রায় ৩ গুণ বেশি",url:"https://bmcmedinformdecismak.biomedcentral.com/track/pdf/10.1186/s12911-019-0903-z"},
+  e_udc:{en:"The Business Standard: Union Digital Centres were set up to offer about 60 digital services",bn:"দ্য বিজনেস স্ট্যান্ডার্ড: ইউনিয়ন ডিজিটাল সেন্টার প্রায় ৬০ ধরনের ডিজিটাল সেবার জন্য",url:"https://www.tbsnews.net/node/960076"},
+  e_udc2:{en:"BSS (2025): a Rangpur UDC offers NID, passport, land record (porcha) and more at low cost",bn:"বাসস (২০২৫): রংপুরের একটি ইউডিসিতে কম খরচে এনআইডি, পাসপোর্ট, পর্চা ও আরও সেবা",url:"https://www.bssnews.net/district/293501"},
+  e_udcTrain:{en:"a2i: Digital Centres offer training for women and youth, with certificates",bn:"এটুআই: ডিজিটাল সেন্টারে নারী ও তরুণদের সনদসহ প্রশিক্ষণ",url:"https://a2i.gov.bd/?p=4356"}
+});
+
+/* ---- Pictograms: simple, friendly, 48×48, drawn in the card's colour ---- */
+const PIC={
+  call:'<path d="M15 9l6 1 2 8-4 3c2 5 5 8 10 10l3-4 8 2 1 6c-1 3-4 5-7 5C20 40 8 28 8 14c0-3 3-5 7-5z" fill="currentColor" fill-opacity=".18"/>',
+  shot:'<rect x="13" y="5" width="22" height="38" rx="4"/><path d="M8 18v-6h6M40 18v-6h-6M8 30v6h6M40 30v6h-6" stroke-width="3"/><circle cx="24" cy="24" r="5" fill="currentColor" fill-opacity=".25"/>',
+  noreply:'<path d="M8 10h32v20H22l-8 7v-7H8z" fill="currentColor" fill-opacity=".15"/><path d="M19 15l10 10M29 15L19 25" stroke-width="3.4"/>',
+  flag:'<path d="M12 42V7"/><path d="M12 8h22l-4 7 4 7H12" fill="currentColor" fill-opacity=".2"/>',
+  lock:'<rect x="10" y="21" width="28" height="21" rx="4" fill="currentColor" fill-opacity=".18"/><path d="M16 21v-6a8 8 0 0 1 16 0v6"/><circle cx="24" cy="31" r="3" fill="currentColor"/>',
+  shield:'<path d="M24 5l15 6v11c0 10-7 17-15 21C16 39 9 32 9 22V11z" fill="currentColor" fill-opacity=".16"/><path d="M17 24l5 5 9-10" stroke-width="3.4"/>',
+  police:'<path d="M24 5l14 5-2 6H12l-2-6z" fill="currentColor" fill-opacity=".25"/><circle cx="24" cy="25" r="8"/><path d="M10 43c2-7 8-10 14-10s12 3 14 10"/>',
+  law:'<path d="M24 7v34M12 41h24M10 13h28"/><path d="M10 13l-5 12h10zM38 13l-5 12h10z" fill="currentColor" fill-opacity=".2"/>',
+  eyeoff:'<path d="M5 24s7-12 19-12 19 12 19 12-7 12-19 12S5 24 5 24z" fill="currentColor" fill-opacity=".12"/><circle cx="24" cy="24" r="5"/><path d="M9 39L39 9" stroke-width="3.4"/>',
+  photo:'<rect x="7" y="10" width="34" height="28" rx="4" fill="currentColor" fill-opacity=".14"/><circle cx="17" cy="20" r="3.4"/><path d="M8 34l10-9 7 6 6-5 9 8"/>',
+  key:'<circle cx="16" cy="24" r="7" fill="currentColor" fill-opacity=".18"/><path d="M23 24h19M36 24v6M41 24v5"/>',
+  pin:'<rect x="9" y="6" width="30" height="36" rx="5" fill="currentColor" fill-opacity=".12"/><path d="M16 15h0M24 15h0M32 15h0M16 23h0M24 23h0M32 23h0M16 31h0M24 31h0M32 31h0" stroke-width="5"/>',
+  sms:'<path d="M7 10h34v22H20l-9 7v-7H7z" fill="currentColor" fill-opacity=".14"/><path d="M14 21h20" stroke-width="4" stroke-dasharray="3 3.4"/>',
+  gift:'<rect x="8" y="19" width="32" height="22" rx="2" fill="currentColor" fill-opacity=".16"/><path d="M6 13h36v6H6zM24 13v28"/><path d="M24 13c-4-7-12-6-10-1 1 2 6 1 10 1zM24 13c4-7 12-6 10-1-1 2-6 1-10 1z"/>',
+  blocked:'<rect x="6" y="13" width="30" height="22" rx="4" fill="currentColor" fill-opacity=".14"/><path d="M6 20h30"/><circle cx="36" cy="34" r="8" fill="#fff"/><path d="M31 39l10-10"/>',
+  ring:'<path d="M15 12l5 1 2 7-3 3c2 4 4 6 8 8l3-3 7 2 1 5c-1 3-3 4-6 4-13-1-22-10-23-23 0-3 2-4 6-4z" fill="currentColor" fill-opacity=".16"/><path d="M30 6c5 1 9 5 10 10M30 12c2 1 3 2 4 4"/>',
+  sendback:'<rect x="6" y="14" width="22" height="16" rx="3" fill="currentColor" fill-opacity=".16"/><path d="M42 34H22M28 28l-6 6 6 6"/><path d="M17 19v6M14 22h6"/>',
+  shop:'<path d="M6 18l4-10h28l4 10z" fill="currentColor" fill-opacity=".2"/><path d="M8 18v22h32V18M19 40V28h10v12"/>',
+  piggy:'<path d="M10 24c0-8 7-13 15-13 6 0 10 2 13 6h4v8l-4 2-2 6h-5v-3h-9v3h-5l-2-5c-3-1-5-2-5-4z" fill="currentColor" fill-opacity=".18"/><path d="M20 15h8"/><circle cx="33" cy="21" r="1.2" fill="currentColor"/>',
+  coins:'<ellipse cx="20" cy="14" rx="11" ry="5" fill="currentColor" fill-opacity=".2"/><path d="M9 14v8c0 3 5 5 11 5s11-2 11-5v-8M9 22v8c0 3 5 5 11 5"/><ellipse cx="30" cy="31" rx="10" ry="4.6"/><path d="M20 31v6c0 3 4 5 10 5s10-2 10-5v-6"/>',
+  clock:'<circle cx="24" cy="25" r="16" fill="currentColor" fill-opacity=".14"/><path d="M24 15v10l7 5"/><path d="M15 6l-6 5M33 6l6 5"/>',
+  baby:'<circle cx="24" cy="16" r="8" fill="currentColor" fill-opacity=".18"/><path d="M12 42c0-8 5-14 12-14s12 6 12 14"/><path d="M21 16h0M27 16h0" stroke-width="3.4"/><path d="M21 20q3 2 6 0"/>',
+  factory:'<path d="M6 42V22l10 6v-6l10 6v-6l10 6V8h6v34z" fill="currentColor" fill-opacity=".16"/><path d="M12 36h4M22 36h4M32 36h4"/>',
+  payslip:'<path d="M11 5h20l7 7v31H11z" fill="currentColor" fill-opacity=".12"/><path d="M31 5v7h7M17 20h14M17 27h14M17 34h8"/>',
+  breathe:'<circle cx="24" cy="24" r="17" fill="currentColor" fill-opacity=".1"/><circle cx="24" cy="24" r="10" fill="currentColor" fill-opacity=".2"/><path d="M24 7v4M24 37v4M7 24h4M37 24h4"/>',
+  talk:'<path d="M5 9h24v15H15l-6 6v-6H5z" fill="currentColor" fill-opacity=".16"/><path d="M33 17h10v15h-4v6l-6-6H19v-4"/>',
+  walk:'<circle cx="26" cy="8" r="4" fill="currentColor" fill-opacity=".3"/><path d="M24 15l-5 12 6 5 2 11M24 15l7 9 6 1M21 26l-7 4-3 12"/>',
+  moon:'<path d="M33 31A15 15 0 0 1 19 9a15 15 0 1 0 14 22z" fill="currentColor" fill-opacity=".2"/><path d="M36 9l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="currentColor"/>',
+  water:'<path d="M14 8h20l-3 34H17z" fill="currentColor" fill-opacity=".14"/><path d="M15 20h18"/>',
+  heart:'<path d="M24 41S7 30 7 18c0-6 5-10 10-10 4 0 6 2 7 5 1-3 3-5 7-5 5 0 10 4 10 10 0 12-17 23-17 23z" fill="currentColor" fill-opacity=".2"/>',
+  lentil:'<path d="M6 22h36c0 10-8 18-18 18S6 32 6 22z" fill="currentColor" fill-opacity=".2"/><circle cx="16" cy="18" r="2" fill="currentColor"/><circle cx="23" cy="16" r="2" fill="currentColor"/><circle cx="30" cy="18" r="2" fill="currentColor"/><circle cx="26" cy="20" r="2" fill="currentColor"/>',
+  greens:'<path d="M24 42V20"/><path d="M24 24C14 24 8 16 9 7c9 0 15 6 15 17zM24 28c10 0 16-8 15-17-9 0-15 6-15 17z" fill="currentColor" fill-opacity=".22"/>',
+  fish:'<path d="M6 24c7-9 20-11 30 0-10 11-23 9-30 0z" fill="currentColor" fill-opacity=".2"/><path d="M36 24l7-7v14z"/><circle cx="14" cy="22" r="1.6" fill="currentColor"/>',
+  egg:'<path d="M24 6c8 0 14 13 14 22a14 14 0 0 1-28 0c0-9 6-22 14-22z" fill="currentColor" fill-opacity=".14"/>',
+  lemon:'<ellipse cx="24" cy="26" rx="15" ry="12" fill="currentColor" fill-opacity=".2"/><path d="M24 14c0-4 3-7 7-8"/><path d="M14 26h20M24 16v20" opacity=".5"/>',
+  tea:'<path d="M9 16h24v12a10 10 0 0 1-10 10h-4A10 10 0 0 1 9 28z" fill="currentColor" fill-opacity=".16"/><path d="M33 19h3a5 5 0 0 1 0 10h-3"/><path d="M6 6l36 36" stroke-width="3.4"/>',
+  pill:'<rect x="6" y="17" width="36" height="14" rx="7" fill="currentColor" fill-opacity=".14" transform="rotate(-35 24 24)"/><path d="M18 33l12-18" transform="rotate(0)"/>',
+  tired:'<circle cx="24" cy="24" r="17" fill="currentColor" fill-opacity=".12"/><path d="M15 21q3 2 6 0M27 21q3 2 6 0M18 32q6-3 12 0"/><path d="M36 8h5l-5 5h5" stroke-width="2"/>',
+  clinic:'<path d="M7 42V18L24 7l17 11v24z" fill="currentColor" fill-opacity=".14"/><path d="M24 20v12M18 26h12" stroke-width="3.4"/>',
+  udc:'<path d="M6 42V16l18-9 18 9v26z" fill="currentColor" fill-opacity=".12"/><rect x="14" y="21" width="20" height="13" rx="2"/><path d="M20 38h8"/>',
+  idcard:'<rect x="5" y="11" width="38" height="26" rx="4" fill="currentColor" fill-opacity=".14"/><circle cx="16" cy="22" r="4"/><path d="M10 31c1-3 3-4 6-4s5 1 6 4M27 19h11M27 25h11M27 31h7"/>',
+  cert:'<path d="M9 6h30v28H9z" fill="currentColor" fill-opacity=".12"/><path d="M15 14h18M15 20h18M15 26h10"/><circle cx="33" cy="35" r="6"/><path d="M30 40l-2 6 5-3 5 3-2-6"/>',
+  land:'<path d="M5 34l12-6 12 6 14-7v15H5z" fill="currentColor" fill-opacity=".2"/><path d="M24 8v14M24 8l9 4-9 4" fill="currentColor" fill-opacity=".3"/>',
+  bolt:'<path d="M26 4L10 27h12l-4 17 20-25H26z" fill="currentColor" fill-opacity=".22"/>',
+  passport:'<rect x="11" y="5" width="26" height="38" rx="3" fill="currentColor" fill-opacity=".14"/><circle cx="24" cy="20" r="6"/><path d="M18 20h12M24 14c-3 4-3 8 0 12M24 14c3 4 3 8 0 12M17 34h14"/>',
+  laptop:'<rect x="9" y="10" width="30" height="20" rx="2" fill="currentColor" fill-opacity=".14"/><path d="M4 36h40l-3-6H7z"/>',
+  ask:'<path d="M7 9h34v24H21l-9 7v-7H7z" fill="currentColor" fill-opacity=".14"/><path d="M20 17c0-3 2-5 4.5-5s4.5 2 4.5 4.5c0 3-4 3-4 6.5M24.6 27v.5" stroke-width="3"/>',
+  check:'<circle cx="24" cy="24" r="18" fill="currentColor" fill-opacity=".16"/><path d="M15 25l6 6 12-13" stroke-width="3.6"/>',
+  cross:'<circle cx="24" cy="24" r="18" fill="currentColor" fill-opacity=".16"/><path d="M17 17l14 14M31 17L17 31" stroke-width="3.6"/>',
+  mother:'<circle cx="20" cy="11" r="5" fill="currentColor" fill-opacity=".25"/><path d="M12 43l3-17c1-5 4-8 8-8 5 0 7 4 7 8"/><circle cx="31" cy="30" r="5" fill="currentColor" fill-opacity=".2"/><path d="M22 34c3 3 6 4 9 1"/>',
+  bag:'<path d="M9 17h30l-3 25H12z" fill="currentColor" fill-opacity=".16"/><path d="M17 17v-4a7 7 0 0 1 14 0v4"/>',
+  hands:'<path d="M8 30c4-3 9-3 13 0l4 3c2 1 2 4-1 4h-7M8 30v10h20l12-7c2-1 1-5-2-4l-8 3"/><path d="M27 8c3-3 8 0 6 4-1 3-6 6-6 6s-5-3-6-6c-2-4 3-7 6-4z" fill="currentColor" fill-opacity=".25"/>',
+  warm:'<path d="M12 40c0-9 5-15 12-15s12 6 12 15z" fill="currentColor" fill-opacity=".18"/><circle cx="24" cy="16" r="7"/><path d="M17 13c2-5 12-5 14 0" stroke-width="3.2"/>'
+};
+function pic(n,c){ return `<span class="pic" style="--pc:${c||"var(--primary)"}" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${PIC[n]||""}</svg></span>`; }
+
+/* Texts a card's Listen button reads; rebuilt with every page */
+const EZ={say:[]};
+function ezSay(t){ EZ.say.push(t); return EZ.say.length-1; }
+function ezSayBtn(text,cls){ return `<button type="button" class="ez-say ${cls||""}" data-ezsay="${ezSay(text)}">${icon("speaker")}<span>${tx("Listen","শুনুন")}</span></button>`; }
+function ezCall(n,label){ return `<a class="ez-call" href="tel:${esc(n)}" target="_top">${icon("callh")}<span><b>${bnNum(n)}</b>${label?`<small>${label}</small>`:""}</span></a>`; }
+function ezLink(url,label){ return url.startsWith("#")?`<a class="ez-link" href="${esc(url)}">${label} →</a>`:`<a class="ez-link" href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`; }
+/* One picture card: s = {p, t, b, call:[n,label], link:[url,label]} */
+function ezCard(s,c,i){
+  const text=raw(s.t)+(s.b?"।\n"+raw(s.b):"");
+  return `<li class="ez-card" style="--gc:${c}">
+    <div class="ez-pic">${i!=null?`<span class="ez-n">${num(i+1)}</span>`:""}${pic(s.p,c)}</div>
+    <div class="ez-body"><b class="ez-t">${L(s.t)}</b>${s.b?`<p>${L(s.b)}</p>`:""}
+      <div class="ez-act">${ezSayBtn(text)}${s.call?ezCall(s.call[0],L(s.call[1])):""}${s.link?ezLink(s.link[0],L(s.link[1])):""}</div></div></li>`;
+}
+function ezCards(list,c,numbered){ return `<ol class="ez-cards ${numbered?"num":""}">${list.map((s,i)=>ezCard(s,c,numbered?i:null)).join("")}</ol>`; }
+function ezHero(p,c,title,sub){
+  return `<section class="ez-hero" style="--gc:${c}">${pic(p,c)}<div><h1>${L(title)}</h1><p>${L(sub)}</p></div></section>`;
+}
+function ezListenAll(list){ return `<button type="button" class="ez-all" data-ezsay="${ezSay(list.map(s=>raw(s.t)+(s.b?"।\n"+raw(s.b):"")).join("।\n"))}">${icon("speaker")}<span>${tx("Listen to everything on this page","পুরো পাতাটি শুনুন")}</span></button>`; }
+function ezReview(kind){
+  return `<p class="ez-note small">${kind==="law"?tx("General information about the law, not legal advice. Laws change: confirm with BLAST, a union or your employer.","আইন নিয়ে সাধারণ তথ্য, আইনি পরামর্শ নয়। আইন বদলায়: ব্লাস্ট, ইউনিয়ন বা মালিকপক্ষের কাছে নিশ্চিত হোন।")
+    :tx("General health information, waiting for review by a qualified health professional. Not medical advice.","সাধারণ স্বাস্থ্য তথ্য, যোগ্য স্বাস্থ্য পেশাজীবীর পর্যালোচনার অপেক্ষায়। এটি চিকিৎসা পরামর্শ নয়।")}</p>`;
+}
+
+/* ---- The hub ---- */
+const EZ_TOOLS=[
+  {r:"online",p:"shield",c:"#5056e6",t:K("Online safety","অনলাইনে নিরাপদ"),s:K("Facebook, photos, blackmail","ফেসবুক, ছবি, ব্ল্যাকমেইল")},
+  {r:"money",p:"piggy",c:"#0b8a6a",t:K("Money safety","টাকা নিরাপদ"),s:K("bKash, Nagad, saving","বিকাশ, নগদ, সঞ্চয়")},
+  {r:"scam",p:"ring",c:"#c2410c",t:K("Is it a scam?","প্রতারণা কিনা?"),s:K("Check a call in 1 minute","১ মিনিটে কল যাচাই")},
+  {r:"wages",p:"factory",c:"#8f45d6",t:K("Wages and leave","মজুরি ও ছুটি"),s:K("Overtime, maternity pay","ওভারটাইম, মাতৃত্ব ভাতা")},
+  {r:"calm",p:"breathe",c:"#2378d1",t:K("Feel better","মন ভালো রাখা"),s:K("Breathe, talk to someone","শ্বাস নিন, কথা বলুন")},
+  {r:"iron",p:"greens",c:"#1d7a45",t:K("Blood and food","রক্ত ও খাবার"),s:K("Iron, tiredness","আয়রন, দুর্বলতা")},
+  {r:"digital",p:"udc",c:"#b45309",t:K("Digital centre","ডিজিটাল সেন্টার"),s:K("Services near you","কাছের সেবা")},
+  {r:"ask",p:"ask",c:"#c41f63",t:K("Ask an expert","বিশেষজ্ঞকে জিজ্ঞাসা"),s:K("Free, without your name","বিনামূল্যে, নাম ছাড়া")}
+];
+function dailyStrip(){
+  return `<section class="section ez-strip" aria-labelledby="ez-strip-h">
+    <div class="section-head"><h2 id="ez-strip-h">${tx("Everyday help","প্রতিদিনের সাহায্য")}</h2><a class="small" href="#daily">${tx("See all","সব দেখুন")}</a></div>
+    <div class="ez-strip-row">${EZ_TOOLS.map(x=>`<a class="ez-mini" href="#${x.r}" style="--gc:${x.c}">${pic(x.p,x.c)}<span>${L(x.t)}</span></a>`).join("")}</div>
+  </section>`;
+}
+function viewDaily(){
+  EZ.say=[];
+  return `${backLink("#home",t("back"))}
+  <section class="section"><h1>${tx("Everyday help","প্রতিদিনের সাহায্য")}</h1><p class="small muted">${tx("Tap a picture. Every page can be read aloud.","একটি ছবিতে চাপ দিন। প্রতিটি পাতা শুনেও নেওয়া যায়।")}</p>
+  ${ezSayBtn(EZ_TOOLS.map(x=>raw(x.t)+"। "+raw(x.s)).join("।\n"),"wide")}</section>
+  <div class="ez-hub">${EZ_TOOLS.map(x=>`<a class="ez-tile" href="#${x.r}" style="--gc:${x.c}">${pic(x.p,x.c)}<b>${L(x.t)}</b><span>${L(x.s)}</span></a>`).join("")}</div>`;
+}
+
+/* ---- 1. Online safety ---- */
+const EZ_ONLINE_HELP=[
+  {p:"noreply",t:K("Don't reply. Don't pay.","উত্তর দেবেন না। টাকা দেবেন না।"),b:K("If someone threatens you, do not send money or more photos. Paying usually brings more threats. It is not your fault.","কেউ হুমকি দিলে টাকা বা আর কোনো ছবি পাঠাবেন না। টাকা দিলে সাধারণত হুমকি আরও বাড়ে। এতে আপনার কোনো দোষ নেই।")},
+  {p:"shot",t:K("Save proof","প্রমাণ রাখুন"),b:K("Take screenshots of the messages, the profile and the date. Copy the profile link. Keep them safe.","মেসেজ, প্রোফাইল ও তারিখের স্ক্রিনশট নিন। প্রোফাইলের লিংক কপি করুন। এগুলো যত্ন করে রাখুন।")},
+  {p:"flag",t:K("Report it on Facebook","ফেসবুকে রিপোর্ট করুন"),b:K("Open the post or profile, tap the three dots, then Report. Then block the person.","পোস্ট বা প্রোফাইল খুলে তিন ডট চাপুন, তারপর রিপোর্ট। এরপর মানুষটিকে ব্লক করুন।")},
+  {p:"police",t:K("Call the women's cyber police","নারীদের সাইবার পুলিশে কল করুন"),b:K("Police Cyber Support for Women. All the officers are women. They keep your information private.","পুলিশ সাইবার সাপোর্ট ফর উইমেন। সব কর্মকর্তা নারী। তারা আপনার তথ্য গোপন রাখে।"),call:["01320000888",K("Police Cyber Support for Women","পুলিশ সাইবার সাপোর্ট ফর উইমেন")]},
+  {p:"photo",t:K("Someone threatens to share your private photo?","কেউ আপনার ব্যক্তিগত ছবি ছড়ানোর হুমকি দিচ্ছে?"),b:K("If you are 18 or older, StopNCII.org can block it on Facebook, Instagram and TikTok. The photo stays on your phone.","আপনার বয়স ১৮ বা তার বেশি হলে StopNCII.org ফেসবুক, ইনস্টাগ্রাম ও টিকটকে ছবিটি আটকাতে পারে। ছবি আপনার ফোনেই থাকে।"),link:["https://stopncii.org/",K("Open StopNCII","StopNCII খুলুন")]},
+  {p:"law",t:K("You can file a case","আপনি মামলা করতে পারেন"),b:K("Online harassment and sharing private photos are crimes. Free legal help is available.","অনলাইন হয়রানি ও ব্যক্তিগত ছবি ছড়ানো অপরাধ। বিনামূল্যে আইনি সহায়তা পাওয়া যায়।"),call:["16699",K("Government legal aid","সরকারি আইনি সহায়তা")]},
+  {p:"call",t:K("In danger right now?","এখনই বিপদে আছেন?"),b:K("Call 999. It is free.","৯৯৯-এ কল করুন। এটি বিনামূল্যে।"),call:["999",K("Emergency","জরুরি সেবা")]}
+];
+const EZ_ONLINE_PROTECT=[
+  {p:"key",t:K("Use a strong password","শক্ত পাসওয়ার্ড দিন"),b:K("Not your name, phone number or birthday. Use a different one for Facebook and email.","নিজের নাম, ফোন নম্বর বা জন্মদিন নয়। ফেসবুক ও ইমেইলে আলাদা পাসওয়ার্ড দিন।")},
+  {p:"lock",t:K("Turn on two-step login","দুই ধাপে লগইন চালু করুন"),b:K("Facebook settings, then Password and security, then Two-factor authentication. Strangers can't get in even with your password.","ফেসবুক সেটিংস, তারপর পাসওয়ার্ড ও নিরাপত্তা, তারপর টু-ফ্যাক্টর অথেনটিকেশন। পাসওয়ার্ড জানলেও অপরিচিত কেউ ঢুকতে পারবে না।")},
+  {p:"sms",t:K("Never share a code","কোনো কোড কাউকে দেবেন না"),b:K("Facebook, Google and bKash never ask for the code sent to your phone.","ফেসবুক, গুগল বা বিকাশ কখনো আপনার ফোনে আসা কোড চায় না।")},
+  {p:"eyeoff",t:K("Keep your profile private","প্রোফাইল গোপন রাখুন"),b:K("Show photos and your phone number to friends only. Don't accept requests from people you don't know.","ছবি ও ফোন নম্বর শুধু বন্ধুদের দেখান। অচেনা মানুষের রিকোয়েস্ট গ্রহণ করবেন না।")},
+  {p:"blocked",t:K("Account hacked?","অ্যাকাউন্ট হ্যাক হয়েছে?"),b:K("Go to facebook.com/hacked from a phone you used before. Then change your password and turn on two-step login.","আগে ব্যবহার করা ফোন থেকে facebook.com/hacked এ যান। তারপর পাসওয়ার্ড বদলে দুই ধাপের লগইন চালু করুন।"),link:["https://www.facebook.com/hacked",K("facebook.com/hacked","facebook.com/hacked")]}
+];
+function viewOnline(){
+  EZ.say=[]; const c="#5056e6";
+  return `${backLink("#daily",tx("Everyday help","প্রতিদিনের সাহায্য"))}
+  ${ezHero("shield",c,K("Online safety","অনলাইনে নিরাপদ থাকুন"),K("What to do if someone harasses, hacks or blackmails you online.","অনলাইনে কেউ হয়রানি, হ্যাক বা ব্ল্যাকমেইল করলে কী করবেন।"))}
+  ${ezListenAll(EZ_ONLINE_HELP)}
+  <section class="section"><h2 class="ez-h2">${tx("Someone is bothering you online","অনলাইনে কেউ বিরক্ত করছে")}</h2>${ezCards(EZ_ONLINE_HELP,c,true)}</section>
+  <section class="section"><h2 class="ez-h2">${tx("Stay safe before it happens","আগে থেকেই নিরাপদ থাকুন")}</h2>${ezCards(EZ_ONLINE_PROTECT,"#0b8a6a")}</section>
+  <section class="section card small"><p>${tx("You are not alone: nearly 9 in 10 women on social media in Bangladesh have faced online violence.","আপনি একা নন: বাংলাদেশে সামাজিক মাধ্যম ব্যবহারকারী প্রায় ১০ জনে ৯ জন নারী অনলাইন সহিংসতার শিকার হয়েছেন।")}</p>
+    ${srcList(["e_online89","e_pcsw2024","e_legalOnline","e_fbHacked","e_fb2fa","e_stopncii"])}</section>`;
+}
+
+/* ---- 2. Money safety ---- */
+const EZ_MONEY=[
+  {p:"pin",t:K("Never tell anyone your PIN or code","পিন বা কোড কাউকে বলবেন না"),b:K("Not to an agent, not to a caller, not even to someone who says they are from bKash, Nagad or the police.","এজেন্ট, ফোনকারী, এমনকি বিকাশ, নগদ বা পুলিশ পরিচয় দেওয়া কাউকেও না।")},
+  {p:"ring",t:K("Don't type your PIN during a call","কল চলাকালীন পিন টাইপ করবেন না"),b:K("If a caller scares you or promises money, hang up.","ফোনকারী ভয় দেখালে বা টাকার লোভ দেখালে কল কেটে দিন।")},
+  {p:"shop",t:K("Cash out at the agent the right way","এজেন্টের কাছে সঠিকভাবে ক্যাশ আউট করুন"),b:K("Use Cash Out yourself. Don't use Send Money to an agent's personal number, and don't hand over your phone with the PIN.","নিজে ক্যাশ আউট করুন। এজেন্টের ব্যক্তিগত নম্বরে সেন্ড মানি করবেন না, পিনসহ ফোন হাতে দেবেন না।")},
+  {p:"blocked",t:K("Lost your phone?","ফোন হারিয়েছেন?"),b:K("Call bKash at once from another phone so they can lock your account.","অন্য ফোন থেকে সঙ্গে সঙ্গে বিকাশে কল করুন, যাতে তারা অ্যাকাউন্ট বন্ধ রাখতে পারে।"),call:["16247",K("bKash helpline, 24 hours","বিকাশ হেল্পলাইন, ২৪ ঘণ্টা")]},
+  {p:"call",t:K("Real calls come from these numbers only","আসল কল শুধু এই নম্বর থেকে আসে"),b:K("bKash 16247, Nagad 16167. A call from an ordinary mobile number saying it is the head office is a scam.","বিকাশ ১৬২৪৭, নগদ ১৬১৬৭। সাধারণ মোবাইল নম্বর থেকে হেড অফিস বলে কল এলে সেটা প্রতারণা।"),call:["16167",K("Nagad helpline","নগদ হেল্পলাইন")]}
+];
+const EZ_SAVE=[
+  {p:"piggy",t:K("Save a little, every week","প্রতি সপ্তাহে অল্প অল্প জমান"),b:K("Even 50 or 100 taka a week adds up. Put it aside on the day you get money.","সপ্তাহে ৫০ বা ১০০ টাকাও জমতে জমতে বড় হয়। যেদিন টাকা পান, সেদিনই আলাদা করে রাখুন।")},
+  {p:"idcard",t:K("Keep an account in your own name","নিজের নামে অ্যাকাউন্ট রাখুন"),b:K("Open bKash, Nagad or a bank account with your own NID and SIM. Then the money is yours to control.","নিজের এনআইডি ও সিম দিয়ে বিকাশ, নগদ বা ব্যাংক অ্যাকাউন্ট খুলুন। তাহলে টাকা আপনার নিয়ন্ত্রণে থাকে।")},
+  {p:"coins",t:K("A savings scheme (DPS)","সঞ্চয় স্কিম (ডিপিএস)"),b:K("Banks and mobile wallets offer monthly savings schemes. Ask how much you get back, and what happens if you stop early.","ব্যাংক ও মোবাইল ওয়ালেটে মাসিক সঞ্চয় স্কিম আছে। শেষে কত পাবেন আর মাঝপথে বন্ধ করলে কী হবে, জেনে নিন।")},
+  {p:"payslip",t:K("Government allowances","সরকারি ভাতা"),b:K("See which allowances you could apply for, and where.","কোন কোন ভাতার জন্য আবেদন করতে পারেন আর কোথায়, দেখুন।"),link:["#allowances",K("Allowances","ভাতা")]}
+];
+function viewMoney(){
+  EZ.say=[]; const c="#0b8a6a";
+  const cards=ezCards(EZ_SAVE,"#b45309");
+  return `${backLink("#daily",tx("Everyday help","প্রতিদিনের সাহায্য"))}
+  ${ezHero("piggy",c,K("Money safety","টাকা নিরাপদ রাখুন"),K("Keep your bKash or Nagad money safe, and save a little.","বিকাশ বা নগদের টাকা নিরাপদ রাখুন, অল্প করে জমান।"))}
+  <a class="ez-bigbtn" href="#scam" style="--gc:#c2410c">${pic("ring","#c2410c")}<span><b>${tx("Got a strange call or message?","অদ্ভুত কল বা মেসেজ পেয়েছেন?")}</b><small>${tx("Check if it is a scam: 4 quick questions","প্রতারণা কিনা দেখুন: ৪টি ছোট প্রশ্ন")}</small></span>${icon("chev","chev")}</a>
+  ${ezListenAll(EZ_MONEY)}
+  <section class="section"><h2 class="ez-h2">${tx("Golden rules","সোনালি নিয়ম")}</h2>${ezCards(EZ_MONEY,c)}</section>
+  <section class="section"><h2 class="ez-h2">${tx("Saving","সঞ্চয়")}</h2>${cards}</section>
+  <section class="section card small"><p>${tx("Only about 1 in 3 women in Bangladesh use formal financial services, compared with about 2 in 3 men.","বাংলাদেশে প্রায় ৩ জনে ১ জন নারী আনুষ্ঠানিক আর্থিক সেবা ব্যবহার করেন, পুরুষদের ক্ষেত্রে প্রায় ৩ জনে ২ জন।")}</p>
+    ${srcList(["e_bkashFraud","e_bkashHelp","e_mfsCalls","e_999pin","e_findex"])}</section>`;
+}
+
+/* ---- 3. Scam check: yes/no picture questions ---- */
+const EZ_SCAM_Q=[
+  {p:"pin",q:K("Did they ask for your PIN, or a code sent to your phone?","তারা কি আপনার পিন বা ফোনে আসা কোড চেয়েছে?"),why:K("No real company or police officer ever asks for your PIN or code.","কোনো আসল প্রতিষ্ঠান বা পুলিশ কখনো পিন বা কোড চায় না।")},
+  {p:"blocked",q:K("Did they say your account is blocked or will be closed?","তারা কি বলেছে আপনার অ্যাকাউন্ট বন্ধ হয়ে গেছে বা যাবে?"),why:K("This is the most common trick to scare you.","ভয় দেখানোর এটাই সবচেয়ে প্রচলিত কৌশল।")},
+  {p:"gift",q:K("Did they say you won a prize, lottery or an allowance?","তারা কি বলেছে আপনি পুরস্কার, লটারি বা ভাতা পেয়েছেন?"),why:K("Prizes you never entered, and allowances by phone call, are scams. Real allowances come through the government office.","যে লটারিতে অংশ নেননি তার পুরস্কার, আর ফোনে ভাতার খবর, প্রতারণা। আসল ভাতা সরকারি অফিসের মাধ্যমে আসে।")},
+  {p:"sendback",q:K("Did they say they sent money by mistake and ask you to send it back?","তারা কি বলেছে ভুল করে টাকা পাঠিয়েছে, আর ফেরত চাইছে?"),why:K("Check your balance in the app yourself. Often no money came. Don't send anything; call the helpline.","অ্যাপে নিজে ব্যালেন্স দেখুন। প্রায়ই কোনো টাকা আসেনি। কিছু পাঠাবেন না; হেল্পলাইনে কল করুন।")}
+];
+S.scam={i:0,a:[]};
+function viewScam(){
+  EZ.say=[]; const st=S.scam, n=EZ_SCAM_Q.length;
+  const head=`${backLink("#money",tx("Money safety","টাকা নিরাপদ"))}${ezHero("ring","#c2410c",K("Is it a scam?","এটা কি প্রতারণা?"),K("Answer with a tap. Nothing is saved.","চাপ দিয়ে উত্তর দিন। কিছুই সংরক্ষণ হয় না।"))}`;
+  if(st.i<n){
+    const q=EZ_SCAM_Q[st.i];
+    return `${head}<section class="section card ez-q" style="--gc:#c2410c">
+      <span class="small muted">${tx(`Question ${st.i+1} of ${n}`,`${num(n)}টির মধ্যে ${num(st.i+1)} নম্বর প্রশ্ন`)}</span>
+      ${pic(q.p,"#c2410c")}<p class="ez-qt" tabindex="-1">${L(q.q)}</p>${ezSayBtn(raw(q.q))}
+      <div class="ez-yn"><button type="button" class="yn yes" data-scam="1">${pic("check","#c41f63")}<b>${tx("Yes","হ্যাঁ")}</b></button><button type="button" class="yn no" data-scam="0">${pic("cross","#1d7a45")}<b>${tx("No","না")}</b></button></div>
+    </section>`;
+  }
+  const yes=st.a.map((x,i)=>x?i:-1).filter(i=>i>=0);
+  const verdict=yes.length?tx("This is very likely a scam","এটি প্রায় নিশ্চিতভাবে প্রতারণা"):tx("No common scam signs","প্রতারণার সাধারণ লক্ষণ নেই");
+  const vb=yes.length?tx("Hang up. Don't share any code. Don't send money. Call the official helpline to check.","কল কেটে দিন। কোনো কোড দেবেন না। টাকা পাঠাবেন না। যাচাই করতে অফিসিয়াল হেল্পলাইনে কল করুন।")
+    :tx("Still, never share your PIN or code. If you are unsure, call the official helpline.","তবুও কখনো পিন বা কোড দেবেন না। নিশ্চিত না হলে অফিসিয়াল হেল্পলাইনে কল করুন।");
+  return `${head}<section class="section card ez-verdict ${yes.length?"bad":"ok"}">
+    ${pic(yes.length?"cross":"check",yes.length?"#c42b3a":"#1d7a45")}<h2 tabindex="-1">${verdict}</h2><p>${vb}</p>${ezSayBtn(verdict+"।\n"+vb+(yes.length?"।\n"+yes.map(i=>raw(EZ_SCAM_Q[i].why)).join("।\n"):""))}
+    ${yes.length?`<ul class="ez-why">${yes.map(i=>`<li>${L(EZ_SCAM_Q[i].why)}</li>`).join("")}</ul>`:""}
+    <div class="ez-act">${ezCall("16247",tx("bKash","বিকাশ"))}${ezCall("16167",tx("Nagad","নগদ"))}${ezCall("999",tx("Police","পুলিশ"))}</div>
+    <div class="btn-row"><button type="button" class="btn ghost" data-scam="again">${tx("Check another call","আরেকটি কল যাচাই করুন")}</button></div>
+  </section>${srcList(["e_bkashFraud","e_mfsCalls","e_999pin"])}`;
+}
+
+/* ---- 4. Wages and maternity pay ---- */
+S.wg={tab:"ot",basic:"",hours:"",w3:"",days:"",m6:null,kids:null};
+const wNum=v=>{ const n=parseFloat(String(v).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/[^\d.]/g,"")); return isFinite(n)?n:0; };
+const tk=n=>(S.lang==="bn"?"৳ "+bnNum(Math.round(n).toLocaleString("en-IN")):"Tk "+Math.round(n).toLocaleString("en-IN"));
+function wInput(id,label,val,hint,step){
+  return `<div class="w-in"><label for="${id}"><b>${label}</b>${hint?`<small>${hint}</small>`:""}</label>
+    <div class="w-step"><button type="button" data-wstep="${id}" data-d="-${step}" aria-label="${tx("Less","কম")}">−</button>
+    <input id="${id}" type="text" inputmode="numeric" autocomplete="off" value="${esc(val)}" data-wg="${id}">
+    <button type="button" data-wstep="${id}" data-d="${step}" aria-label="${tx("More","বেশি")}">+</button></div></div>`;
+}
+function wagesResult(){
+  const w=S.wg;
+  if(w.tab==="ot"){
+    const b=wNum(w.basic), h=wNum(w.hours); if(!b||!h) return `<p class="w-res muted">${tx("Fill in both boxes to see the amount.","দুটি ঘর পূরণ করলে টাকার হিসাব দেখাবে।")}</p>`;
+    const rate=b/208*2, total=rate*h;
+    const say=tx(`Your overtime rate is about ${Math.round(rate)} taka an hour. For ${h} hours, that is about ${Math.round(total)} taka.`,`আপনার ওভারটাইম হার ঘণ্টায় প্রায় ${bnNum(String(Math.round(rate)))} টাকা। ${bnNum(String(h))} ঘণ্টার জন্য প্রায় ${bnNum(String(Math.round(total)))} টাকা।`);
+    return `<div class="w-res" role="status"><span>${tx("Overtime this month, about","এ মাসের ওভারটাইম, প্রায়")}</span><b>${tk(total)}</b><small>${tx(`${tk(rate)} per hour × ${h} hours`,`ঘণ্টায় ${tk(rate)} × ${bnNum(String(h))} ঘণ্টা`)}</small>${ezSayBtn(say)}</div>`;
+  }
+  const t3=wNum(w.w3), d=wNum(w.days);
+  const elig=w.m6===false?`<p class="w-warn">${tx("The law says maternity pay needs at least 6 months' work with the same employer before the birth. You may still be able to take leave; ask BLAST.","আইন অনুযায়ী মাতৃত্ব ভাতার জন্য প্রসবের আগে একই মালিকের অধীনে অন্তত ৬ মাস কাজ লাগে। ছুটি হয়তো পাবেন; ব্লাস্টকে জিজ্ঞাসা করুন।")}</p>`
+    :w.kids===true?`<p class="w-warn">${tx("The law says that with two or more living children, you get the leave but not the pay. Ask BLAST if you are unsure.","আইন অনুযায়ী দুই বা তার বেশি জীবিত সন্তান থাকলে ছুটি পাবেন, কিন্তু ভাতা নয়। নিশ্চিত না হলে ব্লাস্টকে জিজ্ঞাসা করুন।")}</p>`:"";
+  if(!t3||!d) return `${elig}<p class="w-res muted">${tx("Fill in both boxes to see an estimate.","দুটি ঘর পূরণ করলে আনুমানিক হিসাব দেখাবে।")}</p>`;
+  const daily=t3/d, total=daily*120;
+  const say=tx(`Your average daily wage is about ${Math.round(daily)} taka. For 120 days of leave, maternity pay is about ${Math.round(total)} taka.`,`আপনার দৈনিক গড় মজুরি প্রায় ${bnNum(String(Math.round(daily)))} টাকা। ১২০ দিনের ছুটির জন্য মাতৃত্ব ভাতা প্রায় ${bnNum(String(Math.round(total)))} টাকা।`);
+  return `${elig}<div class="w-res" role="status"><span>${tx("Maternity pay for 120 days, about","১২০ দিনের মাতৃত্ব ভাতা, প্রায়")}</span><b>${tk(total)}</b><small>${tx(`${tk(daily)} a day × 120 days`,`দিনে ${tk(daily)} × ১২০ দিন`)}</small>${ezSayBtn(say)}</div>`;
+}
+function viewWages(){
+  EZ.say=[]; const w=S.wg, c="#8f45d6";
+  const yn=(key,q)=>`<div class="w-yn"><b>${q}</b><div class="set-seg" role="group" aria-label="${esc(q)}"><button type="button" data-wyn="${key}" data-v="1" aria-pressed="${w[key]===true}">${tx("Yes","হ্যাঁ")}</button><button type="button" data-wyn="${key}" data-v="0" aria-pressed="${w[key]===false}">${tx("No","না")}</button></div></div>`;
+  return `${backLink("#daily",tx("Everyday help","প্রতিদিনের সাহায্য"))}
+  ${ezHero("factory",c,K("Wages and leave","মজুরি ও ছুটির হিসাব"),K("Check your overtime and maternity pay. Nothing you type is saved.","ওভারটাইম ও মাতৃত্ব ভাতা মিলিয়ে দেখুন। যা লেখেন তা সংরক্ষণ হয় না।"))}
+  <div class="seg two w-tabs" role="tablist">
+    <button type="button" role="tab" data-wtab="ot" aria-selected="${w.tab==="ot"}">${pic("clock",c)}${tx("Overtime","ওভারটাইম")}</button>
+    <button type="button" role="tab" data-wtab="mat" aria-selected="${w.tab==="mat"}">${pic("baby",c)}${tx("Maternity pay","মাতৃত্ব ভাতা")}</button></div>
+  <section class="section card w-card" style="--gc:${c}">
+  ${w.tab==="ot"?`
+    ${wInput("wg-basic",tx("Basic wage per month (taka)","মাসিক মূল মজুরি (টাকা)"),w.basic,tx("Look on your payslip for 'basic'. Not the total.","পে-স্লিপে 'মূল মজুরি' দেখুন। মোট বেতন নয়।"),100)}
+    ${wInput("wg-hours",tx("Overtime hours this month","এ মাসের ওভারটাইম ঘণ্টা"),w.hours,"",1)}
+    <div id="wg-out">${wagesResult()}</div>
+    ${ezCards([{p:"clock",t:K("The rule","নিয়ম"),b:K("Overtime is paid at double the basic wage rate. The hourly rate is the monthly basic divided by 208 hours.","ওভারটাইম মূল মজুরির হারের দ্বিগুণ। ঘণ্টার হার = মাসিক মূল মজুরি ÷ ২০৮ ঘণ্টা।")},
+      {p:"payslip",t:K("Piece-rate work is different","পিস রেটের কাজ আলাদা"),b:K("If you are paid per piece, the rule may differ. Ask your union or BLAST.","প্রতি পিস হিসেবে মজুরি পেলে নিয়ম ভিন্ন হতে পারে। ইউনিয়ন বা ব্লাস্টকে জিজ্ঞাসা করুন।")}],c)}`
+  :`
+    ${yn("m6",tx("Have you worked here for 6 months or more before the birth?","প্রসবের আগে এখানে ৬ মাস বা তার বেশি কাজ করেছেন?"))}
+    ${yn("kids",tx("Do you already have two or more living children?","আপনার কি আগে থেকেই দুই বা তার বেশি জীবিত সন্তান আছে?"))}
+    ${wInput("wg-w3",tx("Total pay in the last 3 months (taka)","গত ৩ মাসের মোট মজুরি (টাকা)"),w.w3,tx("Add up your last three payslips.","শেষ তিনটি পে-স্লিপ যোগ করুন।"),500)}
+    ${wInput("wg-days",tx("Days you actually worked in those 3 months","ঐ ৩ মাসে আসলে কত দিন কাজ করেছেন"),w.days,"",1)}
+    <div id="wg-out">${wagesResult()}</div>
+    ${ezCards([{p:"baby",t:K("120 days of paid leave","১২০ দিনের সবেতন ছুটি"),b:K("Since November 2025: about 60 days before the birth and 60 days after.","নভেম্বর ২০২৫ থেকে: প্রসবের আগে প্রায় ৬০ দিন আর পরে ৬০ দিন।")},
+      {p:"payslip",t:K("This is an estimate","এটি আনুমানিক হিসাব"),b:K("The 2025 change also changed how the daily average is worked out. Your employer's figure may differ; ask BLAST if it seems low.","২০২৫ সালের পরিবর্তনে দৈনিক গড়ের হিসাবও বদলেছে। মালিকের হিসাব আলাদা হতে পারে; কম মনে হলে ব্লাস্টকে জিজ্ঞাসা করুন।")}],c)}`}
+  </section>
+  <section class="section"><h2 class="ez-h2">${tx("Free help for workers","শ্রমিকদের জন্য বিনামূল্যে সাহায্য")}</h2>
+    ${ezCards([{p:"law",t:K("BLAST legal aid","ব্লাস্ট আইনি সহায়তা"),b:K("Free legal advice for workers. Their Sromik Jigyasha app also answers questions.","শ্রমিকদের জন্য বিনামূল্যে আইনি পরামর্শ। তাদের শ্রমিক জিজ্ঞাসা অ্যাপেও প্রশ্নের উত্তর মেলে।"),link:["https://blast.org.bd/resources/sromik-jigyasha",K("Sromik Jigyasha","শ্রমিক জিজ্ঞাসা")]},
+      {p:"call",t:K("Government legal aid","সরকারি আইনি সহায়তা"),b:K("Free advice by phone.","ফোনে বিনামূল্যে পরামর্শ।"),call:["16699",K("Legal aid helpline","আইনি সহায়তা হেল্পলাইন")]}],"#0b8a6a")}
+  </section>
+  ${ezReview("law")}
+  ${srcList(["e_ot108","e_ot208","e_mat120","e_mat6060","e_matElig","e_sromik"])}`;
+}
+
+/* ---- 5. Feel better ---- */
+const EZ_CALM=[
+  {p:"talk",t:K("Talk to someone you trust","বিশ্বস্ত কারো সাথে কথা বলুন"),b:K("A sister, a friend, a neighbour. Saying it out loud often makes it lighter.","বোন, বান্ধবী, প্রতিবেশী। মুখে বললে মন অনেকটা হালকা হয়।")},
+  {p:"walk",t:K("Move a little","একটু হাঁটুন"),b:K("Walk outside for 10 minutes, or stretch your arms and legs.","বাইরে ১০ মিনিট হাঁটুন, বা হাত-পা টানটান করুন।")},
+  {p:"moon",t:K("Rest and sleep","বিশ্রাম ও ঘুম"),b:K("Try to sleep at the same time each night. Put the phone away before sleeping.","প্রতি রাতে একই সময়ে ঘুমানোর চেষ্টা করুন। ঘুমানোর আগে ফোন সরিয়ে রাখুন।")},
+  {p:"water",t:K("Eat and drink water","খান আর পানি পান করুন"),b:K("Hunger and thirst make sadness and anger worse.","ক্ষুধা আর তৃষ্ণা মন খারাপ ও রাগ বাড়িয়ে দেয়।")},
+  {p:"heart",t:K("Be kind to yourself","নিজের প্রতি সদয় হোন"),b:K("Feeling sad, scared or tired is not weakness. It happens to everyone.","মন খারাপ, ভয় বা ক্লান্তি দুর্বলতা নয়। সবারই হয়।")}
+];
+function viewCalm(){
+  EZ.say=[]; const c="#2378d1";
+  return `${backLink("#daily",tx("Everyday help","প্রতিদিনের সাহায্য"))}
+  ${ezHero("breathe",c,K("Feel better","মন ভালো রাখা"),K("A calm minute, small things that help, and people who will listen.","এক মিনিটের শান্তি, ছোট কিছু উপায়, আর এমন মানুষ যারা মন দিয়ে শুনবে।"))}
+  <section class="section card breath" style="--gc:${c}">
+    <h2 class="ez-h2">${tx("Breathe with the circle","বৃত্তের সাথে শ্বাস নিন")}</h2>
+    <div class="br-wrap"><div class="br-circle ${S.breath?"on":""}" aria-hidden="true"></div><p class="br-label" id="br-label" aria-live="polite">${S.breath?tx("Breathe in…","শ্বাস নিন…"):tx("Press start","শুরু চাপুন")}</p></div>
+    <button type="button" class="btn primary br-btn" data-breath="1">${S.breath?tx("Stop","থামুন"):tx("Start · 1 minute","শুরু · ১ মিনিট")}</button>
+    <p class="small muted">${tx("Breathe in slowly for 4, breathe out slowly for 6. The voice will guide you.","৪ গুনে ধীরে শ্বাস নিন, ৬ গুনে ধীরে ছাড়ুন। কণ্ঠ আপনাকে বলে দেবে।")}</p>
+  </section>
+  ${ezListenAll(EZ_CALM)}
+  <section class="section"><h2 class="ez-h2">${tx("Small things that help","ছোট ছোট উপায়")}</h2>${ezCards(EZ_CALM,c)}</section>
+  <section class="section card ez-urgent">
+    <h2 class="ez-h2">${tx("Someone to listen","কেউ মন দিয়ে শুনবে")}</h2>
+    ${ezCards([{p:"talk",t:K("Kaan Pete Roi","কান পেতে রই"),b:K("Trained volunteers listen without judging, and keep what you say private. Every day, 3 pm to 3 am.","প্রশিক্ষিত স্বেচ্ছাসেবীরা বিচার না করে শোনেন, আপনার কথা গোপন রাখেন। প্রতিদিন বিকেল ৩টা থেকে রাত ৩টা।"),call:["09612119911",K("Emotional support","মানসিক সহায়তা")]},
+      {p:"call",t:K("If you might hurt yourself, or are in danger","নিজের ক্ষতি করার ভাবনা এলে বা বিপদে থাকলে"),b:K("Call 999 now, or ask someone near you to stay with you.","এখনই ৯৯৯-এ কল করুন, অথবা কাছের কাউকে আপনার পাশে থাকতে বলুন।"),call:["999",K("Emergency","জরুরি সেবা")]}],"#c41f63")}
+  </section>
+  ${srcList(["e_kpr","e_mayaMH"])}`;
+}
+let breathTimer=null;
+function breathStop(){ clearTimeout(breathTimer); breathTimer=null; S.breath=false; stopSpeech(); }
+function breathRun(){
+  const t0=Date.now(); const lab=()=>document.getElementById("br-label"); let phase=0;
+  const step=()=>{
+    if(!S.breath||route()!=="calm"){ breathStop(); return; }
+    if(Date.now()-t0>60000){ breathStop(); render(); const l=lab(); if(l) l.textContent=tx("Well done.","খুব ভালো।"); speakText(tx("Well done.","খুব ভালো।")); return; }
+    const inhale=phase%2===0, txt=inhale?tx("Breathe in…","শ্বাস নিন…"):tx("Breathe out…","শ্বাস ছাড়ুন…");
+    const l=lab(); if(l) l.textContent=txt;
+    const cEl=document.querySelector(".br-circle"); if(cEl){ cEl.classList.toggle("in",inhale); cEl.classList.toggle("out",!inhale); }
+    speakText(txt.replace("…",""));
+    phase++; breathTimer=setTimeout(step,inhale?4000:6000);
+  };
+  step();
+}
+
+/* ---- 6. Blood and food (anaemia) ---- */
+const EZ_IRON_SIGNS=[
+  {p:"tired",t:K("Always tired or weak","সবসময় ক্লান্ত বা দুর্বল"),b:K("Feeling dizzy, short of breath, or pale skin and eyelids can mean low blood (anaemia).","মাথা ঘোরা, শ্বাসকষ্ট, বা ত্বক ও চোখের পাতা ফ্যাকাশে হলে রক্তস্বল্পতা হতে পারে।")},
+  {p:"clinic",t:K("Get a blood test","রক্ত পরীক্ষা করান"),b:K("A health centre can check your blood (haemoglobin). Then they can tell you what to take.","স্বাস্থ্যকেন্দ্রে রক্ত (হিমোগ্লোবিন) পরীক্ষা করা যায়। তারপর তারা বলবে কী খেতে হবে।")}
+];
+const EZ_IRON_FOOD=[
+  {p:"lentil",t:K("Lentils and beans","ডাল ও বিচি জাতীয় খাবার"),b:K("Masoor, mung, chickpeas, beans.","মসুর, মুগ, ছোলা, শিম-বরবটির বিচি।")},
+  {p:"greens",t:K("Dark green leafy vegetables","গাঢ় সবুজ শাক"),b:K("Red amaranth, spinach, kochu shak, and other local greens.","লাল শাক, পালং শাক, কচু শাক ও অন্যান্য দেশি শাক।")},
+  {p:"fish",t:K("Fish and meat","মাছ ও মাংস"),b:K("Small fish, meat. Iron from these is taken up best. Pregnant women should avoid liver.","ছোট মাছ, মাংস। এগুলোর আয়রন শরীর সবচেয়ে ভালো নেয়। গর্ভবতী নারীরা কলিজা খাবেন না।")},
+  {p:"egg",t:K("Eggs","ডিম"),b:K("An egg a day helps.","দিনে একটি ডিম উপকারী।")},
+  {p:"lemon",t:K("Add something sour","টক কিছু খান"),b:K("Lemon, amla, guava or tomato with your meal helps the body take in iron.","খাবারের সাথে লেবু, আমলকী, পেয়ারা বা টমেটো খেলে শরীর আয়রন ভালো নেয়।")},
+  {p:"tea",t:K("No tea right after meals","খাওয়ার পরপর চা নয়"),b:K("Wait an hour before or after eating to drink tea or coffee.","চা বা কফি খাবারের এক ঘণ্টা আগে বা পরে খান।")}
+];
+const EZ_IRON_PILLS=[
+  {p:"pill",t:K("Girls: one iron tablet a week","কিশোরী: সপ্তাহে একটি আয়রন ট্যাবলেট"),b:K("Many secondary schools give girls a free iron-folic acid tablet once a week. Ask your teacher or health worker.","অনেক মাধ্যমিক স্কুলে মেয়েদের সপ্তাহে একবার বিনামূল্যে আয়রন-ফলিক অ্যাসিড ট্যাবলেট দেওয়া হয়। শিক্ষক বা স্বাস্থ্যকর্মীকে জিজ্ঞাসা করুন।")},
+  {p:"mother",t:K("Pregnant: one tablet every day","গর্ভবতী: প্রতিদিন একটি ট্যাবলেট"),b:K("Take the iron-folic acid tablet from your check-up every day of pregnancy.","গর্ভাবস্থার প্রতিদিন চেকআপ থেকে পাওয়া আয়রন-ফলিক অ্যাসিড ট্যাবলেট খান।")}
+];
+function viewIron(){
+  EZ.say=[]; const c="#1d7a45";
+  return `${backLink("#daily",tx("Everyday help","প্রতিদিনের সাহায্য"))}
+  ${ezHero("greens",c,K("Blood and food","রক্ত ও খাবার"),K("Low blood (anaemia) is very common in women and girls. Simple foods help.","নারী ও কিশোরীদের মধ্যে রক্তস্বল্পতা খুব সাধারণ। সহজ খাবারেই উপকার হয়।"))}
+  ${ezListenAll(EZ_IRON_SIGNS.concat(EZ_IRON_FOOD,EZ_IRON_PILLS))}
+  <section class="section"><h2 class="ez-h2">${tx("Signs to notice","যে লক্ষণগুলো খেয়াল করবেন")}</h2>${ezCards(EZ_IRON_SIGNS,"#c2410c")}</section>
+  <section class="section"><h2 class="ez-h2">${tx("Foods with iron","আয়রনযুক্ত খাবার")}</h2><div class="ez-grid2">${ezCards(EZ_IRON_FOOD,c)}</div></section>
+  <section class="section"><h2 class="ez-h2">${tx("Iron tablets","আয়রন ট্যাবলেট")}</h2>${ezCards(EZ_IRON_PILLS,"#8f45d6")}</section>
+  <section class="section card small"><p>${tx("In one study in southern Bangladesh, half of pregnant women and more than a third of girls had anaemia.","দক্ষিণ বাংলাদেশের এক গবেষণায় অর্ধেক গর্ভবতী নারী আর এক-তৃতীয়াংশের বেশি কিশোরীর রক্তস্বল্পতা ছিল।")}</p>
+  <a class="continue" href="#period"><span class="small muted">${tx("Periods use up iron","মাসিকে শরীরের আয়রন কমে")}</span><b>${tx("Period Shikkha lessons","পিরিয়ড শিক্ষার পাঠ")}</b></a></section>
+  ${ezReview("health")}
+  ${srcList(["e_anaemia","e_ironFood","e_vitC","e_wifa","e_whoIFA"])}`;
+}
+
+/* ---- 7. Digital centre ---- */
+const EZ_UDC=[
+  {p:"cert",t:K("Birth and death registration","জন্ম ও মৃত্যু নিবন্ধন"),b:K("The most common service. Register a baby's birth early.","সবচেয়ে বেশি নেওয়া সেবা। শিশুর জন্ম তাড়াতাড়ি নিবন্ধন করুন।")},
+  {p:"idcard",t:K("National ID card help","জাতীয় পরিচয়পত্রের সাহায্য"),b:K("Apply, correct a mistake, or print a copy.","আবেদন, ভুল সংশোধন বা কপি প্রিন্ট।")},
+  {p:"land",t:K("Land records","জমির কাগজ"),b:K("Get a copy of your land record (khatian or porcha) online.","অনলাইনে জমির খতিয়ান বা পর্চার কপি তুলুন।")},
+  {p:"payslip",t:K("Allowance lists and forms","ভাতার তালিকা ও ফরম"),b:K("Government forms, VGF/VGD lists and safety-net applications.","সরকারি ফরম, ভিজিএফ/ভিজিডি তালিকা ও সামাজিক নিরাপত্তার আবেদন।")},
+  {p:"passport",t:K("Passport and going abroad","পাসপোর্ট ও বিদেশ যাওয়া"),b:K("Passport applications and registration to work abroad.","পাসপোর্টের আবেদন ও বিদেশে কাজের নিবন্ধন।")},
+  {p:"bolt",t:K("Bills and exam results","বিল ও পরীক্ষার ফল"),b:K("Pay the electricity bill, see public exam results, apply to university online.","বিদ্যুৎ বিল দেওয়া, পাবলিক পরীক্ষার ফল দেখা, অনলাইনে বিশ্ববিদ্যালয়ে আবেদন।")},
+  {p:"laptop",t:K("Computer training","কম্পিউটার প্রশিক্ষণ"),b:K("Training courses with certificates, including for women.","সনদসহ প্রশিক্ষণ কোর্স, নারীদের জন্যও।")}
+];
+const EZ_UDC_TIPS=[
+  {p:"bag",t:K("What to bring","কী নিয়ে যাবেন"),b:K("Your NID or birth certificate, your phone, and any old papers about the matter.","আপনার এনআইডি বা জন্মসনদ, ফোন, আর বিষয়টির পুরনো কাগজপত্র।")},
+  {p:"coins",t:K("Ask the fee first","আগে ফি জেনে নিন"),b:K("Some services are free, some have a small fee. Ask before you start, and ask for a receipt.","কিছু সেবা বিনামূল্যে, কিছুতে অল্প ফি লাগে। শুরুর আগে জেনে নিন, রসিদ চেয়ে নিন।")}
+];
+function viewDigital(){
+  EZ.say=[]; const c="#b45309";
+  return `${backLink("#daily",tx("Everyday help","প্রতিদিনের সাহায্য"))}
+  ${ezHero("udc",c,K("Union Digital Centre","ইউনিয়ন ডিজিটাল সেন্টার"),K("Every union parishad has one. Many government services in one room.","প্রতিটি ইউনিয়ন পরিষদে একটি আছে। এক ঘরেই অনেক সরকারি সেবা।"))}
+  <a class="ez-bigbtn" href="${esc(mapsUrl("Union Digital Centre near me"))}" target="_blank" rel="noopener noreferrer" style="--gc:${c}">${pic("udc",c)}<span><b>${tx("Find the digital centre near you","কাছের ডিজিটাল সেন্টার খুঁজুন")}</b><small>${tx("Opens Google Maps. It is usually at the union parishad office.","গুগল ম্যাপ খুলবে। সাধারণত ইউনিয়ন পরিষদ অফিসে থাকে।")}</small></span>${icon("chev","chev")}</a>
+  ${ezListenAll(EZ_UDC.concat(EZ_UDC_TIPS))}
+  <section class="section"><h2 class="ez-h2">${tx("What you can get there","সেখানে কী কী সেবা পাবেন")}</h2><div class="ez-grid2">${ezCards(EZ_UDC,c)}</div></section>
+  <section class="section"><h2 class="ez-h2">${tx("Before you go","যাওয়ার আগে")}</h2>${ezCards(EZ_UDC_TIPS,"#0b8a6a")}</section>
+  <p class="small muted">${tx("Services differ between centres. Ask the centre's entrepreneur what they offer.","সেন্টারভেদে সেবা আলাদা হয়। সেন্টারের উদ্যোক্তাকে জিজ্ঞাসা করুন কী কী সেবা আছে।")}</p>
+  ${srcList(["e_udc","e_udc2","e_udcTrain"])}`;
+}
+
+/* ---- 8. Ask an expert ---- */
+function viewAsk(){
+  EZ.say=[]; const c="#c41f63";
+  const list=[
+    {p:"ask",t:K("Maya: ask without your name","মায়া: নাম ছাড়াই প্রশ্ন করুন"),b:K("Doctors, psychologists and lawyers answer health, mental health and legal questions. You don't have to give your name.","ডাক্তার, মনোবিদ ও আইনজীবীরা স্বাস্থ্য, মানসিক স্বাস্থ্য ও আইনি প্রশ্নের উত্তর দেন। নাম দিতে হয় না।"),link:["https://www.maya.com.bd/",K("Open Maya","মায়া খুলুন")]},
+    {p:"clinic",t:K("Adolescent health corners","কৈশোরবান্ধব স্বাস্থ্য কর্নার"),b:K("Girls and young women can ask in private at government health centres and upazila health complexes.","কিশোরী ও তরুণীরা সরকারি স্বাস্থ্যকেন্দ্র ও উপজেলা স্বাস্থ্য কমপ্লেক্সে আলাদাভাবে প্রশ্ন করতে পারেন।")},
+    {p:"call",t:K("Health advice by phone","ফোনে স্বাস্থ্য পরামর্শ"),b:K("Shastho Batayon 16263. News in 2026 reported funding problems, so if it doesn't connect, go to a health centre.","স্বাস্থ্য বাতায়ন ১৬২৬৩। ২০২৬ সালে অর্থায়ন সমস্যার খবর এসেছে, কল না গেলে স্বাস্থ্যকেন্দ্রে যান।"),call:["16263",K("Shastho Batayon","স্বাস্থ্য বাতায়ন")]},
+    {p:"law",t:K("Legal questions","আইনি প্রশ্ন"),b:K("Government legal aid gives free advice by phone.","সরকারি আইনি সহায়তা ফোনে বিনামূল্যে পরামর্শ দেয়।"),call:["16699",K("Legal aid","আইনি সহায়তা")]},
+    {p:"talk",t:K("Just need to talk?","শুধু কথা বলতে চান?"),b:K("Kaan Pete Roi listens, every day from 3 pm to 3 am.","কান পেতে রই মন দিয়ে শোনে, প্রতিদিন বিকেল ৩টা থেকে রাত ৩টা।"),call:["09612119911",K("Kaan Pete Roi","কান পেতে রই")]}
+  ];
+  return `${backLink("#daily",tx("Everyday help","প্রতিদিনের সাহায্য"))}
+  ${ezHero("ask",c,K("Ask an expert","বিশেষজ্ঞকে জিজ্ঞাসা করুন"),K("Questions you feel shy to ask? These services answer them, and keep your name private.","লজ্জায় যে প্রশ্ন করতে পারেন না? এই সেবাগুলো উত্তর দেয়, আপনার নাম গোপন রাখে।"))}
+  ${ezListenAll(list)}
+  <section class="section">${ezCards(list,c)}</section>
+  <p class="small muted">${tx("NariPath is not connected to these services and sends them nothing. Check each service's own privacy terms.","নারীপথ এই সেবাগুলোর সাথে যুক্ত নয়, তাদের কিছু পাঠায় না। প্রতিটি সেবার নিজস্ব গোপনীয়তার শর্ত দেখে নিন।")}</p>
+  ${srcList(["e_maya","afhc","hb16263"].filter(k=>GSRC[k]))}`;
+}
+
+/* ---- Mother and baby: tips for this stage (picture cards, read aloud) ---- */
+const MB_TIPS={
+  t1:{t:K("First 3 months of pregnancy","গর্ভের প্রথম ৩ মাস"),c:[
+    {p:"clinic",t:K("Go for your first check-up","প্রথম চেকআপে যান"),b:K("As early as you can. They will check your blood and blood pressure.","যত তাড়াতাড়ি সম্ভব। রক্ত ও রক্তচাপ পরীক্ষা করবে।")},
+    {p:"pill",t:K("One iron-folic acid tablet every day","প্রতিদিন একটি আয়রন-ফলিক অ্যাসিড ট্যাবলেট"),b:K("It protects you and the baby from low blood.","এটি আপনাকে ও শিশুকে রক্তস্বল্পতা থেকে রক্ষা করে।")},
+    {p:"lentil",t:K("Eat a variety","নানা রকম খাবার খান"),b:K("Rice, lentils, greens, fish, eggs and fruit.","ভাত, ডাল, শাক, মাছ, ডিম ও ফল।")}]},
+  t2:{t:K("Months 4 to 6","৪ থেকে ৬ মাস"),c:[
+    {p:"clinic",t:K("Keep going for check-ups","চেকআপে যেতে থাকুন"),b:K("Ask about the Td (tetanus) vaccine.","টিডি (টিটেনাস) টিকার কথা জিজ্ঞাসা করুন।")},
+    {p:"coins",t:K("Start a birth plan","প্রসবের পরিকল্পনা শুরু করুন"),b:K("Save some money, decide which hospital, and find someone who can give blood if needed.","কিছু টাকা জমান, কোন হাসপাতালে যাবেন ঠিক করুন, দরকারে রক্ত দিতে পারে এমন কাউকে খুঁজে রাখুন।")},
+    {p:"pill",t:K("Keep taking iron every day","প্রতিদিন আয়রন খেতে থাকুন"),b:K("Don't stop when you feel better.","ভালো লাগলেও বন্ধ করবেন না।")}]},
+  t3:{t:K("Months 7 to 9","৭ থেকে ৯ মাস"),c:[
+    {p:"clinic",t:K("Give birth at a hospital or health centre","হাসপাতাল বা স্বাস্থ্যকেন্দ্রে প্রসব করান"),b:K("Trained people and medicines are there if something goes wrong.","কিছু হলে সেখানে প্রশিক্ষিত লোক ও ওষুধ থাকে।")},
+    {p:"bag",t:K("Keep a bag ready","একটি ব্যাগ গুছিয়ে রাখুন"),b:K("Clean cloths, clothes for the baby, your check-up card and money.","পরিষ্কার কাপড়, শিশুর জামা, চেকআপ কার্ড আর টাকা।")},
+    {p:"call",t:K("Know the danger signs","বিপদের লক্ষণ জানুন"),b:K("Bleeding, bad headache, fits, high fever: go to hospital at once.","রক্তপাত, তীব্র মাথাব্যথা, খিঁচুনি, বেশি জ্বর: সঙ্গে সঙ্গে হাসপাতালে যান।")}]},
+  b0:{t:K("Your newborn","আপনার নবজাতক"),c:[
+    {p:"mother",t:K("Breastfeed within the first hour","প্রথম ঘণ্টার মধ্যেই বুকের দুধ দিন"),b:K("The first yellow milk is very good for the baby.","প্রথম হলুদ দুধ শিশুর জন্য খুব উপকারী।")},
+    {p:"warm",t:K("Keep the baby warm","শিশুকে গরম রাখুন"),b:K("Dry the baby, cover the head, keep the baby on your chest. Wait at least 24 hours for the first bath.","শিশুকে মুছে মাথা ঢেকে বুকের সাথে রাখুন। প্রথম গোসল অন্তত ২৪ ঘণ্টা পরে।")},
+    {p:"hands",t:K("Keep the cord clean and dry","নাড়ি পরিষ্কার ও শুকনো রাখুন"),b:K("Put nothing on it. Wash your hands before touching the baby.","নাড়িতে কিছু লাগাবেন না। শিশুকে ধরার আগে হাত ধুয়ে নিন।")}]},
+  b1:{t:K("Baby 1 to 6 months","শিশু ১ থেকে ৬ মাস"),c:[
+    {p:"mother",t:K("Only breast milk","শুধু বুকের দুধ"),b:K("No water, honey or other food until 6 months. Breast milk has everything the baby needs.","৬ মাস পর্যন্ত পানি, মধু বা অন্য খাবার নয়। বুকের দুধেই শিশুর সব আছে।")},
+    {p:"clinic",t:K("Don't miss the vaccines","টিকা বাদ দেবেন না"),b:K("They are free at the EPI centre. See the dates above.","ইপিআই কেন্দ্রে বিনামূল্যে। উপরের তারিখগুলো দেখুন।")}]},
+  b6:{t:K("Baby 6 to 12 months","শিশু ৬ থেকে ১২ মাস"),c:[
+    {p:"lentil",t:K("Start soft family food at 6 months","৬ মাসে নরম পারিবারিক খাবার শুরু করুন"),b:K("Mashed rice with lentils, egg, fish, vegetables. Keep breastfeeding too.","ডাল দিয়ে চটকানো ভাত, ডিম, মাছ, সবজি। বুকের দুধও চালিয়ে যান।")},
+    {p:"hands",t:K("Clean hands, clean bowl","পরিষ্কার হাত, পরিষ্কার বাটি"),b:K("Wash hands with soap before feeding the baby.","শিশুকে খাওয়ানোর আগে সাবান দিয়ে হাত ধুয়ে নিন।")}]}
+};
+function mbTips(stage){
+  const x=MB_TIPS[stage]; if(!x) return "";
+  return `<section class="section card mb-tips"><h2 class="ez-h2">${tx("Tips for now","এখনকার পরামর্শ")}: ${L(x.t)}</h2>
+    ${ezListenAll(x.c)}${ezCards(x.c,"#c41f63")}
+    <p class="small muted">${tx("Mothers who heard care messages regularly for 6 months or more knew much more about pregnancy and newborn care.","যে মায়েরা ৬ মাস বা তার বেশি নিয়মিত যত্নের বার্তা শুনেছেন, তারা গর্ভাবস্থা ও নবজাতকের যত্ন সম্পর্কে অনেক বেশি জানতেন।")}</p>
+    ${ezReview("health")}${srcList(["e_whoIFA","e_whoNewborn","e_whoBF","e_aponjon"])}</section>`;
+}
+
+/* ---- Events ---- */
+document.addEventListener("click",e=>{
+  const el=e.target;
+  const sy=el.closest("[data-ezsay]"); if(sy){ const t=EZ.say[+sy.dataset.ezsay]; if(t){ if(speaking){ stopSpeech(); return; } speakText(t); } return; }
+  const sc=el.closest("[data-scam]"); if(sc){ if(sc.dataset.scam==="again"){ S.scam={i:0,a:[]}; } else { S.scam.a.push(sc.dataset.scam==="1"); S.scam.i++; } stopSpeech(); render(); const f=document.querySelector(".ez-qt,.ez-verdict h2"); if(f) f.focus(); return; }
+  const wt=el.closest("[data-wtab]"); if(wt){ S.wg.tab=wt.dataset.wtab; render(); return; }
+  const wy=el.closest("[data-wyn]"); if(wy){ S.wg[wy.dataset.wyn]=wy.dataset.v==="1"; render(); return; }
+  const ws=el.closest("[data-wstep]"); if(ws){ const id=ws.dataset.wstep, k=id.replace("wg-",""); const v=Math.max(0,wNum(S.wg[k])+(+ws.dataset.d)); S.wg[k]=String(v); const inp=document.getElementById(id); if(inp) inp.value=S.wg[k]; const o=document.getElementById("wg-out"); if(o){ o.innerHTML=wagesResult(); } return; }
+  const br=el.closest("[data-breath]"); if(br){ if(S.breath){ breathStop(); render(); } else { S.breath=true; render(); breathRun(); } return; }
+});
+document.addEventListener("input",e=>{
+  const id=e.target.dataset&&e.target.dataset.wg; if(!id) return;
+  S.wg[id.replace("wg-","")]=e.target.value.slice(0,9);
+  const o=document.getElementById("wg-out"); if(o) o.innerHTML=wagesResult();
+});
+window.addEventListener("hashchange",()=>{ const h=location.hash.slice(1); if(h!=="scam") S.scam={i:0,a:[]}; if(h!=="calm"&&S.breath) breathStop(); if(h!=="wages") S.wg={tab:"ot",basic:"",hours:"",w3:"",days:"",m6:null,kids:null}; });
+
+function ezBanner(r){ const x=EZ_TOOLS.find(t=>t.r===r); return x?`<a class="ps-banner ez-banner" href="#${x.r}" style="--gc:${x.c}">${pic(x.p,x.c)}<span><b>${L(x.t)}</b><span>${L(x.s)}</span></span>${icon("chev","chev")}</a>`:""; }
 
 /* ---------- Map ---------- */
 S.mapSel=""; S.mapDiv=""; S.mapVB=null; S.mapCoast=false;
@@ -4619,6 +5176,15 @@ function render(){
   else if(r==="period-check") html=viewPeriodCheck();
   else if(r==="period-group") html=viewPeriodGroup();
   else if(r==="period-cal") html=viewPeriodCal();
+  else if(r==="daily") html=viewDaily();
+  else if(r==="online") html=viewOnline();
+  else if(r==="money") html=viewMoney();
+  else if(r==="scam") html=viewScam();
+  else if(r==="wages") html=viewWages();
+  else if(r==="calm") html=viewCalm();
+  else if(r==="iron") html=viewIron();
+  else if(r==="digital") html=viewDigital();
+  else if(r==="ask") html=viewAsk();
   else if(r.startsWith("period-")) html=viewPeriodLesson(r.slice(7));
   else html=viewHome();
   const fk=focusKey(document.activeElement);
