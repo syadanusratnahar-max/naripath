@@ -92,8 +92,19 @@ Information can change. Always confirm with the provider before acting.
 | `fonts/` | Tiro Bangla and Hind Siliguri, self-hosted (SIL Open Font License) |
 | `audio/bn/` | NariPath's Bangla voice: recorded sentences bundled per app area (`*.ogg`, Ogg Opus clips back to back) and `index.json`, which maps a hash of each sentence to its bundle, offset and length |
 | `scripts/voice/` | How the voice is made: `extract.py` collects every sentence the reader speaks, `normalize.py` writes numbers, helplines, dates and symbols as Bangla words and applies the pronunciation fixes (`respell.py`, `lexicon.json`), `synth.py` records them, `roundtrip_eval.py` and `build_lexicon.py` test pronunciation with an offline Bangla speech recogniser, `pack.py` bundles them. See *Voice* below |
+| `scripts/watch-sources.mjs`, `.github/workflows/source-check.yml` | Weekly source check: finds changed or broken source pages and posts a checklist issue (see *Keeping information up to date*) |
 | `scripts/test-bolo.js` | Tests the "Just say it" matcher on 166 sentences in Bangla, English and Banglish, including danger, self-harm and district detection. Run `node scripts/test-bolo.js` after changing its keywords |
 | `scripts/build-data.mjs` | Regenerates the JSON files and the numbers above from `index.html`. Run `node scripts/build-data.mjs` after editing data |
+
+## Keeping information up to date
+
+Nothing in the app updates itself: a person checks every change before it reaches users, because a wrong helpline number can cost someone help in an emergency. Two things make that work small:
+
+- **Review dates.** Every listing has a review date; once it passes, the app shows the listing as *Needs review*.
+- **Weekly source check** (`.github/workflows/source-check.yml`, `scripts/watch-sources.mjs`). Every Monday morning (Dhaka time) a GitHub Action opens all ~310 source links, compares each page with last week's copy and posts one checklist to an issue labelled `source-check`. Most important first: a listing's phone number vanished from its source, money amounts changed, a link has failed two weeks in a row, then pages that changed, listings past their review date and allowances not checked for 90 days. PDFs are compared as files. Last week's copies are kept on the `watch-state` branch. Run it any time from **Actions → Weekly source check → Run workflow**.
+- **Optional AI summary.** Add a repository secret `ANTHROPIC_API_KEY` (Settings → Secrets and variables → Actions) and each important change gets a two-sentence plain-language summary written from the changed lines, at most 15 per week. The model only summarises; it never edits the data.
+
+To apply a change: edit the record in `index.html`, set its checked and review dates, run `node scripts/build-data.mjs`, and tick the item in the issue.
 
 ## Run it
 
