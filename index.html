@@ -1246,6 +1246,72 @@ html[data-motion="reduce"] .bl-mic.on::after{animation:none;opacity:1}
 @media (max-width:360px){ header.top .brand b{display:none} }
 @media (min-width:960px){ .gl-sheet{padding-bottom:24px} }
 :root[data-theme="dark"] .gl-card{box-shadow:0 24px 60px -20px rgba(0,0,0,.85)}
+/* ---------- Motion that answers her ---------- */
+/* Walker walking to a milestone */
+.walker-fig.walking{animation:wkStep .22s ease-in-out infinite alternate!important}
+.walker-fig.back .w-anchal,.walker-fig.back .w-bag{transform:scaleX(-1)}
+@keyframes wkStep{from{transform:translate(0,-4px) scale(1.25) rotate(-3deg)}to{transform:translate(0,-7px) scale(1.25) rotate(3deg)}}
+.knot.bloom circle.bg{animation:knBloom .5s cubic-bezier(.3,1.6,.5,1)}
+.knot.bloom circle.halo{opacity:1;stroke-width:2.5;animation:knHalo .6s ease-out forwards}
+.knot circle.bg{transform-box:fill-box;transform-origin:center}
+@keyframes knBloom{40%{transform:scale(1.35)}}
+@keyframes knHalo{from{transform:scale(.8)}to{transform:scale(1.6);opacity:0}}
+
+/* Follow along while NariPath reads */
+.reading:not(.ez-card){border-radius:6px;background-image:linear-gradient(transparent 8%,color-mix(in srgb,#ffbb3d 42%,transparent) 8%,color-mix(in srgb,#ffbb3d 42%,transparent) 92%,transparent 92%);background-repeat:no-repeat;background-size:100% 100%;box-decoration-break:clone;-webkit-box-decoration-break:clone;animation:hlSweep .55s cubic-bezier(.3,.7,.3,1)}
+.ez-card.reading{border-color:#ffbb3d;box-shadow:0 0 0 3px color-mix(in srgb,#ffbb3d 55%,transparent),var(--shadow);transform:translateY(-2px);transition:transform .25s,box-shadow .25s}
+@keyframes hlSweep{from{background-size:0% 100%}}
+:root[data-theme="dark"] .reading:not(.ez-card){background-image:linear-gradient(transparent 8%,rgba(255,187,61,.26) 8%,rgba(255,187,61,.26) 92%,transparent 92%)}
+/* Sound bars on the Listen button that is playing */
+.on-air>svg{display:none}
+.bars{display:inline-flex;align-items:flex-end;gap:2px;height:16px;width:18px}
+.bars i{flex:1;background:currentColor;border-radius:2px;height:30%;animation:bar .9s ease-in-out infinite}
+.bars i:nth-child(2){animation-delay:-.3s}.bars i:nth-child(3){animation-delay:-.6s}.bars i:nth-child(4){animation-delay:-.15s}
+@keyframes bar{0%,100%{height:25%}50%{height:100%}}
+
+/* A stitch where she taps */
+.rip{position:fixed;z-index:80;pointer-events:none;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:2.5px dashed var(--accent);animation:rip .55s cubic-bezier(.2,.7,.3,1) forwards}
+.rip.red{border-color:#fff}
+@keyframes rip{from{transform:scale(.25) rotate(0deg);opacity:.95}to{transform:scale(1.35) rotate(50deg);opacity:0}}
+
+/* Press feedback */
+.btn,.chip,.ez-call,.ez-say,.ez-all,.bl-tool,.bl-pick,.bl-mic,.qx,.ps-banner,.svc,.pillar,.set-seg button{transition:transform .14s cubic-bezier(.3,.7,.4,1)}
+.btn:active,.chip:active,.ez-call:active,.ez-say:active,.ez-all:active,.bl-tool:active,.bl-pick:active,.bl-mic:active,.qx:active,.ps-banner:active,.svc:active,.pillar:active,.set-seg button:active{transform:scale(.96)}
+
+/* Pictures draw themselves when a page opens */
+html.page-enter .ez-hero .pic svg>*,html.page-enter .bl-hero .pic svg>*,html.page-enter .ez-q>.pic svg>*{stroke-dasharray:160;stroke-dashoffset:160;animation:draw 1s cubic-bezier(.5,.1,.3,1) .1s forwards}
+html.page-enter .ez-hero .pic,html.page-enter .bl-hero .pic{animation:picPop .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes picPop{from{transform:scale(.7) rotate(-6deg);opacity:0}}
+
+/* "Just say it": the path is sewn step by step */
+.bl-fresh .bl-result{animation:blIn .5s cubic-bezier(.2,.8,.3,1)}
+.bl-fresh .bl-hero .pic svg>*{stroke-dasharray:160;stroke-dashoffset:160;animation:draw 1s cubic-bezier(.5,.1,.3,1) .15s forwards}
+.bl-fresh .bl-hero .pic{animation:picPop .6s cubic-bezier(.3,1.5,.5,1)}
+.bl-steps .ez-cards.num{position:relative;gap:18px}
+.bl-steps .ez-cards.num::before{content:"";position:absolute;left:44px;top:40px;bottom:40px;width:0;border-left:4px dotted var(--gc,var(--primary));opacity:.75}
+.bl-steps .ez-cards.num>li{position:relative;z-index:1}
+.bl-fresh .bl-steps .ez-cards.num::before{clip-path:inset(0 0 100% 0);animation:sewDown 1.1s cubic-bezier(.5,.1,.3,1) .45s forwards}
+.bl-fresh .bl-steps .ez-cards.num>li{opacity:0;animation:stepIn .5s cubic-bezier(.2,.8,.3,1) forwards}
+.bl-fresh .bl-steps .ez-cards.num>li:nth-child(1){animation-delay:.35s}
+.bl-fresh .bl-steps .ez-cards.num>li:nth-child(2){animation-delay:.7s}
+.bl-fresh .bl-steps .ez-cards.num>li:nth-child(3){animation-delay:1.05s}
+.bl-fresh .bl-steps .ez-n{animation:nPop .45s cubic-bezier(.3,1.7,.5,1) backwards}
+.bl-fresh .bl-steps li:nth-child(1) .ez-n{animation-delay:.5s}.bl-fresh .bl-steps li:nth-child(2) .ez-n{animation-delay:.85s}.bl-fresh .bl-steps li:nth-child(3) .ez-n{animation-delay:1.2s}
+.bl-fresh .bl-calls .ez-call{animation:callIn .5s cubic-bezier(.3,1.4,.5,1) backwards}
+.bl-fresh .bl-calls .ez-call:nth-child(2){animation-delay:.08s}.bl-fresh .bl-calls .ez-call:nth-child(3){animation-delay:.16s}
+.bl-fresh .bl-danger,.bl-fresh .bl-self{animation:blIn .4s cubic-bezier(.2,.8,.3,1)}
+@keyframes blIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@keyframes stepIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes nPop{from{transform:scale(0)}}
+@keyframes callIn{from{opacity:0;transform:scale(.9)}}
+@keyframes sewDown{to{clip-path:inset(0 0 0 0)}}
+
+/* Reduce motion: everything still, nothing hidden */
+html[data-motion="reduce"] .rip{display:none}
+html[data-motion="reduce"] .bl-fresh *,html[data-motion="reduce"] .bl-fresh *::before{animation:none!important;opacity:1!important;clip-path:none!important}
+html[data-motion="reduce"] .bars i{animation:none;height:70%}
+@media (prefers-reduced-motion:reduce){ .rip{display:none} .bl-fresh *,.bl-fresh *::before{animation:none!important;opacity:1!important;clip-path:none!important} html.page-enter *{animation:none!important;stroke-dashoffset:0!important} .bars i{animation:none;height:70%} .btn:active,.chip:active,.ez-call:active,.ez-say:active,.ez-all:active,.bl-tool:active,.bl-pick:active{transform:none} }
 </style>
 </head>
 <body>
@@ -3047,7 +3113,7 @@ window.addEventListener("online",updateOnline); window.addEventListener("offline
 /* ---------------- Read aloud ---------------- */
 let speaking=false, toastTimer=null;
 function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),5000);}
-function stopSpeech(){ NV.token++; if(NV.audio){ try{ NV.audio.pause(); }catch(e){} NV.audio=null; } try{speechSynthesis.cancel()}catch(e){} clearInterval(keepAlive); if(speaking){ speaking=false; setListenUI(); } }
+function stopSpeech(){ npChunk(null); NV.token++; if(NV.audio){ try{ NV.audio.pause(); }catch(e){} NV.audio=null; } try{speechSynthesis.cancel()}catch(e){} clearInterval(keepAlive); if(speaking){ speaking=false; setListenUI(); } }
 function loadVoices(){
   return new Promise(res=>{
     let v=[]; try{v=speechSynthesis.getVoices()}catch(e){}
@@ -4322,6 +4388,7 @@ async function speakChunks(chunks,want,force){
   const playClip=async i=>{ const c=idx&&idx.clips[keys[i]]; if(!c) return false; let buf=null; try{ buf=await nvPack(c[0]); }catch(e){} return !!(buf&&await nvPlay(buf,c[1],c[2],token)); };
   for(let i=0;i<chunks.length;i++){
     if(token!==NV.token) return true;
+    npChunk(chunks[i]);
     if(phoneOk){
       if(await phoneSay(chunks[i],voice,want,token)) continue;
       if(token!==NV.token) return true;
@@ -4333,7 +4400,7 @@ async function speakChunks(chunks,want,force){
       if(voice&&force!=="nv") await phoneSay(chunks[i],voice,want,token);
     }
   }
-  if(token===NV.token){ speaking=false; setListenUI(); }
+  if(token===NV.token){ speaking=false; setListenUI(); npChunk(null); }
   return true;
 }
 async function nvDownloadAll(){
@@ -5433,7 +5500,8 @@ function blMatch(input){
   const out=BOLO.map(x=>{
     const hits=BL_K[x.id].filter(k=>blHit(text,k));
     const score=hits.reduce((s,k)=>s+k.wt,0);
-    return {x,score,hits:[...new Set(hits.map(k=>k.w))]};
+    const ws=[...new Set(hits.map(k=>k.w))];
+    return {x,score,hits:ws.filter(w=>!ws.some(o=>o!==w&&o.includes(w)))};
   }).filter(m=>m.score>=2)
   /* Safety first: violence, sexual violence and child marriage rank a little
      higher when they are clearly mentioned alongside something else. */
@@ -5522,7 +5590,7 @@ function viewBolo(){
     ${others.length?`<div class="bl-alt"><span class="small muted">${tx("Not quite? It could also be:","ঠিক মেলেনি? এটাও হতে পারে:")}</span>${others.map(z=>`<button type="button" class="chip" data-blpick="${z.x.id}">${L(z.x.t)}</button>`).join("")}</div>`:""}
   </section>
   ${x.calls.length?`<section class="section"><h2 class="ez-h2">${tx("Call now","এখনই কল করুন")}</h2><div class="bl-calls">${x.calls.map(([n,l])=>ezCall(n,L(l))).join("")}</div></section>`:""}
-  <section class="section" style="--gc:${c}"><h2 class="ez-h2">${tx("Your path","আপনার পথ")}</h2>
+  <section class="section bl-steps" style="--gc:${c}"><h2 class="ez-h2">${tx("Your path","আপনার পথ")}</h2>
     <button type="button" class="ez-all" data-ezsay="${ezSay(sayAll)}">${icon("speaker")}<span>${tx("Listen to my path","আমার পথ শুনুন")}</span></button>
     ${ezCards(x.steps,c,true)}</section>
   ${blOffices(m,res.dist)}
@@ -5545,7 +5613,7 @@ function blAll(){
     <div class="bl-grid">${BOLO.map(b=>`<button type="button" class="bl-pick" data-blpick="${b.id}" data-blforce="1" style="--gc:${b.c}">${pic(b.p,b.c)}<span>${L(b.t)}</span></button>`).join("")}</div></section>`;
 }
 function blGo(q){
-  S.bl.q=String(q||"").slice(0,400); S.bl.pick=""; stopSpeech();
+  S.bl.q=String(q||"").slice(0,400); S.bl.pick=""; S.bl.fresh=true; stopSpeech(); buzz(8);
   if(route()!=="bolo") location.hash="bolo"; else { render(); window.scrollTo(0,0); }
   setTimeout(()=>{ const h=document.querySelector(".bl-result h2,.bl-none h2"); if(h) h.focus({preventScroll:true}); },60);
 }
@@ -5574,7 +5642,7 @@ document.addEventListener("input",e=>{ if(e.target&&e.target.id==="bl-q") S.bl.q
 document.addEventListener("click",e=>{
   const el=e.target;
   const ex=el.closest("[data-blex]"); if(ex){ blGo(raw(BL_EX[+ex.dataset.blex])); return; }
-  const pk=el.closest("[data-blpick]"); if(pk){ S.bl.pick=pk.dataset.blpick; if(pk.dataset.blforce&&!S.bl.q.trim()) S.bl.q=raw(BOLO.find(b=>b.id===S.bl.pick).t); stopSpeech(); if(route()!=="bolo") location.hash="bolo"; else render(); window.scrollTo(0,0); setTimeout(()=>{ const h=document.querySelector(".bl-result h2"); if(h) h.focus({preventScroll:true}); },60); return; }
+  const pk=el.closest("[data-blpick]"); if(pk){ S.bl.pick=pk.dataset.blpick; S.bl.fresh=true; if(pk.dataset.blforce&&!S.bl.q.trim()) S.bl.q=raw(BOLO.find(b=>b.id===S.bl.pick).t); stopSpeech(); if(route()!=="bolo") location.hash="bolo"; else render(); window.scrollTo(0,0); setTimeout(()=>{ const h=document.querySelector(".bl-result h2"); if(h) h.focus({preventScroll:true}); },60); return; }
   if(el.closest("#bl-mic")){ blListen(); return; }
   if(el.closest("[data-bledit]")){ const b=document.getElementById("bl-q"); if(b){ b.scrollIntoView({block:"center",behavior:reduceMotion()?"auto":"smooth"}); b.focus({preventScroll:true}); b.setSelectionRange(b.value.length,b.value.length); } return; }
   const mp=el.closest("[data-blmap]"); if(mp){ S.mapSel=mp.dataset.blmap; S.mapDiv=(DISTRICTS[S.mapSel]||{}).div||""; return; }
@@ -5633,7 +5701,7 @@ const GLOSS=[
 ];
 const GL_RE=GLOSS.map(g=>({g,res:g.w.map(w=>/^[A-Za-z][A-Za-z -]*$/.test(w)
   ? new RegExp("(^|[^A-Za-z])("+w.replace(/[-]/g,"\\-").replace(/ /g,"[ -]")+")(?![A-Za-z])", w===w.toUpperCase()?"":"i")
-  : new RegExp("(^|[^\\u0980-\\u09FF])("+w+")"))}));
+  : new RegExp("(^|[^\\u0980-\\u09FF])("+w+"(?:[\\u0981-\\u0983\\u09BC\\u09BE-\\u09CC\\u09D7]|\\u09CD[\\u0995-\\u09B9\\u09DC-\\u09DF]?)*)"))}));
 function glAnnotate(root){
   if(!root||S.a11y.gloss==="off"||route()==="words") return;
   const used=new Set(), skip="a,button,textarea,input,select,label,h1,h2,h3,summary,mark,q,.pic,.gl,.bl-said,.tour,.ez-call,.chip,.pill,.org,code,script,style";
@@ -5747,7 +5815,96 @@ function v2AfterRender(){
   const q=document.getElementById("qx");
   if(q){ q.hidden=S.a11y.qx==="off"; q.querySelector("span").textContent=tx("Exit","বের হোন"); q.setAttribute("aria-label",tx("Quick exit: leave NariPath now","দ্রুত বের হোন: এখনই নারীপথ ছেড়ে যান")); }
   glAnnotate(document.getElementById("view"));
+  const v=document.getElementById("view");
+  if(S.bl.fresh&&route()==="bolo"&&!reduceMotion()){ S.bl.fresh=false; v.classList.remove("bl-fresh"); void v.offsetWidth; v.classList.add("bl-fresh"); clearTimeout(v._blT); v._blT=setTimeout(()=>v.classList.remove("bl-fresh"),2600); }
+  else if(S.bl.fresh){ S.bl.fresh=false; }
 }
+
+/* =====================================================================
+   Motion that answers her: every animation here responds to something
+   she did. All of it is off when Reduce motion is on (Settings or phone).
+   ===================================================================== */
+const buzz=ms=>{ if(reduceMotion()) return; try{ navigator.vibrate&&navigator.vibrate(ms); }catch(e){} };
+
+/* ---- 1. The walker goes where she taps ----
+   Tapping a milestone on the home path walks the woman along the stitched
+   path to it, the milestone blooms, then that topic opens. */
+let walkBusy=false;
+document.addEventListener("click",e=>{
+  const k=e.target.closest(".stitch .knot"); if(!k) return;
+  const wk=document.querySelector(".walker"), wp=document.getElementById("walkPath");
+  if(!wk||!wp||reduceMotion()) return;               // no motion: the link works as before
+  e.preventDefault(); e.stopImmediatePropagation(); if(walkBusy) return; walkBusy=true;
+  const am=wk.querySelector("animateMotion"); if(am) am.remove();
+  const c=k.querySelector("circle.bg"), cx=+c.getAttribute("cx"), cy=+c.getAttribute("cy"), L=wp.getTotalLength();
+  let to=0,bd=1e9; for(let i=0;i<=240;i++){ const l=L*i/240, p=wp.getPointAtLength(l), d=(p.x-cx)**2+(p.y-cy)**2; if(d<bd){ bd=d; to=l; } }
+  const from0=(S.walkF!=null?S.walkF:.975)*L; to=Math.max(0,Math.min(L,to+(to<from0?16:-16)));
+  const from=from0, dur=Math.min(1100,320+Math.abs(to-from)*2.2), fig=wk.querySelector(".walker-fig");
+  fig.classList.add("walking"); fig.classList.toggle("back",to<from);
+  const t0=performance.now();
+  const go=pillar=>{ walkBusy=false; S.q="";S.district="";S.cost="";S.status="";S.stage="";S.pillar=pillar; location.hash="explore"; };
+  const frame=now=>{
+    if(!document.contains(wk)){ walkBusy=false; return; }
+    const t=Math.min(1,(now-t0)/dur), ease=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, p=wp.getPointAtLength(from+(to-from)*ease);
+    wk.setAttribute("transform",`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+    if(t<1){ requestAnimationFrame(frame); return; }
+    S.walkF=to/L; fig.classList.remove("walking"); k.classList.add("bloom"); celebrate(k.querySelector("circle.bg")); buzz(14);
+    setTimeout(()=>go(+k.dataset.pillar),460);
+  };
+  requestAnimationFrame(frame);
+},true);
+
+/* ---- 2. Follow along while NariPath reads ----
+   The sentence being read is highlighted like a marker pen and scrolled
+   into view, so a woman who reads slowly can follow with her eyes. */
+const rdNorm=s=>String(s||"").normalize("NFC").replace(/[\s।॥,.!?;:"'`’‘“”()\[\]\-–—…/|]+/g,"");
+let rdEl=null;
+function npChunk(ch){
+  if(rdEl){ rdEl.classList.remove("reading"); rdEl=null; }
+  if(!ch){ document.querySelectorAll(".on-air").forEach(b=>{ b.classList.remove("on-air"); const s=b.querySelector(".bars"); if(s) s.remove(); }); return; }
+  const key=rdNorm(ch).slice(0,16); if(key.length<4) return;
+  const roots=[document.getElementById("gl-sheet"),document.querySelector(".tour"),document.getElementById("view")].filter(Boolean);
+  let best=null;
+  for(const root of roots){
+    for(const el of root.querySelectorAll("h1,h2,h3,p,li,dd,dt,td,th,summary,blockquote,label,.ez-t,.bl-sure,.tour p")){
+      if(el.closest(".bl-box,nav,script,.gl")) continue;
+      const t=rdNorm(el.textContent); if(t.includes(key)&&(!best||t.length<best.len)) best={el,len:t.length};
+    }
+    if(best) break;
+  }
+  if(!best) return;
+  rdEl=best.el.closest(".ez-card")||best.el; rdEl.classList.add("reading");
+  const r=rdEl.getBoundingClientRect();
+  if(r.top<90||r.bottom>innerHeight-120) rdEl.scrollIntoView({block:"center",behavior:reduceMotion()?"auto":"smooth"});
+}
+/* Sound bars on the Listen button that is playing. */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-ezsay]"); if(!b||b.classList.contains("on-air")) return;
+  let n=0; const tick=()=>{ if(!document.contains(b)) return;
+    if(speaking){ b.classList.add("on-air"); const s=document.createElement("span"); s.className="bars"; s.setAttribute("aria-hidden","true"); s.innerHTML="<i></i><i></i><i></i><i></i>"; b.prepend(s); return; }
+    if(++n<15) setTimeout(tick,100); };
+  setTimeout(tick,40);
+},true);
+
+/* ---- 3. A stitch where she taps ----
+   A small running-stitch ring answers each tap on a card or button. */
+const RIP_SEL=".btn,.chip,.ez-card,.ez-call,.ez-say,.ez-all,.bl-tool,.bl-pick,.bl-mic,.res,.svc,.pillar,.ps-banner,.ez-banner,nav.tabs a,.qx,.knot,.set-seg button,.ez-opt,.ez-hub a";
+document.addEventListener("pointerdown",e=>{
+  if(reduceMotion()||e.button>0) return;
+  const t=e.target.closest(RIP_SEL); if(!t) return;
+  const r=document.createElement("span"); r.className="rip"; r.style.left=e.clientX+"px"; r.style.top=e.clientY+"px";
+  if(t.closest(".qx")) r.classList.add("red");
+  document.body.appendChild(r); setTimeout(()=>r.remove(),560);
+},{passive:true});
+
+/* ---- 4. Small touches ---- */
+document.addEventListener("click",e=>{ if(e.target.closest('a[href^="tel:"]')) buzz(18); });
+const celebrateBase=celebrate; celebrate=function(el){ celebrateBase(el); buzz(12); };
+/* Fresh pages: pictures draw themselves once, when a page opens (not on every redraw). */
+let enterTimer=null;
+function markPageEnter(){ if(reduceMotion()) return; const d=document.documentElement; d.classList.add("page-enter"); clearTimeout(enterTimer); enterTimer=setTimeout(()=>d.classList.remove("page-enter"),1400); }
+window.addEventListener("hashchange",markPageEnter);
+markPageEnter();
 
 /* ---------- Map ---------- */
 S.mapSel=""; S.mapDiv=""; S.mapVB=null; S.mapCoast=false;
@@ -5959,7 +6116,7 @@ function render(){
   if(rv){ try{ rv.style.setProperty("--len", Math.ceil(rv.getTotalLength())); }catch(e){} if(!S.sewn) setTimeout(()=>{S.sewn=true;},3200); }
   if(reduceMotion()) S.sewn=true;
   const wk=document.querySelector(".walker"), wp=document.getElementById("walkPath");
-  if(wk&&wp&&!wk.querySelector("animateMotion")){ try{ const pt=wp.getPointAtLength(wp.getTotalLength()*.975); wk.setAttribute("transform",`translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`); }catch(e){} }
+  if(wk&&wp&&!wk.querySelector("animateMotion")){ try{ const pt=wp.getPointAtLength(wp.getTotalLength()*(S.walkF!=null?S.walkF:.975)); wk.setAttribute("transform",`translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`); }catch(e){} }
 }
 function reduceMotion(){ if(S.a11y.motion==="reduce") return true; try{ return matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } }
 let lastRoute=route();
