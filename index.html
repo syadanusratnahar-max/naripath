@@ -1218,6 +1218,34 @@ html[data-simple="on"] .ez-strip .section-head a{display:none}
 :root[data-theme="dark"] .bl-kicker{color:color-mix(in srgb,var(--gc) 45%,#fff)}
 html[data-motion="reduce"] .bl-mic.on::after{animation:none;opacity:1}
 @media (prefers-reduced-motion:reduce){ .bl-mic.on::after{animation:none;opacity:1} }
+/* ---------- NariPath 2.0 essentials ---------- */
+.qx{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex:none;min-height:40px;padding:0 11px 0 8px;border-radius:999px;border:0;background:#c42b3a;color:#fff;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;box-shadow:0 6px 14px -8px rgba(196,43,58,.9)}
+.qx svg{width:16px;height:16px}
+.qx[hidden]{display:none}
+.qx:focus-visible{outline:3px solid #c42b3a;outline-offset:2px}
+.gl{all:unset;cursor:pointer;color:inherit;text-decoration:underline dotted color-mix(in srgb,var(--primary) 70%,transparent);text-decoration-thickness:2px;text-underline-offset:4px;border-radius:4px}
+.gl:hover{background:color-mix(in srgb,var(--primary) 10%,transparent)}
+.gl:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.gl-sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 12px calc(84px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
+.gl-card{pointer-events:auto;width:min(560px,100%);display:grid;grid-template-columns:auto 1fr;gap:12px;padding:16px;border-radius:22px;background:var(--surface);color:var(--text);border:1.5px solid color-mix(in srgb,var(--primary) 30%,var(--line));box-shadow:0 24px 60px -20px rgba(43,29,63,.55)}
+.gl-card .pic{width:44px;height:44px;border-radius:14px}
+.gl-card .pic svg{width:30px;height:30px}
+.gl-card h2{margin:2px 0 6px;font-size:1.2rem}
+.gl-card h2:focus{outline:none}
+.gl-card p{margin:0 0 10px;line-height:1.6}
+.gl-act{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gl-act .btn{margin-left:auto;min-height:44px}
+.gl-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.gl-list li{padding:14px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line)}
+.gl-list b{font-size:1.08rem}
+.gl-list p{margin:4px 0 8px;line-height:1.6}
+.people-banner{margin-top:16px}
+.rp-send{display:grid;gap:8px;margin-top:12px}
+.rp-send textarea{font:inherit;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--text)}
+@media (max-width:430px){ header.top{padding-left:12px;padding-right:12px;gap:8px} header.top .top-right{gap:6px} header.top .brand{gap:6px} header.top .brand b{font-size:1.15rem} }
+@media (max-width:360px){ header.top .brand b{display:none} }
+@media (min-width:960px){ .gl-sheet{padding-bottom:24px} }
+:root[data-theme="dark"] .gl-card{box-shadow:0 24px 60px -20px rgba(0,0,0,.85)}
 </style>
 </head>
 <body>
@@ -1229,6 +1257,7 @@ html[data-motion="reduce"] .bl-mic.on::after{animation:none;opacity:1}
       <b>Nari<span>Path</span></b>
     </a>
     <div class="top-right">
+      <button type="button" class="qx" id="qx" aria-label="Quick exit: leave NariPath now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>বের হোন</span></button>
       <a class="aa gear" id="aa-btn" href="#settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
       <div class="lang" role="group" aria-label="Language">
         <button id="lang-bn" type="button" data-lang="bn">বাংলা</button>
@@ -2161,7 +2190,7 @@ GUIDES.push(
   related:["nlaso"], sources:["ekyc","bankDocs","mfs14","mfs14docs","wallet"]}
 );
 
-const A11Y_DEFAULT={text:"normal",contrast:"normal",simple:"off",motion:"normal",theme:"light",voice:"auto",voiceName:"",rate:"normal"};
+const A11Y_DEFAULT={qx:"on",gloss:"on",text:"normal",contrast:"normal",simple:"off",motion:"normal",theme:"light",voice:"auto",voiceName:"",rate:"normal"};
 /* ---------------- State ---------------- */
 const store = {
   get(k,d){try{const v=localStorage.getItem("naripath:"+k);return v?JSON.parse(v):d}catch(e){return d}},
@@ -2365,6 +2394,7 @@ function viewHome(){
     </div>
   </section>
 
+  ${peopleBanner()}
   <section class="section card" aria-labelledby="help-h">
     <h2 id="help-h">${t("helpTitle")}</h2>
     <div>
@@ -2491,7 +2521,7 @@ function viewResource(id){
     </dl>
   </section>
   <section class="section card" aria-live="polite">
-    ${S.reportDone ? `<p class="small">✓ ${t("reportThanks")}</p><p class="small muted">${t("reportLocal")}</p><button type="button" class="copy" data-copy="${esc(reportText(r))}">${t("copyReport")}</button>`
+    ${S.reportDone ? `<p class="small">✓ ${t("reportThanks")}</p><p class="small muted">${t("reportLocal")}</p><button type="button" class="copy" data-copy="${esc(reportText(r))}">${t("copyReport")}</button>${reportSendBlock(r)}`
       : S.reportOpen ? `<h3>${t("reportQ")}</h3><div class="report-opts">
           ${["contact","link","closed","eligibility","wrong","outdated"].map(k=>`<button type="button" data-report="${k}" data-rid="${esc(r.id)}">${t("rp_"+k)}</button>`).join("")}
         </div><button type="button" class="back" data-reportcancel="1">${t("cancel")}</button>`
@@ -2794,6 +2824,7 @@ function viewLearn(){
     </section>
     ${periodBanner()}
     <a class="ps-banner ez-banner" href="#daily" style="--gc:#5056e6">${pic("hands","#5056e6")}<span><b>${tx("Everyday help","প্রতিদিনের সাহায্য")}</b><span>${tx("Online safety, money, wages, feeling better, food and more","অনলাইন নিরাপত্তা, টাকা, মজুরি, মন ভালো রাখা, খাবার ও আরও")}</span></span>${icon("chev","chev")}</a>
+    <a class="ps-banner ez-banner" href="#words" style="--gc:#5a3fd1">${pic("ask","#5a3fd1")}<span><b>${tx("Hard words, explained","কঠিন শব্দের সহজ মানে")}</b><span>${tx("Legal aid, denmohor, affidavit and more, in plain words","আইনি সহায়তা, দেনমোহর, হলফনামা ও আরও শব্দ, সহজ ভাষায়")}</span></span>${icon("chev","chev")}</a>
     <h2>${t("docsTitle")}</h2><p class="small muted">${t("docsSub")}</p>
     <div class="list">${GUIDES.filter(g=>g.kind==="doc").map(g=>`<a class="res guide-card" href="#g-${g.id}" ${pc(g.p)}>
         <div style="display:flex;gap:12px;align-items:flex-start"><span class="ico">${icon(g.icon)}</span>
@@ -4140,6 +4171,7 @@ function viewSettings(){
     ${row(t("textSize"),"",seg("text",[["normal",t("tsNormal")],["large",t("tsLarge")],["xl",t("tsXl")]],t("textSize")))}
     ${row(t("contrastL"),tx("Stronger colours and borders.","গাঢ় রং ও স্পষ্ট বর্ডার।"),onoff("contrast","high","normal"))}
     ${row(t("simpleL"),t("simpleNote"),onoff("simple","on","off"))}
+    ${row(tx("Explain hard words","কঠিন শব্দের মানে দেখান"),tx("Underlined words show a short meaning when you tap them.","দাগ দেওয়া শব্দে চাপ দিলে ছোট করে মানে দেখাবে।"),onoff("gloss","on","off"))}
     ${row(t("motionL"),tx("Turns off moving pictures and effects.","নড়াচড়া করা ছবি ও ইফেক্ট বন্ধ করে।"),onoff("motion","reduce","normal"))}
     <div class="set-preview" aria-hidden="true"><b>${tx("Preview","নমুনা")}</b><span>${tx("This is how text will look.","লেখা এভাবে দেখাবে।")}</span></div>
   </section>
@@ -4179,6 +4211,7 @@ function viewSettings(){
     <p class="small">${tx("Nothing you enter is sent anywhere. These are kept only in this browser on this phone:","আপনি যা লেখেন তা কোথাও পাঠানো হয় না। শুধু এই ফোনের এই ব্রাউজারে থাকে:")}</p>
     <ul class="small">${["st1","st2","st3","st9","st10","st11","st12","st13","st14","st7","st4","st8","st5","st6"].map(k=>`<li>${t(k)}</li>`).join("")}</ul>
     <p class="small">${t("storedNot")}</p>
+    ${row(tx("Quick exit button","দ্রুত বের হওয়ার বোতাম"),tx("The red Exit button (or pressing Esc twice) leaves NariPath at once for a weather page. It can't erase your browser history: to hide visits, use a private or incognito tab, or delete history in the browser.","লাল \"বের হোন\" বোতাম (বা দুবার Esc চাপলে) সাথে সাথে নারীপথ ছেড়ে আবহাওয়ার পাতায় চলে যায়। এটি ব্রাউজারের ইতিহাস মুছতে পারে না: ভিজিট গোপন রাখতে প্রাইভেট বা ইনকগনিটো ট্যাব ব্যবহার করুন, বা ব্রাউজার থেকে ইতিহাস মুছুন।"),onoff("qx","on","off"))}
     <button type="button" class="btn danger" id="clear-btn">${S.clearArmed?t("confirmClear"):t("clearData")}</button>
   </section>
 
@@ -4524,6 +4557,7 @@ function pcalCard(){
 const TOUR=[
   {sel:null,lang:true,t:K("Welcome to NariPath","নারীপথে স্বাগতম"),b:K("NariPath helps women in Bangladesh find services, rights and support, all in one place. This short guide shows you how to use it.","নারীপথ বাংলাদেশের নারীদের সেবা, অধিকার ও সহায়তা এক জায়গায় খুঁজে পেতে সাহায্য করে। এই ছোট গাইডে দেখানো হবে কীভাবে ব্যবহার করবেন।")},
   {sel:"header .lang",t:K("Choose your language","ভাষা বেছে নিন"),b:K("Switch between Bangla and English here at any time.","যেকোনো সময় এখানে বাংলা বা ইংরেজি বেছে নিন।")},
+  {sel:"#qx",t:K("Quick exit","দ্রুত বের হোন"),b:K("If someone comes near, press the red Exit button. NariPath closes at once and a weather page opens. It does not erase your browser history.","কেউ কাছে এলে লাল \"বের হোন\" বোতাম চাপুন। নারীপথ সাথে সাথে বন্ধ হয়ে আবহাওয়ার পাতা খুলবে। এটি ব্রাউজারের ইতিহাস মোছে না।")},
   {sel:"#bl-form",t:K("Just say it","বলুন"),b:K("Not sure where to look? Type or speak your problem here in your own words. NariPath shows who to call, what to do next and which tools help. Nothing you write is saved.","কোথায় খুঁজবেন বুঝতে পারছেন না? এখানে নিজের ভাষায় সমস্যাটা লিখুন বা বলুন। কাকে কল করবেন, এরপর কী করবেন আর কোন টুল কাজে আসবে, নারীপথ দেখাবে। যা লিখবেন তা সংরক্ষণ হয় না।")},
   {sel:".svc",t:K("Useful tools","দরকারি টুল"),b:K("Allowances, mother and baby care, disaster help, the map, the period calendar and more. Tap any picture to open it.","ভাতা, মা ও শিশুর যত্ন, দুর্যোগে সহায়তা, মানচিত্র, পিরিয়ড ক্যালেন্ডার ও আরও অনেক কিছু। যেকোনো ছবিতে চাপ দিয়ে খুলুন।")},
   {sel:".ez-strip",t:K("Everyday help","প্রতিদিনের সাহায্য"),b:K("Big pictures for daily problems: online safety, money, wages, feeling better, food. Tap one. Every page can be read aloud.","প্রতিদিনের সমস্যার জন্য বড় ছবি: অনলাইন নিরাপত্তা, টাকা, মজুরি, মন ভালো রাখা, খাবার। একটিতে চাপ দিন। প্রতিটি পাতা শুনেও নেওয়া যায়।")},
@@ -5494,6 +5528,7 @@ function viewBolo(){
   ${blOffices(m,res.dist)}
   ${!res.dist&&x.off.length?`<p class="small muted bl-tip">${tx("Tip: add your district (for example \"I live in Rangpur\") to see offices near you.","টিপ: আপনার জেলার নাম লিখুন (যেমন \"আমি রংপুরে থাকি\"), কাছের অফিস দেখাবে।")}</p>`:""}
   <section class="section"><h2 class="ez-h2">${tx("Open in NariPath","নারীপথে খুলুন")}</h2><div class="bl-tools">${x.tools.map(blTool).join("")}</div></section>
+  ${peopleBanner()}
   ${res2.length||extra.length?`<section class="section"><h2 class="ez-h2">${tx("Services that can help","যে সেবাগুলো সাহায্য করতে পারে")}</h2><div class="list">${[...res2,...extra].slice(0,6).map(r=>resCard(r)).join("")}</div></section>`:""}
   <section class="section bl-share card"><p class="small">${tx("Helping someone else? Share these steps with her. Nothing about you is included.","অন্য কাউকে সাহায্য করছেন? ধাপগুলো তাকে পাঠান। আপনার কোনো তথ্য যাবে না।")}</p>
     <a class="btn ghost" href="https://wa.me/?text=${encodeURIComponent(blShareText(x))}" target="_blank" rel="noopener noreferrer">${icon("share")} WhatsApp</a>
@@ -5545,6 +5580,174 @@ document.addEventListener("click",e=>{
   const mp=el.closest("[data-blmap]"); if(mp){ S.mapSel=mp.dataset.blmap; S.mapDiv=(DISTRICTS[S.mapSel]||{}).div||""; return; }
 });
 window.addEventListener("hashchange",()=>{ if(location.hash.slice(1)!=="bolo"&&blRec){ try{ blRec.abort(); }catch(e){} } });
+
+/* =====================================================================
+   NariPath 2.0 essentials: Quick Exit, hard words explained,
+   "Need a real person?", and community reports to a review form.
+   ===================================================================== */
+
+/* ---- Quick Exit ----
+   Leaves NariPath at once for a harmless page and replaces this page in the
+   tab's history, so Back does not return to it. It cannot erase browser
+   history, so the app says so plainly (Settings and the exit note). */
+const QX_URL="https://www.google.com/search?q=%E0%A6%86%E0%A6%9C%E0%A6%95%E0%A7%87%E0%A6%B0+%E0%A6%86%E0%A6%AC%E0%A6%B9%E0%A6%BE%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE"; // "আজকের আবহাওয়া" (today's weather)
+function quickExit(){
+  try{ stopSpeech(); }catch(e){}
+  S.bl.q=""; S.mb={mode:"",due:"",months:"",dob:"",dist:""};
+  try{ document.getElementById("view").innerHTML=""; document.title="Weather"; }catch(e){}
+  try{ (window.top||window).location.replace(QX_URL); }catch(e){ location.replace(QX_URL); }
+}
+let qxEsc=0;
+document.addEventListener("keydown",e=>{ if(e.key!=="Escape"||S.a11y.qx==="off") return; const n=Date.now(); if(n-qxEsc<700){ quickExit(); } qxEsc=n; });
+document.addEventListener("click",e=>{ if(e.target.closest("#qx")){ e.preventDefault(); quickExit(); } });
+
+/* ---- Hard words explained ----
+   The first time a hard word appears on a page it becomes tappable; a tap
+   opens a short plain-language meaning with Listen. */
+const GLOSS=[
+ {id:"legalaid",w:["আইনি সহায়তা","লিগ্যাল এইড","legal aid"],t:K("Legal aid","আইনি সহায়তা"),m:K("Free help from a lawyer, paid for by the government or an organisation. They explain your rights and can go to court with you.","বিনামূল্যে আইনজীবীর সাহায্য, খরচ দেয় সরকার বা কোনো সংস্থা। তারা আপনার অধিকার বুঝিয়ে বলে, দরকারে আপনার হয়ে আদালতে যায়।")},
+ {id:"elig",w:["যোগ্যতা","eligibility","eligible"],t:K("Eligibility","যোগ্যতা"),m:K("The rules about who can get a service, such as age, income or where you live.","কে একটি সেবা পাবে তার শর্ত, যেমন বয়স, আয় বা কোথায় থাকেন।")},
+ {id:"affidavit",w:["হলফনামা","এফিডেভিট","affidavit"],t:K("Affidavit","হলফনামা"),m:K("A written statement you sign in front of a lawyer or magistrate, promising it is true. Often needed to correct papers.","আইনজীবী বা ম্যাজিস্ট্রেটের সামনে সই করা লিখিত বক্তব্য, যেখানে বলা হয় তথ্যগুলো সত্য। কাগজ সংশোধনে প্রায়ই লাগে।")},
+ {id:"mohor",w:["দেনমোহর","মোহরানা","denmohor","dower"],t:K("Denmohor","দেনমোহর"),m:K("Money or property the husband must give his wife under the marriage contract. It is her right, written in the kabinnama.","বিয়ের চুক্তি অনুযায়ী স্বামী স্ত্রীকে যে টাকা বা সম্পদ দিতে বাধ্য। এটি স্ত্রীর অধিকার, কাবিননামায় লেখা থাকে।")},
+ {id:"kabin",w:["কাবিননামা","kabinnama"],t:K("Kabinnama","কাবিননামা"),m:K("The marriage registration paper. It shows the denmohor and other terms. The Kazi office keeps a copy.","বিয়ের নিবন্ধনের কাগজ। এতে দেনমোহর ও অন্যান্য শর্ত লেখা থাকে। কাজী অফিসে এর কপি থাকে।")},
+ {id:"maint",w:["ভরণপোষণ","খোরপোষ","maintenance"],t:K("Maintenance","ভরণপোষণ"),m:K("Money for food, housing and daily needs that a husband must give his wife and children, including for a period after divorce.","খাবার, থাকা ও দৈনন্দিন খরচের টাকা, যা স্বামীকে স্ত্রী ও সন্তানদের দিতে হয়, তালাকের পরেও কিছু সময় পর্যন্ত।")},
+ {id:"custody",w:["হেফাজত","custody"],t:K("Custody","হেফাজত"),m:K("Who the children live with and who looks after them. A family court can decide if parents disagree.","সন্তানরা কার কাছে থাকবে ও কে দেখাশোনা করবে। বাবা-মা একমত না হলে পারিবারিক আদালত সিদ্ধান্ত দিতে পারে।")},
+ {id:"famcourt",w:["পারিবারিক আদালত","family court"],t:K("Family court","পারিবারিক আদালত"),m:K("A court for marriage matters: divorce, denmohor, maintenance and children. Legal aid can help you file a case for free.","বিয়ে-সংক্রান্ত বিষয়ের আদালত: তালাক, দেনমোহর, ভরণপোষণ ও সন্তান। লিগ্যাল এইড বিনামূল্যে মামলা করতে সাহায্য করে।")},
+ {id:"mediation",w:["মধ্যস্থতা","mediation"],t:K("Mediation","মধ্যস্থতা"),m:K("A meeting where a neutral person helps both sides agree, without going to court.","একজন নিরপেক্ষ মানুষ দুই পক্ষকে আদালতে না গিয়ে একমত হতে সাহায্য করেন।")},
+ {id:"stipend",w:["উপবৃত্তি","stipend"],t:K("Stipend","উপবৃত্তি"),m:K("A small regular payment to help a student keep studying. You don't pay it back.","পড়াশোনা চালিয়ে যেতে শিক্ষার্থীকে দেওয়া নিয়মিত অল্প টাকা। এটি ফেরত দিতে হয় না।")},
+ {id:"scholar",w:["বৃত্তি","scholarship"],t:K("Scholarship","বৃত্তি"),m:K("Money for studying, usually for good results or need. You don't pay it back.","পড়াশোনার জন্য টাকা, সাধারণত ভালো ফলাফল বা প্রয়োজনের ভিত্তিতে। এটি ফেরত দিতে হয় না।")},
+ {id:"nid",w:["এনআইডি","জাতীয় পরিচয়পত্র","NID"],t:K("NID","এনআইডি"),m:K("National ID card. Bangladeshi citizens get it from age 18. Needed for allowances, bank and mobile accounts, and SIM cards.","জাতীয় পরিচয়পত্র। ১৮ বছর থেকে বাংলাদেশি নাগরিকরা পান। ভাতা, ব্যাংক ও মোবাইল অ্যাকাউন্ট, সিম কার্ডে লাগে।")},
+ {id:"birthreg",w:["জন্মনিবন্ধন","জন্ম নিবন্ধন","birth registration","birth certificate"],t:K("Birth registration","জন্মনিবন্ধন"),m:K("The official record of a person's birth. Needed for school, NID and passport. Done at the Union Parishad or city office.","জন্মের সরকারি নথি। স্কুল, এনআইডি ও পাসপোর্টে লাগে। ইউনিয়ন পরিষদ বা সিটি অফিসে করা হয়।")},
+ {id:"trade",w:["ট্রেড লাইসেন্স","trade licence","trade license"],t:K("Trade licence","ট্রেড লাইসেন্স"),m:K("Permission from the local council to run a business. Banks usually ask for it before a loan.","ব্যবসা চালানোর জন্য স্থানীয় পরিষদের অনুমতি। ঋণের আগে ব্যাংক সাধারণত এটি চায়।")},
+ {id:"occ",w:["ওয়ান-স্টপ ক্রাইসিস","One-Stop Crisis"],t:K("One-Stop Crisis Centre","ওয়ান-স্টপ ক্রাইসিস সেন্টার"),m:K("A unit in medical college hospitals for women and children who faced violence. Treatment, police help, legal aid and counselling in one place, free.","নির্যাতনের শিকার নারী ও শিশুদের জন্য মেডিকেল কলেজ হাসপাতালের ইউনিট। চিকিৎসা, পুলিশি সহায়তা, আইনি সহায়তা ও কাউন্সেলিং এক জায়গায়, বিনামূল্যে।")},
+ {id:"udc",w:["ইউনিয়ন ডিজিটাল সেন্টার","Union Digital Centre"],t:K("Union Digital Centre","ইউনিয়ন ডিজিটাল সেন্টার"),m:K("A government service point at the Union Parishad. They fill online forms for a small fee: birth registration, NID, allowances, land records.","ইউনিয়ন পরিষদের সরকারি সেবাকেন্দ্র। অল্প ফিতে অনলাইন ফরম পূরণ করে: জন্মনিবন্ধন, এনআইডি, ভাতা, জমির কাগজ।")},
+ {id:"uno",w:["ইউএনও","UNO"],t:K("UNO","ইউএনও"),m:K("Upazila Nirbahi Officer: the top government officer of an upazila. Can act on child marriage and other local problems.","উপজেলা নির্বাহী অফিসার: উপজেলার প্রধান সরকারি কর্মকর্তা। বাল্যবিবাহসহ স্থানীয় সমস্যায় ব্যবস্থা নিতে পারেন।")},
+ {id:"anc",w:["গর্ভকালীন চেকআপ","antenatal"],t:K("Antenatal check-up","গর্ভকালীন চেকআপ"),m:K("Health check-ups during pregnancy to keep mother and baby safe. Free at government health centres.","মা ও শিশুকে নিরাপদ রাখতে গর্ভাবস্থায় স্বাস্থ্য পরীক্ষা। সরকারি স্বাস্থ্যকেন্দ্রে বিনামূল্যে।")},
+ {id:"epi",w:["ইপিআই","EPI"],t:K("EPI","ইপিআই"),m:K("The government's free vaccine programme for children and pregnant women.","শিশু ও গর্ভবতী নারীদের জন্য সরকারের বিনামূল্যের টিকা কর্মসূচি।")},
+ {id:"anaemia",w:["রক্তস্বল্পতা","রক্তশূন্যতা","anaemia","anemia"],t:K("Anaemia","রক্তস্বল্পতা"),m:K("Not enough healthy blood, often from too little iron. Makes you tired, weak and dizzy.","শরীরে যথেষ্ট সুস্থ রক্ত না থাকা, প্রায়ই আয়রনের ঘাটতিতে। ক্লান্ত, দুর্বল ও মাথা ঘোরা লাগে।")},
+ {id:"collateral",w:["জামানত","collateral"],t:K("Collateral","জামানত"),m:K("Something valuable, like land or gold, a lender can keep if a loan is not repaid. Some loans for women need none.","জমি বা সোনার মতো মূল্যবান কিছু, ঋণ শোধ না হলে ঋণদাতা যা রেখে দিতে পারে। নারীদের কিছু ঋণে জামানত লাগে না।")},
+ {id:"refin",w:["পুনঃঅর্থায়ন","refinance"],t:K("Refinance scheme","পুনঃঅর্থায়ন"),m:K("Bangladesh Bank gives money to banks so they can lend to people like women entrepreneurs at a low interest rate.","বাংলাদেশ ব্যাংক অন্য ব্যাংকগুলোকে টাকা দেয়, যাতে তারা নারী উদ্যোক্তাদের মতো মানুষকে কম সুদে ঋণ দিতে পারে।")},
+ {id:"khatian",w:["খতিয়ান","khatian"],t:K("Khatian","খতিয়ান"),m:K("The land record that shows who owns a piece of land and how much.","জমির রেকর্ড, যেখানে লেখা থাকে কে জমির মালিক ও কতটুকু।")},
+ {id:"mutation",w:["নামজারি","mutation"],t:K("Mutation","নামজারি"),m:K("Changing the land record into the new owner's name, after buying or inheriting land.","জমি কেনা বা উত্তরাধিকারে পাওয়ার পর রেকর্ডে নতুন মালিকের নাম তোলা।")},
+ {id:"otp",w:["ওটিপি","OTP"],t:K("OTP / code","ওটিপি / কোড"),m:K("A one-time code sent to your phone by SMS. Never tell it to anyone, even someone who says they are from bKash or the police.","এসএমএসে ফোনে আসা এককালীন কোড। কাউকে বলবেন না, বিকাশ বা পুলিশ পরিচয় দিলেও না।")}
+];
+const GL_RE=GLOSS.map(g=>({g,res:g.w.map(w=>/^[A-Za-z][A-Za-z -]*$/.test(w)
+  ? new RegExp("(^|[^A-Za-z])("+w.replace(/[-]/g,"\\-").replace(/ /g,"[ -]")+")(?![A-Za-z])", w===w.toUpperCase()?"":"i")
+  : new RegExp("(^|[^\\u0980-\\u09FF])("+w+")"))}));
+function glAnnotate(root){
+  if(!root||S.a11y.gloss==="off"||route()==="words") return;
+  const used=new Set(), skip="a,button,textarea,input,select,label,h1,h2,h3,summary,mark,q,.pic,.gl,.bl-said,.tour,.ez-call,.chip,.pill,.org,code,script,style";
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.trim().length<3||n.parentElement.closest(skip)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const nodes=[]; for(let n;(n=walker.nextNode());) nodes.push(n);
+  for(const node of nodes){
+    let text=node.nodeValue, hit=null;
+    for(const {g,res} of GL_RE){ if(used.has(g.id)) continue; for(const re of res){ const m=re.exec(text); if(m&&(!hit||m.index<hit.i)) hit={g,i:m.index+m[1].length,len:m[2].length}; } }
+    if(!hit) continue;
+    used.add(hit.g.id);
+    const b=document.createElement("button"); b.type="button"; b.className="gl"; b.dataset.gl=hit.g.id; b.textContent=text.slice(hit.i,hit.i+hit.len);
+    b.setAttribute("aria-label",b.textContent+" — "+tx("what does this mean?","এর মানে কী?"));
+    const after=document.createTextNode(text.slice(hit.i+hit.len));
+    node.nodeValue=text.slice(0,hit.i); node.after(b,after);
+    if(used.size>=6) break;
+  }
+}
+function glOpen(id,from){
+  const g=GLOSS.find(x=>x.id===id); if(!g) return;
+  glClose(); EZ.say=EZ.say||[];
+  const d=document.createElement("div"); d.className="gl-sheet"; d.id="gl-sheet"; d.setAttribute("role","dialog"); d.setAttribute("aria-modal","false"); d.setAttribute("aria-labelledby","gl-h");
+  d.innerHTML=`<div class="gl-card">${pic("ask","var(--primary)")}<div><span class="small muted">${tx("What does this mean?","এর মানে কী?")}</span><h2 id="gl-h" tabindex="-1">${L(g.t)}</h2><p>${L(g.m)}</p>
+    <div class="gl-act"><button type="button" class="ez-say" data-ezsay="${ezSay(raw(g.t)+"।\n"+raw(g.m))}">${icon("speaker")}<span>${tx("Listen","শুনুন")}</span></button><a class="small" href="#words">${tx("All explained words","সব শব্দের মানে")}</a><button type="button" class="btn ghost" data-glclose="1">${tx("Close","বন্ধ করুন")}</button></div></div></div>`;
+  document.body.appendChild(d); glFrom=from||null;
+  setTimeout(()=>{ const h=document.getElementById("gl-h"); if(h) h.focus(); },20);
+}
+let glFrom=null;
+function glClose(){ const d=document.getElementById("gl-sheet"); if(d){ d.remove(); if(glFrom&&document.contains(glFrom)) glFrom.focus(); glFrom=null; } }
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-gl]"); if(g){ glOpen(g.dataset.gl,g); return; }
+  if(e.target.closest("[data-glclose]")||(e.target.id==="gl-sheet")){ glClose(); return; }
+  if(document.getElementById("gl-sheet")&&!e.target.closest("#gl-sheet")&&!e.target.closest("[data-ezsay]")) glClose();
+});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&document.getElementById("gl-sheet")) glClose(); });
+window.addEventListener("hashchange",glClose);
+function viewWords(){
+  EZ.say=[];
+  return `${backLink("#learn",t("learnTitle"))}
+  ${ezHero("ask","#5a3fd1",K("Hard words, explained","কঠিন শব্দের সহজ মানে"),K("Words you will meet in offices, forms and on this app, in plain language.","অফিসে, ফরমে আর এই অ্যাপে যে শব্দগুলো পাবেন, সহজ ভাষায়।"))}
+  ${ezListenAll(GLOSS.map(g=>({t:g.t,b:g.m})))}
+  <ul class="gl-list">${GLOSS.map(g=>`<li id="w-${g.id}"><b>${L(g.t)}</b><p>${L(g.m)}</p>${ezSayBtn(raw(g.t)+"।\n"+raw(g.m))}</li>`).join("")}</ul>
+  <p class="small muted">${tx("General explanations, not legal or medical advice.","সাধারণ ব্যাখ্যা, আইনি বা চিকিৎসা পরামর্শ নয়।")}</p>`;
+}
+
+/* ---- Need a real person? ---- */
+const PEOPLE=[
+  {h:K("Right now","এখনই"),c:"#c42b3a",list:[
+    {p:"call",t:K("Emergency: police, fire, ambulance","জরুরি: পুলিশ, ফায়ার, অ্যাম্বুলেন্স"),b:K("Free from any phone, day and night.","যেকোনো ফোন থেকে বিনামূল্যে, দিন-রাত।"),call:["999",K("Emergency","জরুরি সেবা")]},
+    {p:"shield",t:K("Violence against women and children","নারী ও শিশু নির্যাতন"),b:K("Advice, rescue and referral. Free, 24 hours.","পরামর্শ, উদ্ধার ও প্রয়োজনীয় জায়গায় পাঠানো। বিনামূল্যে, ২৪ ঘণ্টা।"),call:["109",K("National helpline","জাতীয় হেল্পলাইন")]}]},
+  {h:K("Someone to talk to","কথা বলার মানুষ"),c:"#2378d1",list:[
+    {p:"talk",t:K("Kaan Pete Roi","কান পেতে রই"),b:K("Trained volunteers listen and keep it private. Every day, 3 pm to 3 am.","প্রশিক্ষিত স্বেচ্ছাসেবীরা শোনেন ও গোপন রাখেন। প্রতিদিন বিকেল ৩টা থেকে রাত ৩টা।"),call:["09612119911",K("Emotional support","মানসিক সহায়তা")]},
+    {p:"clinic",t:K("A doctor by phone","ফোনে ডাক্তার"),b:K("Shastho Batayon. If it doesn't connect, go to a health centre.","স্বাস্থ্য বাতায়ন। সংযোগ না পেলে স্বাস্থ্যকেন্দ্রে যান।"),call:["16263",K("Health advice","স্বাস্থ্য পরামর্শ")]}]},
+  {h:K("Free legal help","বিনামূল্যে আইনি সহায়তা"),c:"#6d3fc0",list:[
+    {p:"law",t:K("Government legal aid","সরকারি আইনি সহায়তা"),b:K("A free lawyer's advice by phone, and a District Legal Aid Office in every district.","ফোনে বিনামূল্যে আইনজীবীর পরামর্শ, আর প্রতিটি জেলায় জেলা লিগ্যাল এইড অফিস।"),call:["16699",K("Legal aid","আইনি সহায়তা")]},
+    {p:"police",t:K("Women's cyber police","নারীদের সাইবার পুলিশ"),b:K("For online harassment, hacking and blackmail. All officers are women.","অনলাইন হয়রানি, হ্যাকিং ও ব্ল্যাকমেইলের জন্য। সব কর্মকর্তা নারী।"),call:["01320000888",K("Police Cyber Support for Women","পুলিশ সাইবার সাপোর্ট ফর উইমেন")]}]},
+  {h:K("Other helplines","অন্যান্য হেল্পলাইন"),c:"#08736f",list:[
+    {p:"plane",t:K("Working abroad","বিদেশে কাজ"),b:K("Probash Bondhu, 24 hours. From abroad: +8809610102030.","প্রবাস বন্ধু, ২৪ ঘণ্টা। বিদেশ থেকে: +৮৮০৯৬১০১০২০৩০।"),call:["16135",K("Probash Bondhu","প্রবাস বন্ধু")]},
+    {p:"storm",t:K("Cyclone and flood warnings","ঘূর্ণিঝড় ও বন্যার সতর্কবার্তা"),b:K("Recorded early warnings, free.","রেকর্ড করা আগাম সতর্কবার্তা, বিনামূল্যে।"),call:["1090",K("Early warning","আগাম সতর্কবার্তা")]},
+    {p:"udc",t:K("Government information","সরকারি তথ্য"),b:K("Questions about any government service, and complaints about local problems.","যেকোনো সরকারি সেবা নিয়ে প্রশ্ন, আর স্থানীয় সমস্যার অভিযোগ।"),call:["333",K("National helpline","জাতীয় হেল্পলাইন")]}]}
+];
+const PEOPLE_TIPS=[
+  {p:"talk",t:K("You can stay anonymous","নাম না বলেও পারেন"),b:K("Most helplines help without your name. Say only what you are comfortable with.","বেশিরভাগ হেল্পলাইন নাম ছাড়াই সাহায্য করে। যতটুকু স্বস্তি লাগে, ততটুকুই বলুন।")},
+  {p:"mappin",t:K("Say your district or upazila","জেলা বা উপজেলার নাম বলুন"),b:K("So they can connect you to help near you.","যাতে তারা কাছের সাহায্যের সাথে যুক্ত করতে পারে।")},
+  {p:"payslip",t:K("Write down the name and date","নাম ও তারিখ লিখে রাখুন"),b:K("Note who you spoke to and what they said. It helps if you call again.","কার সাথে কথা হলো ও কী বললেন লিখে রাখুন। আবার কল করলে কাজে লাগে।")},
+  {p:"heart",t:K("Take someone with you","কাউকে সাথে নিন"),b:K("Going to an office? A trusted friend or relative can come with you.","অফিসে যাচ্ছেন? বিশ্বস্ত বান্ধবী বা আত্মীয় সাথে যেতে পারেন।")}
+];
+function viewPeople(){
+  EZ.say=[];
+  return `${backLink("#home",t("back"))}
+  ${ezHero("talk","#c41f63",K("Need a real person?","একজন মানুষের সাথে কথা বলতে চান?"),K("An app can't solve everything. These people can help, and most calls are free.","অ্যাপ সব সমাধান করতে পারে না। এই মানুষগুলো সাহায্য করতে পারেন, বেশিরভাগ কল বিনামূল্যে।"))}
+  ${PEOPLE.map(s=>`<section class="section"><h2 class="ez-h2">${L(s.h)}</h2>${ezCards(s.list,s.c)}</section>`).join("")}
+  <section class="section"><h2 class="ez-h2">${tx("Go in person","সরাসরি যান")}</h2>
+    <p class="small">${tx("Every district has these offices. The map shows yours, with phone numbers and directions.","প্রতিটি জেলায় এই অফিসগুলো আছে। মানচিত্রে আপনার জেলারটি ফোন নম্বর ও পথনির্দেশসহ দেখাবে।")}</p>
+    <div class="bl-tools">${[["#map","map",K("Women Affairs, Legal Aid and Social Services offices","মহিলা বিষয়ক, লিগ্যাল এইড ও সমাজসেবা অফিস")],["#map","clinic",K("One-Stop Crisis Centres in hospitals","হাসপাতালের ওয়ান-স্টপ ক্রাইসিস সেন্টার")],["#digital","udc",K("Union Digital Centre","ইউনিয়ন ডিজিটাল সেন্টার")]].map(blTool).join("")}</div></section>
+  <section class="section"><h2 class="ez-h2">${tx("Before you call or go","কল করা বা যাওয়ার আগে")}</h2>${ezCards(PEOPLE_TIPS,"#5a3fd1")}</section>
+  <p class="small muted">${tx("NariPath is not connected to these services and sends them nothing. It only shows how to reach them.","নারীপথ এই সেবাগুলোর সাথে যুক্ত নয়, তাদের কিছু পাঠায় না। শুধু কীভাবে যোগাযোগ করবেন তা দেখায়।")}</p>`;
+}
+function peopleBanner(){
+  return `<a class="ps-banner ez-banner people-banner" href="#people" style="--gc:#c41f63">${pic("talk","#c41f63")}<span><b>${tx("Need a real person?","একজন মানুষের সাথে কথা বলতে চান?")}</b><span>${tx("Helplines, free lawyers and offices near you","হেল্পলাইন, বিনামূল্যের আইনজীবী ও কাছের অফিস")}</span></span>${icon("chev","chev")}</a>`;
+}
+
+/* ---- Community reports to a review form ----
+   To turn on: make a Google Form with three questions (Listing, Problem,
+   Details), take its pre-filled link, and copy the form address and the
+   three entry numbers here. Until then reports stay on the phone as before. */
+const REPORT_FORM={url:"",listing:"",problem:"",details:""};
+const reportFormOn=()=>/^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/viewform/.test(REPORT_FORM.url)&&REPORT_FORM.listing&&REPORT_FORM.problem;
+function reportFormLink(listing,problem,details){
+  const p=new URLSearchParams({usp:"pp_url"});
+  p.set("entry."+REPORT_FORM.listing,listing); p.set("entry."+REPORT_FORM.problem,problem);
+  if(REPORT_FORM.details&&details) p.set("entry."+REPORT_FORM.details,details);
+  return REPORT_FORM.url+"?"+p.toString();
+}
+function reportSendBlock(r){
+  if(!reportFormOn()) return "";
+  const last=S.reports.filter(x=>x.id===r.id).pop();
+  return `<div class="rp-send"><label for="rp-note" class="small"><b>${tx("Anything else? (optional)","আর কিছু? (ঐচ্ছিক)")}</b> ${tx("For example the new number. Please don't write your name or phone number.","যেমন নতুন নম্বর। দয়া করে নিজের নাম বা ফোন নম্বর লিখবেন না।")}</label>
+    <textarea id="rp-note" rows="2" maxlength="300"></textarea>
+    <button type="button" class="btn primary" data-rpsend="${esc(r.id)}" data-rpkind="${esc(last?last.kind:"outdated")}">${tx("Send to the NariPath team","নারীপথ টিমকে পাঠান")} ↗</button>
+    <p class="small muted">${tx("Opens a Google Form with your report filled in. Google will receive what you send. The team checks it against an official source before changing anything.","আপনার রিপোর্ট লেখা একটি গুগল ফরম খুলবে। আপনি যা পাঠাবেন তা গুগলের কাছে যাবে। কিছু বদলানোর আগে টিম সরকারি উৎসের সাথে মিলিয়ে দেখবে।")}</p></div>`;
+}
+document.addEventListener("click",e=>{
+  const s=e.target.closest("[data-rpsend]"); if(!s) return;
+  const r=byId(s.dataset.rpsend); if(!r) return;
+  const note=(document.getElementById("rp-note")||{}).value||"";
+  window.open(reportFormLink(`${r.name.en} [${r.id}]`,T["rp_"+s.dataset.rpkind]?T["rp_"+s.dataset.rpkind].en:s.dataset.rpkind,note.slice(0,300)),"_blank","noopener");
+});
+
+/* ---- Hooks run after every page render ---- */
+function v2AfterRender(){
+  const q=document.getElementById("qx");
+  if(q){ q.hidden=S.a11y.qx==="off"; q.querySelector("span").textContent=tx("Exit","বের হোন"); q.setAttribute("aria-label",tx("Quick exit: leave NariPath now","দ্রুত বের হোন: এখনই নারীপথ ছেড়ে যান")); }
+  glAnnotate(document.getElementById("view"));
+}
 
 /* ---------- Map ---------- */
 S.mapSel=""; S.mapDiv=""; S.mapVB=null; S.mapCoast=false;
@@ -5700,7 +5903,7 @@ function render(){
   if(fn){ let framed=false; try{framed=window.self!==window.top}catch(e){framed=true}
     if(framed){ fn.hidden=false; fn.innerHTML=`<span>${S.lang==="bn"?"কল ও বাংলা ভয়েস ঠিকমতো চালাতে ফোনের ব্রাউজারে খুলুন:":"For calling and Bangla voice, open NariPath in your phone browser:"} <b>syadanusratnahar-max.github.io/naripath</b> ${copyBtn("https://syadanusratnahar-max.github.io/naripath/").replace(t("copyNum")+"</button>",(S.lang==="bn"?"লিংক কপি":"Copy link")+"</button>")}</span><button type="button" id="frame-close" aria-label="${t("dismiss")}">✕</button>`; } }
   setListenUI();
-  const tab = (r.startsWith("r-")||r==="explore"||r==="district") ? "explore" : (r==="learn"||r.startsWith("g-")||r.startsWith("period")) ? "learn" : (r==="path"||r==="apps") ? "path" : (r==="about"||r==="gaps"||r==="settings") ? "settings" : "home";
+  const tab = (r.startsWith("r-")||r==="explore"||r==="district") ? "explore" : (r==="learn"||r==="words"||r.startsWith("g-")||r.startsWith("period")) ? "learn" : (r==="path"||r==="apps") ? "path" : (r==="about"||r==="gaps"||r==="settings") ? "settings" : "home";
   const TABS=[["home","home"],["explore","search"],["learn","learn"],["path","list"],["settings","gear"]];
   const ti=Math.max(0,TABS.findIndex(([k])=>k===tab));
   const prevTi = typeof window.__ti==="number" ? window.__ti : ti;
@@ -5740,11 +5943,15 @@ function render(){
   else if(r==="digital") html=viewDigital();
   else if(r==="ask") html=viewAsk();
   else if(r==="bolo") html=viewBolo();
+  else if(r==="words") html=viewWords();
+  else if(r==="people") html=viewPeople();
   else if(r.startsWith("period-")) html=viewPeriodLesson(r.slice(7));
   else html=viewHome();
+  if(["online","calm","ask","scam","migrate","wages","g-rights","mother","r-nlaso","r-dlao","r-occcells"].includes(r)) html+=peopleBanner();
   const fk=focusKey(document.activeElement);
   document.getElementById("view").innerHTML=html;
   afterRender(r,fk);
+  v2AfterRender();
   if(r==="settings") settingsVoiceInfo();
   if(r==="home"&&!TR.on&&!TR.auto&&!store.get("tour",0)&&!navigator.webdriver){ TR.auto=true; setTimeout(()=>{ if(route()==="home") startTour(false); },reduceMotion()?300:1500); }
   if(r==="map") animateMap();

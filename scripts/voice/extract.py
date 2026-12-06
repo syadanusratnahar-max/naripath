@@ -14,7 +14,7 @@ async def main():
         gds=await pg.evaluate("GUIDES.map(g=>'g-'+g.id)")
         les=await pg.evaluate("PS_LESSONS.map(l=>'period-'+l.id)")
         routes=["home","explore","learn","path","settings","about","gaps","navigator","check","allowances","apps","migrate","mother","disaster","map","district",
-                "period","period-check","period-group","period-cal","daily","online","money","scam","wages","calm","iron","digital","ask","bolo"]+les+gds+res
+                "period","period-check","period-group","period-cal","daily","online","money","scam","wages","calm","iron","digital","ask","bolo","people","words"]+les+gds+res
         out=[]
         async def grab(name):
             ch=await pg.evaluate("speechChunks(readableText(document.getElementById('view')))")
@@ -58,6 +58,7 @@ async def main():
           PS_LESSONS.forEach(l=>psCards(l).forEach(c=>{ o.push(...speechChunks(raw(c[2]?{en:c[2].en+'. '+c[3].en,bn:c[2].bn+'। '+c[3].bn}:c[0]))); }));
           PS_Q.forEach(q=>o.push(...speechChunks(raw(q[0]))));
           TOUR.forEach(s=>o.push(...speechChunks(raw(s.t)+'।\\n'+raw(s.b))));
+          GLOSS.forEach(g=>o.push(...speechChunks(raw(g.t)+'।\\n'+raw(g.m))));
           ['শুভ রাত্রি','শুভ সকাল','শুভ দুপুর','শুভ বিকেল','শুভ সন্ধ্যা'].forEach(g=>o.push(g));
           o.push(...speechChunks('আমি নারীপথের কণ্ঠ। আমি আপনাকে প্রতিটি পাতা পড়ে শোনাতে পারি।'),'শ্বাস নিন','শ্বাস ছাড়ুন','খুব ভালো।');
           return o; }""")
