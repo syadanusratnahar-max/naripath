@@ -4,7 +4,7 @@ const fs = require("fs"), vm = require("vm"), path = require("path");
 const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
 const distSrc = html.slice(html.indexOf("const DISTRICTS = {"), html.indexOf("const TOTAL_DISTRICTS"));
 const a = html.indexOf("/* =====================================================================\n   বলুন · Just say it");
-const b = html.indexOf("\n/* ---------- Map ---------- */");
+const b = html.indexOf("\n/* =====================================================================\n   NariPath 2.0 essentials");
 const ctx = { console, PIC: {}, S: { lang: "bn" }, R: [], window: { addEventListener() {} }, document: { addEventListener() {} } };
 vm.createContext(ctx);
 vm.runInContext("const K=(en,bn)=>({en,bn});" + distSrc + html.slice(a, b) + ";this.blMatch=blMatch;", ctx);
