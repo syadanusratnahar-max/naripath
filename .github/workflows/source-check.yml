@@ -1,0 +1,64 @@
+# Weekly check of every source link NariPath cites.
+# Opens (or comments on) one issue labelled "source-check" listing what a person should verify.
+# It never changes the app. Last week's copies of the pages are kept on the "watch-state" branch.
+# Optional: add a repository secret ANTHROPIC_API_KEY to get a short AI summary of important changes.
+name: Weekly source check
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"   # Mondays 03:17 UTC = 09:17 in Dhaka
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: source-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Get last week's copies
+        run: |
+          if git fetch --depth=1 origin watch-state 2>/dev/null; then
+            git show FETCH_HEAD:state.json > watch-state.json
+          else
+            echo "No saved copies yet: this run will save the starting point."
+          fi
+
+      - name: Check every source link
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/watch-sources.mjs watch-state.json watch-report.md
+
+      - name: Save this week's copies
+        run: |
+          mkdir -p /tmp/state && cd /tmp/state
+          git init -q -b watch-state
+          cp "$GITHUB_WORKSPACE/watch-state.json" state.json
+          printf '# Saved source pages\nUsed by the Weekly source check workflow to spot changes. Do not edit.\n' > README.md
+          git add state.json README.md
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Source copies $(date -u +%F)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" watch-state
+
+      - name: Post the report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create source-check --color FBCA04 --description "Weekly check of NariPath's sources" --force
+          n=$(gh issue list --label source-check --state open --json number --jq '.[0].number')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body-file watch-report.md
+          else
+            gh issue create --title "Weekly source check" --label source-check --body-file watch-report.md
+          fi
