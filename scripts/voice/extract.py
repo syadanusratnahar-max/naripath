@@ -14,7 +14,7 @@ async def main():
         gds=await pg.evaluate("GUIDES.map(g=>'g-'+g.id)")
         les=await pg.evaluate("PS_LESSONS.map(l=>'period-'+l.id)")
         routes=["home","explore","learn","path","settings","about","gaps","navigator","check","allowances","apps","migrate","mother","disaster","map","district",
-                "period","period-check","period-group","period-cal","daily","online","money","scam","wages","calm","iron","digital","ask"]+les+gds+res
+                "period","period-check","period-group","period-cal","daily","online","money","scam","wages","calm","iron","digital","ask","bolo"]+les+gds+res
         out=[]
         async def grab(name):
             ch=await pg.evaluate("speechChunks(readableText(document.getElementById('view')))")
@@ -43,6 +43,13 @@ async def main():
             if r=="disaster":
                 for k in ["during","after"]:
                     await pg.click(f"[data-distab='{k}']"); await pg.wait_for_timeout(80); await grab(r)
+            if r=="bolo":  # every situation page of "Just say it", plus the danger and support cards
+                ids=await pg.evaluate("BOLO.map(b=>b.id)")
+                for bid in ids:
+                    await pg.evaluate(f"(()=>{{S.bl.q=raw(BOLO.find(b=>b.id==='{bid}').t); S.bl.pick='{bid}'; render();}})()"); await pg.wait_for_timeout(40)
+                    await grab(r); out.append([r,await pg.evaluate("EZ.say.flatMap(t=>speechChunks(t))")])
+                await pg.evaluate("(()=>{S.bl.q='মেরে ফেলবে, আর বাঁচতে চাই না'; S.bl.pick=''; render();})()"); await pg.wait_for_timeout(40); await grab(r)
+                await pg.evaluate("(()=>{S.bl.q='কেমন আছেন'; S.bl.pick=''; render();})()"); await pg.wait_for_timeout(40); await grab(r)
             if r=="mother":
                 await pg.click("[data-mbmode='baby']"); await pg.wait_for_timeout(80); await grab(r)
         # explicit extras: lesson cards, quiz, tour, greetings, voice test, calendar statuses without dates

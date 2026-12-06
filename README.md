@@ -8,6 +8,7 @@ NariPath does not replace existing organisations or provide medical, legal, fina
 
 ## What it does
 
+- **বলুন · Just say it (the front door):** the first thing on the home screen. A woman types or says her problem in her own words, in Bangla, English or Banglish ("স্বামী মারধর করে", "fb id hack hoye geche", "my husband died, can I get an allowance?"). NariPath recognises which of **24 life situations** it is (violence at home, sexual violence, child marriage, dowry, divorce and denmohor, harassment, online abuse, scams, allowances, pregnancy, periods, illness, anaemia, feeling low, work, study, working abroad, wages, documents, business, saving, land, disasters) and builds one page: who to call now (big call buttons), three picture steps with a Listen button, the NariPath tools that help, the services, and, if she names her district ("আমি খুলনায় থাকি"), that district's offices with a map link. It runs entirely on the phone with a transparent keyword matcher, not an AI service: the page shows "because you wrote: …" so she can see why, offers the next-closest situations if it guessed wrong, and says plainly when it doesn't know instead of guessing, with a picture grid of all 24 situations. Words about immediate danger put a 999 card first; words about ending one's life put a gentle support card (Kaan Pete Roi, 999) first. Nothing typed is saved or sent. The microphone is optional and only shown where the browser supports speech input (the phone's browser turns speech into text). Steps can be shared by WhatsApp or SMS for someone helping a friend. Tested on 166 real-style sentences (`node scripts/test-bolo.js`); on 84 sentences written before the last tuning round it picked the right situation first 85% of the time, and when it missed it usually said it didn't know rather than picking the wrong one.
 - **Services grid:** one colourful home screen of tools, like a mobile-banking app: Allowances, Applications, Work abroad, Near you, Eligibility, Documents, All services and My Path.
 - **Allowances finder:** this year's (FY2026-27) amounts and rules for the old-age, widow and husband-deserted women, disability and Mother and Child allowances and the new Family Card. Two quick questions show *potentially relevant* allowances with matched and still-to-confirm criteria, how to apply (free), documents, timing and sources. Warns that a Family Card holder loses her other personal allowances.
 - **My applications:** track any application (allowance, scholarship, loan, document) through Planning → Documents ready → Submitted → Under review → Approved / Not approved, with a follow-up date and calendar reminder. Stores only the name typed, the stage and the date, on the device.
@@ -49,7 +50,7 @@ NariPath does not replace existing organisations or provide medical, legal, fina
 - **Works offline:** installable from the browser. After one online visit, every page (guides, allowances, safe migration, saved plans and applications, helpline numbers) opens without internet, including after an update. Calling still needs a phone signal.
 - **Report a problem:** wrong phone number, broken link, closed service, changed eligibility, wrong cost. Reports stay on the device in this prototype and can be copied to send to the team.
 - **Phone's Bangla voice first:** if the phone has a Bangla text-to-speech voice (for example Google's Bengali (Bangladesh) voice from the free *Speech Services by Google* app), Listen uses it, because it sounds most natural. Settings shows which voice was found, lets the user pick between several, test it, and explains step by step how to add Google's Bangla voice. If the phone has none, or it fails part-way, NariPath's recorded voice takes over automatically. The choice can be fixed to "Phone's voice" or "NariPath voice" in Settings.
-- **NariPath's own Bangla voice:** every Bangla sentence the app reads aloud (1,500+ across all pages, lessons, the quiz and the guide) is pre-recorded with an open-source female Bangla voice, so **Listen still works on phones with no Bangla voice installed**. Recordings are bundled per area of the app (a phone downloads only what it plays), cached for offline use, and can all be saved from Settings. Anything not recorded, such as text that changes with the date, falls back to the phone's voice. English uses the phone's voice. **Tap-to-call** and **copy number** buttons.
+- **NariPath's own Bangla voice:** every Bangla sentence the app reads aloud (2,500+ across all pages, lessons, the quiz, the guide and the "Just say it" situations) is pre-recorded with an open-source female Bangla voice, so **Listen still works on phones with no Bangla voice installed**. Recordings are bundled per area of the app (a phone downloads only what it plays), cached for offline use, and can all be saved from Settings. Anything not recorded, such as text that changes with the date, falls back to the phone's voice. English uses the phone's voice. **Tap-to-call** and **copy number** buttons.
 - **Information Gap Finder:** an admin view that separates information *not yet researched* from information *checked and not publicly available*, with coverage across all 64 districts.
 
 ## Data
@@ -91,6 +92,7 @@ Information can change. Always confirm with the provider before acting.
 | `fonts/` | Tiro Bangla and Hind Siliguri, self-hosted (SIL Open Font License) |
 | `audio/bn/` | NariPath's Bangla voice: recorded sentences bundled per app area (`*.ogg`, Ogg Opus clips back to back) and `index.json`, which maps a hash of each sentence to its bundle, offset and length |
 | `scripts/voice/` | How the voice is made: `extract.py` collects every sentence the reader speaks, `normalize.py` writes numbers, helplines, dates and symbols as Bangla words and applies the pronunciation fixes (`respell.py`, `lexicon.json`), `synth.py` records them, `roundtrip_eval.py` and `build_lexicon.py` test pronunciation with an offline Bangla speech recogniser, `pack.py` bundles them. See *Voice* below |
+| `scripts/test-bolo.js` | Tests the "Just say it" matcher on 166 sentences in Bangla, English and Banglish, including danger, self-harm and district detection. Run `node scripts/test-bolo.js` after changing its keywords |
 | `scripts/build-data.mjs` | Regenerates the JSON files and the numbers above from `index.html`. Run `node scripts/build-data.mjs` after editing data |
 
 ## Run it
@@ -135,6 +137,7 @@ Light "alpona morning" theme: blush-white paper with a faint kantha-stitch patte
 ## Privacy
 
 - **Nothing is sent to NariPath.** There is no NariPath server, account or login. Saved items, plans, reminders, display settings, problem reports, safe-migration and disaster checklist ticks and tracked applications are kept in the browser's local storage on the user's device, and "Clear my data" removes them.
+- **"Just say it" keeps nothing.** What she types is matched on the phone and forgotten when she leaves the page. If she taps the microphone, the phone's browser (for example Chrome, using Google's speech service) turns her speech into text; NariPath never receives the audio. Typing works offline.
 - **Period Shikkha asks nothing personal.** Only which lessons were finished is saved. Quiz answers are not saved. Group sessions store the school or community name, the date and numbered, anonymous answers on the facilitator's phone.
 - **Period calendar dates are optional and stay on the phone.** They can be locked with a PIN (stored only as a salted hash) and deleted in one tap; "Clear my data" also removes them.
 - **Mother and baby dates are never stored.** They are kept in memory only while that screen is open.
@@ -153,6 +156,7 @@ Period Shikkha pilot plan:
 
 General roadmap:
 
+0. "Just say it": test the 24 situations and their keywords with women in two districts, adding the words they actually use; have a lawyer and a health worker review each situation's steps.
 1. Test with women from different backgrounds and districts.
 2. Connect the Supabase database and shared problem reports.
 3. Expand district coverage and confirm direct contacts with providers (Type C).
