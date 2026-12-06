@@ -1143,6 +1143,81 @@ html[data-motion="reduce"] .br-circle.in,html[data-motion="reduce"] .br-circle.o
 :root[data-theme="dark"] .pic{color:color-mix(in srgb,var(--pc) 60%,#fff)}
 html[data-simple="on"] .ez-strip .section-head a{display:none}
 /*NEWCSS-END*/
+/* ---------- বলুন · Just say it ---------- */
+.bl-box{position:relative;display:grid;gap:12px;padding:16px;border-radius:24px;background:var(--surface);border:1.5px solid color-mix(in srgb,var(--accent) 22%,var(--line));box-shadow:0 18px 40px -22px rgba(226,58,122,.55)}
+.bl-home .bl-box{margin:0}
+.bl-label{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;cursor:text}
+.bl-label .pic{width:46px;height:46px;border-radius:16px}
+.bl-label .pic svg{width:30px;height:30px}
+.bl-label b{display:block;font-size:1.12rem;line-height:1.35}
+.bl-label small{display:block;color:var(--muted);font-size:.9rem;line-height:1.45;margin-top:2px}
+.bl-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:stretch}
+.bl-row textarea{width:100%;min-height:64px;resize:vertical;font:inherit;font-size:1.05rem;line-height:1.5;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--text)}
+.bl-row textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 22%,transparent)}
+.bl-mic{width:64px;min-height:64px;border:0;border-radius:18px;background:var(--grad);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 22px -12px rgba(226,58,122,.9);position:relative}
+.bl-mic .pic{background:none;width:40px;height:40px}
+.bl-mic .pic svg{width:34px;height:34px;color:#fff}
+.bl-mic.on::after{content:"";position:absolute;inset:-6px;border-radius:22px;border:3px solid var(--accent);animation:blPulse 1.2s ease-out infinite}
+@keyframes blPulse{from{opacity:1;transform:scale(.92)}to{opacity:0;transform:scale(1.12)}}
+.bl-go{width:100%;min-height:52px;font-size:1.05rem}
+.bl-priv{display:flex;gap:8px;align-items:flex-start;margin:0;color:var(--muted)}
+.bl-priv svg{flex:0 0 18px;width:18px;height:18px;color:var(--ok);margin-top:2px}
+.bl-ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bl-ex .chip{font-size:.92rem;cursor:pointer;text-align:left}
+.bl-h1{margin:6px 0 12px}
+.bl-said{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--surface);border:1.5px dashed var(--line)}
+.bl-said span{grid-column:1/-1}
+.bl-said q{font-size:1.05rem;line-height:1.5;font-style:italic;overflow-wrap:anywhere}
+.bl-edit{min-height:44px}
+.bl-again{margin-top:22px}
+.bl-result{margin:18px 0 8px;padding:18px;border-radius:24px;background:linear-gradient(140deg,color-mix(in srgb,var(--gc) 14%,var(--surface)),var(--surface) 70%);border:1.5px solid color-mix(in srgb,var(--gc) 30%,var(--line))}
+.bl-hero{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.bl-hero .pic{width:68px;height:68px;border-radius:22px;background:var(--surface)}
+.bl-hero .pic svg{width:46px;height:46px}
+.bl-kicker{font-size:.88rem;font-weight:700;color:color-mix(in srgb,var(--gc) 75%,var(--text));text-transform:none}
+.bl-hero h2{margin:2px 0 0;font-size:1.45rem;line-height:1.3}
+.bl-hero h2:focus{outline:none}
+.bl-sure{font-size:1.06rem;line-height:1.6;margin:14px 0 6px}
+.bl-why{margin:8px 0 0;color:var(--muted)}
+.bl-why mark{background:color-mix(in srgb,var(--gc) 18%,transparent);color:var(--text);border-radius:6px;padding:1px 6px;margin:0 2px;font-weight:600}
+.bl-alt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--gc) 30%,var(--line))}
+.bl-alt .chip{cursor:pointer}
+.bl-calls{display:flex;flex-wrap:wrap;gap:10px}
+.bl-calls .ez-call{flex:1 1 220px;max-width:420px}
+.bl-tools{display:grid;gap:10px}
+.bl-tool{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line);color:var(--text);text-decoration:none;font:inherit;font-weight:600;text-align:left;cursor:pointer;width:100%}
+.bl-tool:hover{border-color:var(--primary)}
+.bl-tool .pic{width:42px;height:42px;border-radius:14px}
+.bl-tool .pic svg{width:28px;height:28px}
+.bl-tool .chev{width:20px;height:20px;color:var(--muted)}
+.bl-danger,.bl-self{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;margin-top:14px}
+.bl-danger{border:2px solid #c42b3a;background:color-mix(in srgb,#c42b3a 7%,var(--surface))}
+.bl-self{border:2px solid #2378d1;background:color-mix(in srgb,#2378d1 7%,var(--surface))}
+.bl-danger h2,.bl-self h2{margin:0 0 6px;font-size:1.2rem}
+.bl-danger p,.bl-self p{margin:0 0 10px;line-height:1.55}
+.bl-danger .pic,.bl-self .pic{width:54px;height:54px;border-radius:18px}
+.bl-none{text-align:center;margin-top:16px}
+.bl-none .pic{margin:0 auto 8px;width:60px;height:60px}
+.bl-none h2:focus{outline:none}
+.bl-tip{margin:-4px 0 0;padding:10px 14px;border-radius:14px;background:var(--grad-soft)}
+.bl-share{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bl-share p{flex:1 1 100%;margin:0}
+.bl-share .btn{display:inline-flex;gap:8px;align-items:center}
+.bl-share .btn svg{width:18px;height:18px}
+.bl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bl-pick{display:grid;justify-items:center;gap:6px;padding:12px 6px;border-radius:18px;border:1.5px solid color-mix(in srgb,var(--gc) 22%,var(--line));background:var(--surface);color:var(--text);font:inherit;font-size:.86rem;font-weight:600;line-height:1.3;text-align:center;cursor:pointer}
+.bl-pick .pic{width:46px;height:46px;border-radius:16px}
+.bl-pick .pic svg{width:30px;height:30px}
+.bl-pick:hover{border-color:var(--gc)}
+.ez-h2 .pic{display:inline-grid;vertical-align:middle;width:30px;height:30px;border-radius:10px}
+.ez-h2 .pic svg{width:20px;height:20px}
+@media (min-width:640px){ .bl-grid{grid-template-columns:repeat(4,1fr)} .bl-tools{grid-template-columns:1fr 1fr} }
+@media (min-width:960px){ .bl-home{max-width:760px} .bl-grid{grid-template-columns:repeat(6,1fr)} }
+:root[data-theme="dark"] .bl-box{box-shadow:0 18px 40px -24px rgba(0,0,0,.8)}
+:root[data-theme="dark"] .bl-hero .pic{background:#2a2046}
+:root[data-theme="dark"] .bl-kicker{color:color-mix(in srgb,var(--gc) 45%,#fff)}
+html[data-motion="reduce"] .bl-mic.on::after{animation:none;opacity:1}
+@media (prefers-reduced-motion:reduce){ .bl-mic.on::after{animation:none;opacity:1} }
 </style>
 </head>
 <body>
@@ -2266,12 +2341,7 @@ function viewHome(){
 
     </svg>
   </section>
-  <div class="band-search">
-    <form class="search" id="home-search" role="search">
-      ${icon("search")}
-      <input id="home-q" type="search" placeholder="${t("searchPh")}" aria-label="${t("searchPh")}">
-    </form>
-  </div>
+  ${blHome()}
 
   ${continueCard()}
   ${servicesGrid()}
@@ -4454,7 +4524,7 @@ function pcalCard(){
 const TOUR=[
   {sel:null,lang:true,t:K("Welcome to NariPath","নারীপথে স্বাগতম"),b:K("NariPath helps women in Bangladesh find services, rights and support, all in one place. This short guide shows you how to use it.","নারীপথ বাংলাদেশের নারীদের সেবা, অধিকার ও সহায়তা এক জায়গায় খুঁজে পেতে সাহায্য করে। এই ছোট গাইডে দেখানো হবে কীভাবে ব্যবহার করবেন।")},
   {sel:"header .lang",t:K("Choose your language","ভাষা বেছে নিন"),b:K("Switch between Bangla and English here at any time.","যেকোনো সময় এখানে বাংলা বা ইংরেজি বেছে নিন।")},
-  {sel:"#home-search",t:K("Search","খুঁজুন"),b:K("Type what you are looking for, like scholarship, clinic or legal aid.","যা খুঁজছেন তা লিখুন, যেমন বৃত্তি, ক্লিনিক বা আইনি সহায়তা।")},
+  {sel:"#bl-form",t:K("Just say it","বলুন"),b:K("Not sure where to look? Type or speak your problem here in your own words. NariPath shows who to call, what to do next and which tools help. Nothing you write is saved.","কোথায় খুঁজবেন বুঝতে পারছেন না? এখানে নিজের ভাষায় সমস্যাটা লিখুন বা বলুন। কাকে কল করবেন, এরপর কী করবেন আর কোন টুল কাজে আসবে, নারীপথ দেখাবে। যা লিখবেন তা সংরক্ষণ হয় না।")},
   {sel:".svc",t:K("Useful tools","দরকারি টুল"),b:K("Allowances, mother and baby care, disaster help, the map, the period calendar and more. Tap any picture to open it.","ভাতা, মা ও শিশুর যত্ন, দুর্যোগে সহায়তা, মানচিত্র, পিরিয়ড ক্যালেন্ডার ও আরও অনেক কিছু। যেকোনো ছবিতে চাপ দিয়ে খুলুন।")},
   {sel:".ez-strip",t:K("Everyday help","প্রতিদিনের সাহায্য"),b:K("Big pictures for daily problems: online safety, money, wages, feeling better, food. Tap one. Every page can be read aloud.","প্রতিদিনের সমস্যার জন্য বড় ছবি: অনলাইন নিরাপত্তা, টাকা, মজুরি, মন ভালো রাখা, খাবার। একটিতে চাপ দিন। প্রতিটি পাতা শুনেও নেওয়া যায়।")},
   {sel:".ps-banner[href='#period']",t:K("Period Shikkha","পিরিয়ড শিক্ষা"),b:K("Simple lessons about periods for girls, with pictures and listening. No name or dates needed.","কিশোরীদের জন্য মাসিক নিয়ে সহজ পাঠ, ছবি ও শোনার সুবিধাসহ। নাম বা তারিখ লাগে না।")},
@@ -4992,6 +5062,490 @@ window.addEventListener("hashchange",()=>{ const h=location.hash.slice(1); if(h!
 
 function ezBanner(r){ const x=EZ_TOOLS.find(t=>t.r===r); return x?`<a class="ps-banner ez-banner" href="#${x.r}" style="--gc:${x.c}">${pic(x.p,x.c)}<span><b>${L(x.t)}</b><span>${L(x.s)}</span></span>${icon("chev","chev")}</a>`:""; }
 
+/* =====================================================================
+   বলুন · Just say it
+   One front door for the whole app. A woman says or types her problem in
+   her own words (Bangla, English or Banglish). NariPath recognises the
+   situation ON THE PHONE (no server, no AI service, nothing saved) and
+   builds one path: who to call now, three steps, the NariPath tools that
+   help, the services, and her district's offices if she names a district.
+   Matching is transparent: the page shows which of her words it used.
+   ===================================================================== */
+PIC.mic='<rect x="17" y="5" width="14" height="24" rx="7" fill="currentColor" fill-opacity=".2"/><path d="M11 22a13 13 0 0 0 26 0M24 35v7M17 42h14"/>';
+PIC.rings='<circle cx="18" cy="28" r="10" fill="currentColor" fill-opacity=".14"/><circle cx="30" cy="28" r="10"/><path d="M15 10l3-4 3 4-3 4z" fill="currentColor" fill-opacity=".3"/>';
+PIC.house='<path d="M6 22L24 7l18 15v20H6z" fill="currentColor" fill-opacity=".14"/><path d="M19 42V30h10v12"/><path d="M33 12v-4h5v8"/>';
+PIC.stop='<path d="M16 5h16l11 11v16L32 43H16L5 32V16z" fill="currentColor" fill-opacity=".16"/><path d="M24 15v12M24 33v.5" stroke-width="3.6"/>';
+PIC.book='<path d="M6 10c6-3 12-3 18 1 6-4 12-4 18-1v29c-6-3-12-3-18 1-6-4-12-4-18-1z" fill="currentColor" fill-opacity=".14"/><path d="M24 11v29"/>';
+PIC.plane='<path d="M6 27l36-15-9 30-8-11-11 4z" fill="currentColor" fill-opacity=".16"/><path d="M25 31l17-19"/>';
+PIC.storm='<path d="M13 30a9 9 0 0 1 2-18 12 12 0 0 1 22 4 7 7 0 0 1-1 14z" fill="currentColor" fill-opacity=".16"/><path d="M24 31l-4 7h7l-4 7"/>';
+PIC.wallet='<rect x="6" y="12" width="36" height="28" rx="5" fill="currentColor" fill-opacity=".16"/><path d="M10 12l20-6 3 6M30 22h12v10H30a5 5 0 0 1 0-10z"/>';
+PIC.cal='<rect x="7" y="10" width="34" height="31" rx="5" fill="currentColor" fill-opacity=".14"/><path d="M7 19h34M16 6v8M32 6v8"/><circle cx="24" cy="30" r="3.4" fill="currentColor"/>';
+PIC.list='<path d="M19 12h21M19 24h21M19 36h21"/><path d="M7 12l3 3 5-5M7 24l3 3 5-5M7 36l3 3 5-5" stroke-width="3"/>';
+PIC.map='<path d="M5 11l12-5 14 5 12-5v31l-12 5-14-5-12 5z" fill="currentColor" fill-opacity=".14"/><path d="M17 6v31M31 11v31"/>';
+PIC.mappin='<path d="M24 44S10 30 10 19a14 14 0 0 1 28 0c0 11-14 25-14 25z" fill="currentColor" fill-opacity=".18"/><circle cx="24" cy="19" r="5"/>';
+PIC.drop='<path d="M24 6c7 10 12 16 12 23a12 12 0 0 1-24 0c0-7 5-13 12-23z" fill="currentColor" fill-opacity=".2"/>';
+
+/* Normalise Bangla and Latin text the same way: NFC (so য় and ড় compare
+   equal however they were typed), lower case, no punctuation. */
+const blNorm=s=>String(s||"").normalize("NFC").toLowerCase().replace(/[‌‍]/g,"")
+  .replace(/[।॥,.!?;:"'`’‘“”()\[\]{}\-–—/\\|*+=_~<>@#$%^&]+/g," ").replace(/\s+/g," ").trim();
+/* A keyword is "word" or "word:weight". Latin keywords must start a word
+   (so "mar" does not match "summary"); Bangla keywords are stems and match
+   anywhere, so মারধর matches মারধরের. */
+function blKw(k){
+  const m=String(k).match(/^(.*?)(?::(\d))?$/), w=blNorm(m[1]), wt=m[2]?+m[2]:(w.length>=6?2:1);
+  const latin=/^[a-z0-9 ]+$/.test(w);
+  return {w,wt,re:latin?new RegExp("(^|[^a-z0-9])"+w.replace(/ /g," ?")):null};
+}
+const blHit=(text,k)=>k.re?k.re.test(text):text.includes(k.w);
+
+/* Words that mean "right now, I am in danger" and words about ending one's
+   life. These change what comes FIRST on the page; they never block help. */
+const BL_DANGER=["মেরে ফেলবে:3","মেরে ফেলব:3","খুন করবে:3","খুন:2","এসিড:3","অ্যাসিড:3","আগুন দিবে:3","আটকে রেখেছে:3","আটকে রাখছে:3","তালা দিয়ে:2","অপহরণ:3","তুলে নিয়ে:3","এখন মারছে:3","মারতেছে:3","মারছে:2","রক্ত পড়ছে:3","বিপদে আছি:3","বাঁচাও:3","বাচাও:3","help me now:3","kill me:3","will kill:3","going to kill:3","beating me now:3","locked me:3","acid:3","kidnap:3","in danger:3","bachao:3","mere felbe:3","mar che:2","marche:2","atke rekhe:3","kidnapped:3"];
+const BL_SELF=["আত্মহত্যা:3","আত্মহত্যার:3","মরে যেতে চাই:3","মরে যাব:3","মরতে চাই:3","মরে যাই:2","বাঁচতে চাই না:3","বাচতে চাই না:3","বেঁচে থেকে লাভ নেই:3","নিজেকে শেষ:3","নিজের ক্ষতি:3","গলায় দড়ি:3","বিষ খাব:3","suicide:3","kill myself:3","want to die:3","end my life:3","hurt myself:3","no reason to live:3","more jete chai:3","morte chai:3","mortechai:3","bachte chai na:3","atmohotta:3","nijeke shesh:3"].map(blKw);
+const BL_DANGER_K=BL_DANGER.map(blKw);
+
+/* One entry per life situation. kw: what women actually say. calls: the
+   numbers to show at once. steps: three picture steps. tools: NariPath
+   pages that help. res: listings. off: which district offices to show. */
+const BOLO=[
+ {id:"violence",urgent:1,p:"shield",c:"#c41f63",
+  t:K("Violence at home","ঘরে নির্যাতন"),
+  sure:K("What is happening is not your fault. You deserve to be safe, and help is free.","যা ঘটছে তা আপনার দোষ নয়। আপনার নিরাপদে থাকার অধিকার আছে, আর সাহায্য বিনামূল্যে।"),
+  kw:["মারধর:3","মারধোর:3","মারপিট:3","মারছে:3","মারতেছে:3","মেরেছে:3","মারে:2","মারেন:2","মারলো:2","মারল:2","পেটায়:3","পিটায়:3","পিটিয়ে:3","গায়ে হাত:3","নির্যাতন:3","অত্যাচার:3","শ্বশুরবাড়ি:2","শাশুড়ি:1","স্বামী:1","জামাই:1","গালাগালি:2","হুমকি দেয়:1","ভয় দেখায়:1","ঘর থেকে বের করে:3","বের করে দিয়েছে:3","husband:1","kill me:3","to kill:3","beat:3","beats:3","beating:3","hits me:3","hit me:3","abuse:3","abusive:3","violence:3","in-laws:1","in laws:1","mother-in-law:1","mother in law:1","torture:3","tortures:3","torturing:3","slap:2","mare:2","mare amake:3","pitay:3","mardhor:3","nirjaton:3","shami:1","jamai:1","shoshur:2","attachar:3"],
+  calls:[["109",K("Women & children helpline, free, 24 hours","নারী ও শিশু হেল্পলাইন, বিনামূল্যে, ২৪ ঘণ্টা")],["999",K("If you are hurt or in danger now","এখনই আঘাত পেলে বা বিপদে থাকলে")],["16699",K("Free lawyer","বিনামূল্যে আইনজীবী")]],
+  steps:[
+   {p:"call",t:K("Call 109","১০৯-এ কল করুন"),b:K("Free, day and night. They listen, advise and connect you to police, shelter or a lawyer. You decide what happens next.","বিনামূল্যে, দিন-রাত। তারা শোনে, পরামর্শ দেয় এবং পুলিশ, আশ্রয় বা আইনজীবীর সাথে যুক্ত করে। পরের সিদ্ধান্ত আপনার।")},
+   {p:"bag",t:K("Keep a small safe bag ready","একটি ছোট নিরাপদ ব্যাগ তৈরি রাখুন"),b:K("NID or birth certificate, some money, medicines and important phone numbers, kept with someone you trust.","এনআইডি বা জন্মনিবন্ধন, কিছু টাকা, ওষুধ আর জরুরি ফোন নম্বর, বিশ্বস্ত কারো কাছে রাখুন।")},
+   {p:"clinic",t:K("If you are hurt, go to a One-Stop Crisis Centre","আঘাত পেলে ওয়ান-স্টপ ক্রাইসিস সেন্টারে যান"),b:K("At medical college hospitals: treatment, police help, legal aid and counselling in one place, free.","মেডিকেল কলেজ হাসপাতালে: চিকিৎসা, পুলিশি সহায়তা, আইনি সহায়তা ও কাউন্সেলিং এক জায়গায়, বিনামূল্যে।")}],
+  tools:[["#map","map",K("Offices and crisis centres near you","কাছের অফিস ও ক্রাইসিস সেন্টার")],["#g-rights","law",K("Your rights in plain words","সহজ ভাষায় আপনার অধিকার")],["#calm","breathe",K("Feel better","মন ভালো রাখা")]],
+  res:["r01","s01","occcells","nlaso","blast"],off:["dwa","dlao","occ"]},
+
+ {id:"sexual",urgent:1,p:"stop",c:"#b4235a",
+  t:K("Sexual violence","যৌন সহিংসতা"),
+  sure:K("It is not your fault. You can get medical care and help, free, and you decide about reporting.","এটি আপনার দোষ নয়। বিনামূল্যে চিকিৎসা ও সহায়তা পেতে পারেন, আর মামলা করবেন কিনা সেটি আপনার সিদ্ধান্ত।"),
+  kw:["ধর্ষণ:4","ধর্ষ:3","যৌন নির্যাতন:4","যৌন হয়রানি:2","জোর করে:2","শ্লীলতাহানি:4","rape:4","raped:4","sexual assault:4","sexually:2","molest:4","dhorshon:4","jor kore:2","forced themselves:4","forced me:3","force kore:3","rape kore:4"],
+  calls:[["999",K("Police and ambulance","পুলিশ ও অ্যাম্বুলেন্স")],["109",K("Women & children helpline","নারী ও শিশু হেল্পলাইন")]],
+  steps:[
+   {p:"clinic",t:K("Go to a One-Stop Crisis Centre as soon as you can","যত দ্রুত সম্ভব ওয়ান-স্টপ ক্রাইসিস সেন্টারে যান"),b:K("Treatment, medical examination, police help, legal aid and counselling in one place, free. Within 3 days, health workers can also help prevent pregnancy and infection.","চিকিৎসা, ডাক্তারি পরীক্ষা, পুলিশি সহায়তা, আইনি সহায়তা ও কাউন্সেলিং এক জায়গায়, বিনামূল্যে। ৩ দিনের মধ্যে গেলে গর্ভধারণ ও সংক্রমণ ঠেকাতেও সাহায্য পাওয়া যায়।")},
+   {p:"bag",t:K("If you can, keep the clothes","সম্ভব হলে কাপড়গুলো রেখে দিন"),b:K("Put them in a paper bag. Evidence helps if you decide to file a case. If you already washed, still go: help is still there.","কাগজের ব্যাগে রাখুন। মামলা করতে চাইলে প্রমাণ কাজে লাগে। ধুয়ে ফেললেও যান: সাহায্য তবুও পাবেন।")},
+   {p:"talk",t:K("Take someone you trust with you","বিশ্বস্ত কাউকে সাথে নিন"),b:K("And talk to a counsellor later. What you feel is normal.","পরে একজন কাউন্সেলরের সাথে কথা বলুন। আপনার যা অনুভূতি হচ্ছে তা স্বাভাবিক।")}],
+  tools:[["#map","map",K("Crisis centres on the map","মানচিত্রে ক্রাইসিস সেন্টার")],["#calm","breathe",K("Someone to listen","কেউ মন দিয়ে শুনবে")]],
+  res:["occcells","s01","r01","nlaso","ntcc"],off:["occ","dlao","dwa"]},
+
+ {id:"childmarriage",urgent:1,p:"rings",c:"#8f45d6",
+  t:K("Child marriage","বাল্যবিবাহ"),
+  sure:K("A girl's marriage before 18 is against the law. It can be stopped, and you can ask for help without giving your name.","১৮ বছরের আগে মেয়ের বিয়ে আইনত অপরাধ। এটি থামানো যায়, আর নাম না জানিয়েও সাহায্য চাওয়া যায়।"),
+  kw:["বাল্যবিবাহ:4","বাল্য বিবাহ:4","বাল্যবিয়ে:4","বিয়ে দিয়ে দিচ্ছে:4","বিয়ে দিতে চায়:3","বিয়ে দিয়ে দিতে:4","বিয়ে দিয়ে দিবে:4","বিয়ে দিবে:3","বিয়ের চাপ:3","এসএসসি:1","অষ্টম শ্রেণি:1","বিয়ে ঠিক করেছে:3","জোর করে বিয়ে:4","বিয়ে দিচ্ছে:3","বয়স কম:2","ক্লাস এইট:1","ক্লাস নাইন:1","১৫ বছর:1","১৬ বছর:1","child marriage:4","forced marriage:4","marry me off:4","married off:4","marrying me off:4","marrying her off:4","marry off:4","marry me:2","early marriage:4","underage:3","balyobibaho:4","biye dicche:3","biye dite chay:3","biye dite:3","biye dibe:3","biye diye dibe:4","biyer chap:3","marry me:2","jor kore biye:4","biye thik:2"],
+  calls:[["109",K("Report child marriage, free","বাল্যবিবাহের খবর দিন, বিনামূল্যে")],["999",K("If it is happening today","আজই হচ্ছে এমন হলে")]],
+  steps:[
+   {p:"call",t:K("Call 109 or 999","১০৯ বা ৯৯৯-এ কল করুন"),b:K("Say where and when the marriage is planned. You do not have to give your name.","কোথায় ও কবে বিয়ে ঠিক হয়েছে বলুন। নিজের নাম বলার দরকার নেই।")},
+   {p:"udc",t:K("Tell the UNO or the Upazila Women Affairs Officer","ইউএনও বা উপজেলা মহিলা বিষয়ক কর্মকর্তাকে জানান"),b:K("They can stop the marriage. A teacher or Union Parishad member can go with you.","তারা বিয়ে থামাতে পারেন। একজন শিক্ষক বা ইউপি সদস্য সাথে যেতে পারেন।")},
+   {p:"book",t:K("Keep studying","পড়াশোনা চালিয়ে যান"),b:K("Stipends and scholarships help girls stay in school.","উপবৃত্তি ও বৃত্তি মেয়েদের স্কুলে থাকতে সাহায্য করে।")}],
+  tools:[["#map","map",K("Women Affairs office in your district","আপনার জেলার মহিলা বিষয়ক অফিস")],["#g-rights","law",K("Your rights","আপনার অধিকার")]],
+  res:["r01","s01","nlaso"],off:["dwa","dc"]},
+
+ {id:"dowry",p:"coins",c:"#a5452a",
+  t:K("Dowry demands","যৌতুকের দাবি"),
+  sure:K("Asking for dowry is a crime in Bangladesh. You do not have to pay, and free legal help is there.","বাংলাদেশে যৌতুক চাওয়া অপরাধ। আপনাকে দিতে হবে না, আর বিনামূল্যে আইনি সহায়তা আছে।"),
+  kw:["যৌতুক:5","যৌতুকের:5","বাপের বাড়ি থেকে টাকা:4","টাকা আনতে বলে:3","মোটরসাইকেল চায়:3","মোটরসাইকেল:3","বাইক চায়:3","গয়না চায়:2","ফার্নিচার চায়:2","বাবার কাছে টাকা:3","joutuk er:5","dowry:5","joutuk:5","jotuk:5","joutok:5"],
+  calls:[["109",K("Women & children helpline","নারী ও শিশু হেল্পলাইন")],["16699",K("Free lawyer","বিনামূল্যে আইনজীবী")]],
+  steps:[
+   {p:"shot",t:K("Keep proof","প্রমাণ রাখুন"),b:K("Messages, call recordings, the names of people who heard the demands, dates.","মেসেজ, কল রেকর্ড, যারা দাবি শুনেছে তাদের নাম, তারিখ।")},
+   {p:"law",t:K("Ask for free legal help","বিনামূল্যে আইনি সহায়তা নিন"),b:K("Call 16699, or visit the District Legal Aid Office at the district judge's court.","১৬৬৯৯-এ কল করুন, বা জেলা জজ আদালতে জেলা লিগ্যাল এইড অফিসে যান।")},
+   {p:"call",t:K("If they hurt you, call 999","আঘাত করলে ৯৯৯-এ কল করুন"),b:K("Dowry violence is a serious crime. You can also go to a One-Stop Crisis Centre.","যৌতুকের জন্য নির্যাতন গুরুতর অপরাধ। ওয়ান-স্টপ ক্রাইসিস সেন্টারেও যেতে পারেন।")}],
+  tools:[["#g-rights","law",K("Your rights","আপনার অধিকার")],["#map","map",K("Legal aid office near you","কাছের লিগ্যাল এইড অফিস")]],
+  res:["nlaso","dlao","blast","r01"],off:["dlao","dwa"]},
+
+ {id:"divorce",p:"law",c:"#6d3fc0",
+  t:K("Divorce, denmohor and maintenance","তালাক, দেনমোহর ও ভরণপোষণ"),
+  sure:K("You have rights to your denmohor and to maintenance, and a say about your children. A lawyer can explain them for free.","দেনমোহর ও ভরণপোষণে আপনার অধিকার আছে, সন্তানের বিষয়েও আপনার মত আছে। একজন আইনজীবী বিনামূল্যে বুঝিয়ে বলবেন।"),
+  kw:["তালাক:4","ডিভোর্স:4","দেনমোহর:4","মোহরানা:4","ভরণপোষণ:4","খোরপোষ:4","খরচ দেয় না:3","টাকা দেয় না:2","সন্তানের দায়িত্ব:3","বাচ্চা নিয়ে যাবে:3","বাচ্চা কেড়ে:3","আরেকটা বিয়ে:3","দ্বিতীয় বিয়ে:3","ছেড়ে চলে গেছে:2","ছেড়ে দিয়েছে:2","কাবিন:3","divorce:4","talaq:4","talak:4","denmohor:4","mohor:3","dower:4","maintenance:3","khorposh:4","custody:3","second marriage:3","kabin:3","left me:2"],
+  calls:[["16699",K("Free legal advice by phone","ফোনে বিনামূল্যে আইনি পরামর্শ")]],
+  steps:[
+   {p:"cert",t:K("Find your kabinnama","কাবিননামা খুঁজে রাখুন"),b:K("Your marriage registration paper shows the denmohor. If lost, the Kazi office keeps a copy.","বিয়ের নিবন্ধনের কাগজে দেনমোহর লেখা থাকে। হারালে কাজী অফিসে কপি থাকে।")},
+   {p:"law",t:K("Ask a free lawyer","বিনামূল্যের আইনজীবীর পরামর্শ নিন"),b:K("Call 16699 or visit the District Legal Aid Office. Family court cases for maintenance and custody can be filed with their help.","১৬৬৯৯-এ কল করুন বা জেলা লিগ্যাল এইড অফিসে যান। ভরণপোষণ ও সন্তানের হেফাজতের মামলা তাদের সাহায্যে পারিবারিক আদালতে করা যায়।")},
+   {p:"wallet",t:K("Check allowances","ভাতা দেখে নিন"),b:K("Women deserted by their husbands can get a monthly government allowance.","স্বামী পরিত্যক্তা নারীরা মাসিক সরকারি ভাতা পেতে পারেন।")}],
+  tools:[["#allowances","piggy",K("Allowances finder","ভাতা খুঁজুন")],["#g-rights","law",K("Your rights","আপনার অধিকার")]],
+  res:["nlaso","dlao","blast"],off:["dlao","dss"]},
+
+ {id:"harass",p:"flag",c:"#b4235a",
+  t:K("Harassment on the street, at work or school","রাস্তা, কর্মস্থল বা স্কুলে হয়রানি"),
+  sure:K("Harassment is never your fault. It is an offence, and you can report it.","হয়রানি কখনো আপনার দোষ নয়। এটি অপরাধ, আর আপনি অভিযোগ করতে পারেন।"),
+  kw:["ইভটিজিং:4","ইভ টিজিং:4","উত্যক্ত:4","বিরক্ত করে:3","পিছু নেয়:3","পিছনে লাগে:3","বাজে কথা:2","গায়ে হাত দেয়:3","গায়ে হাত দিয়েছে:3","সুপারভাইজার:2","অফিসের বস:3","বাজে মেসেজ:3","অশ্লীল:3","খারাপ প্রস্তাব:4","খারাপ ইঙ্গিত:3","বাসে:2","ভিড়ে:2","স্যার:1","হয়রানি:2","eve teasing:4","eveteasing:4","harass:3","harassment:3","stalking:3","follows me:3","following me:3","messages at night:3","touches me:3","touched me:3","gaye haat:3","gaye hat:3","bus e:2","baje message:3","kharap proposal:4","obscene:3","dirty messages:3","boss:1","supervisor:2","teacher:1","utyakto:4","biroktho:2","birokto kore:3"],
+  calls:[["999",K("If you feel unsafe now","এখনই অনিরাপদ লাগলে")],["109",K("Women & children helpline","নারী ও শিশু হেল্পলাইন")]],
+  steps:[
+   {p:"shot",t:K("Write down what happened","কী ঘটেছে লিখে রাখুন"),b:K("Date, place, what was said or done, and who saw it. Keep any messages.","তারিখ, জায়গা, কী বলা বা করা হয়েছে, কে দেখেছে। মেসেজ থাকলে রেখে দিন।")},
+   {p:"flag",t:K("Use the complaint committee","অভিযোগ কমিটিতে জানান"),b:K("A High Court guideline says workplaces, schools and universities must have a sexual harassment complaint committee led by a woman.","হাইকোর্টের নির্দেশনা অনুযায়ী কর্মস্থল, স্কুল ও বিশ্ববিদ্যালয়ে নারীর নেতৃত্বে যৌন হয়রানি অভিযোগ কমিটি থাকতে হবে।")},
+   {p:"call",t:K("Call 109 for advice","পরামর্শের জন্য ১০৯-এ কল করুন"),b:K("They can help you decide what to do, and connect you to police or a lawyer.","কী করবেন ঠিক করতে তারা সাহায্য করবে, পুলিশ বা আইনজীবীর সাথে যুক্ত করবে।")}],
+  tools:[["#online","shield",K("If it is happening online","অনলাইনে হলে")],["#g-rights","law",K("Your rights","আপনার অধিকার")]],
+  res:["r01","s01","nlaso","blast"],off:["dwa","dlao"]},
+
+ {id:"online",p:"shield",c:"#5056e6",
+  t:K("An online problem","অনলাইনে সমস্যা"),
+  sure:K("It is not your fault. Don't pay and don't reply. Women police officers can help, privately.","এটি আপনার দোষ নয়। টাকা দেবেন না, উত্তর দেবেন না। নারী পুলিশ কর্মকর্তারা গোপনে সাহায্য করেন।"),
+  kw:["ফেসবুক:2","ফেসবুকে:2","মেসেঞ্জার:2","ইমো:2","হোয়াটসঅ্যাপ:2","টিকটক:2","আইডি হ্যাক:4","হ্যাক:3","ব্ল্যাকমেইল:4","ছবি ছড়িয়ে:4","ছবি ভাইরাল:4","ভিডিও ছড়িয়ে:4","ছবি দিয়ে দেবে:4","ছবি দিবে:3","ফেক আইডি:4","ভুয়া আইডি:4","অনলাইনে:2","ইনবক্সে:2","ছবি এডিট:3","facebook:2","fb:2","messenger:2","imo:2","whatsapp:2","tiktok:2","instagram:2","hack:3","hacked:3","blackmail:4","viral:2","leak:3","fake id:4","fake account:4","nude:3","private photo:4","post my pictures:4","post my photos:4","my pictures:2","my photos:2","threatening to post:4","photo share:3","online:2","inbox:1","chobi viral:4","chobi chere dibe:4","id hack:4"],
+  calls:[["01320000888",K("Police Cyber Support for Women","পুলিশ সাইবার সাপোর্ট ফর উইমেন")],["999",K("If you are in danger","বিপদে থাকলে")]],
+  steps:[
+   {p:"noreply",t:K("Don't reply. Don't pay.","উত্তর দেবেন না। টাকা দেবেন না।"),b:K("Paying usually brings more threats.","টাকা দিলে সাধারণত হুমকি আরও বাড়ে।")},
+   {p:"shot",t:K("Save proof","প্রমাণ রাখুন"),b:K("Screenshots of the messages, the profile link and the date.","মেসেজের স্ক্রিনশট, প্রোফাইলের লিংক ও তারিখ।")},
+   {p:"police",t:K("Call the women's cyber police","নারীদের সাইবার পুলিশে কল করুন"),b:K("All officers are women. If a private photo is being threatened, StopNCII can block it.","সব কর্মকর্তা নারী। ব্যক্তিগত ছবি নিয়ে হুমকি দিলে StopNCII ছবিটি আটকাতে পারে।")}],
+  tools:[["#online","shield",K("Online safety, step by step","অনলাইন নিরাপত্তা, ধাপে ধাপে")],["#scam","ring",K("Is it a scam?","প্রতারণা কিনা?")]],
+  res:["pcsw","blastcyber","nlaso"],off:[]},
+
+ {id:"scam",p:"ring",c:"#c2410c",
+  t:K("A suspicious call or bKash/Nagad fraud","সন্দেহজনক কল বা বিকাশ/নগদ প্রতারণা"),
+  sure:K("Real companies never ask for your PIN or code. If you already shared it, act fast: it can still help.","আসল কোনো প্রতিষ্ঠান কখনো পিন বা কোড চায় না। আগেই দিয়ে ফেললে দ্রুত ব্যবস্থা নিন: এখনো কাজে আসতে পারে।"),
+  kw:["বিকাশ:2","নগদ:2","রকেট:2","পিন:3","ওটিপি:3","কোড চেয়েছে:4","কোড দিয়ে:3","ভুল করে টাকা:4","টাকা ফেরত:2","লটারি:3","পুরস্কার:2","প্রতারণা:3","প্রতারক:3","প্রতারিত:3","অ্যাকাউন্ট বন্ধ:3","টাকা কেটে নিয়েছে:3","টাকা চলে গেছে:3","ফোন করে টাকা:3","bkash:2","nagad:2","rocket:2","pin:3","otp:3","code:2","scam:4","fraud:4","cheated:3","lottery:3","prize:2","sent by mistake:4","by mistake:4","ভুল করে:2","vul kore taka:4","protarona:4","protarok:3"],
+  calls:[["16247",K("bKash","বিকাশ")],["16167",K("Nagad","নগদ")],["999",K("Police","পুলিশ")]],
+  steps:[
+   {p:"noreply",t:K("Hang up. Share nothing.","কল কেটে দিন। কিছু বলবেন না।"),b:K("Never share a PIN or the code sent to your phone.","পিন বা ফোনে আসা কোড কখনো কাউকে দেবেন না।")},
+   {p:"ring",t:K("Call the official helpline yourself","নিজে অফিসিয়াল হেল্পলাইনে কল করুন"),b:K("bKash 16247, Nagad 16167. If money was taken, call at once and ask them to block it.","বিকাশ ১৬২৪৭, নগদ ১৬১৬৭। টাকা চলে গেলে সাথে সাথে কল করে আটকাতে বলুন।")},
+   {p:"key",t:K("Change your PIN","পিন বদলে ফেলুন"),b:K("Then report the number to the police on 999 or at the nearest police station.","তারপর নম্বরটি ৯৯৯-এ বা কাছের থানায় জানান।")}],
+  tools:[["#scam","ring",K("Check a call in 1 minute","১ মিনিটে কল যাচাই")],["#money","piggy",K("Money safety","টাকা নিরাপদ")]],
+  res:["s01","pcsw"],off:[]},
+
+ {id:"allowance",p:"wallet",c:"#0b8a6a",
+  t:K("Government allowances","সরকারি ভাতা"),
+  sure:K("Applying for an allowance is free. Nobody may ask you for money to get one.","ভাতার আবেদন বিনামূল্যে। ভাতা পাইয়ে দেওয়ার নামে কেউ টাকা চাইতে পারে না।"),
+  kw:["ভাতা:4","বিধবা:4","বয়স্ক:3","বয়স্ক ভাতা:4","প্রতিবন্ধী:4","প্রতিবন্ধিতা:4","স্বামী পরিত্যক্তা:4","স্বামী নেই:3","স্বামী মারা:4","মাতৃত্বকালীন ভাতা:4","ফ্যামিলি কার্ড:4","টিসিবি:3","সরকারি সাহায্য:3","allowance:4","bhata:4","vata:4","widow:4","widowed:4","old age:3","elderly:3","disability:4","disabled:4","family card:4","government help:3","husband died:4","bidhoba:4","boyosko:3","protibondhi:4"],
+  calls:[["333",K("Government information line","সরকারি তথ্য সেবা")]],
+  steps:[
+   {p:"check",t:K("See which allowances may fit you","কোন ভাতা মিলতে পারে দেখুন"),b:K("Two quick questions in NariPath show the possible ones, with this year's amounts.","নারীপথে দুটি ছোট প্রশ্নে সম্ভাব্য ভাতা আর এ বছরের পরিমাণ দেখাবে।")},
+   {p:"idcard",t:K("Get your papers ready","কাগজপত্র তৈরি রাখুন"),b:K("NID, a photo, and a mobile number in your own name for the money.","এনআইডি, ছবি, আর টাকার জন্য নিজের নামে মোবাইল নম্বর।")},
+   {p:"udc",t:K("Apply free","বিনামূল্যে আবেদন করুন"),b:K("Online on the Social Services site, at a Union Digital Centre, or at the Upazila Social Services office.","সমাজসেবার ওয়েবসাইটে অনলাইনে, ইউনিয়ন ডিজিটাল সেন্টারে, বা উপজেলা সমাজসেবা অফিসে।")}],
+  tools:[["#allowances","piggy",K("Allowances finder","ভাতা খুঁজুন")],["#apps","payslip",K("Track your application","আবেদন ট্র্যাক করুন")],["#digital","udc",K("Digital centre","ডিজিটাল সেন্টার")]],
+  res:["h333"],off:["dss"]},
+
+ {id:"pregnant",p:"mother",c:"#c41f63",
+  t:K("Pregnancy and a new baby","গর্ভাবস্থা ও নবজাতক"),
+  sure:K("Check-ups during pregnancy and vaccines for your baby are free at government health centres.","গর্ভকালীন চেকআপ আর শিশুর টিকা সরকারি স্বাস্থ্যকেন্দ্রে বিনামূল্যে।"),
+  kw:["গর্ভবতী:4","গর্ভ:2","গর্ভাবস্থা:4","প্রেগন্যান্ট:4","পেটে বাচ্চা:4","বাচ্চা হবে:4","ডেলিভারি:3","প্রসব:4","নবজাতক:4","বাচ্চার টিকা:4","টিকা:2","বুকের দুধ:3","মাসিক বন্ধ:2","pregnant:4","pregnancy:4","delivery:3","newborn:4","baby:2","vaccine:2","breastfeed:3","garbhoboti:4","pregnent:4","baccha hobe:4"],
+  calls:[["16263",K("Doctor's advice by phone","ফোনে ডাক্তারের পরামর্শ")],["999",K("Bleeding, fits or severe pain","রক্তপাত, খিঁচুনি বা তীব্র ব্যথা হলে")]],
+  steps:[
+   {p:"cal",t:K("See your check-up and vaccine dates","চেকআপ ও টিকার তারিখ দেখুন"),b:K("Enter your due date or baby's birth date. NariPath shows the national schedule. Nothing is saved.","প্রসবের সম্ভাব্য তারিখ বা শিশুর জন্মতারিখ দিন। নারীপথ জাতীয় সময়সূচি দেখাবে। কিছুই সংরক্ষণ হয় না।")},
+   {p:"stop",t:K("Know the danger signs","বিপদচিহ্ন জেনে রাখুন"),b:K("Bleeding, fits, severe headache, high fever, or the baby moving less: go to a hospital at once.","রক্তপাত, খিঁচুনি, তীব্র মাথাব্যথা, বেশি জ্বর, বা বাচ্চার নড়াচড়া কমে গেলে: সাথে সাথে হাসপাতালে যান।")},
+   {p:"wallet",t:K("Ask about the Mother and Child Benefit","মা ও শিশু সহায়তা ভাতার খোঁজ নিন"),b:K("A monthly government benefit for low-income mothers.","স্বল্প আয়ের মায়েদের জন্য মাসিক সরকারি ভাতা।")}],
+  tools:[["#mother","baby",K("Mother and baby timeline","মা ও শিশুর সময়রেখা")],["#iron","greens",K("Blood and food","রক্ত ও খাবার")],["#allowances","piggy",K("Allowances","ভাতা")]],
+  res:["hb16263","dghsfr"],off:["cs","occ"]},
+
+ {id:"period",p:"drop",c:"#c41f63",
+  t:K("Periods","পিরিয়ড বা মাসিক"),
+  sure:K("Periods are normal and healthy. It's fine to have questions.","পিরিয়ড স্বাভাবিক ও সুস্থতার লক্ষণ। প্রশ্ন থাকা খুবই স্বাভাবিক।"),
+  kw:["পিরিয়ড:4","মাসিক:4","ঋতুস্রাব:4","প্যাড:3","পেট ব্যথা:2","তলপেটে ব্যথা:3","অনিয়মিত:2","দেরিতে হচ্ছে:2","period:4","periods:4","menstruation:4","pad:2","pads:2","cramps:3","mashik:4","masik:4","piriod:4"],
+  calls:[["16263",K("Health advice by phone","ফোনে স্বাস্থ্য পরামর্শ")]],
+  steps:[
+   {p:"book",t:K("Learn the basics","প্রাথমিক বিষয়গুলো জানুন"),b:K("Seven short lessons in Period Shikkha, with pictures and voice.","পিরিয়ড শিক্ষায় ছবি ও কণ্ঠসহ সাতটি ছোট পাঠ।")},
+   {p:"cal",t:K("Track your days, if you like","চাইলে দিনগুলো লিখে রাখুন"),b:K("The period calendar estimates the next one. Dates stay on your phone and can be locked with a PIN.","পিরিয়ড ক্যালেন্ডার পরেরটি অনুমান করে। তারিখ ফোনেই থাকে, পিন দিয়ে লক করা যায়।")},
+   {p:"clinic",t:K("Very painful, very heavy, or stopped for 3 months?","খুব ব্যথা, খুব বেশি রক্ত, বা ৩ মাস বন্ধ?"),b:K("See a health worker. Adolescent-friendly health corners listen in private.","স্বাস্থ্যকর্মীর কাছে যান। কৈশোরবান্ধব স্বাস্থ্য কর্নারে গোপনে কথা বলা যায়।")}],
+  tools:[["#period","drop",K("Period Shikkha","পিরিয়ড শিক্ষা")],["#period-cal","cal",K("Period calendar","পিরিয়ড ক্যালেন্ডার")]],
+  res:["hb16263"],off:["cs"]},
+
+ {id:"health",p:"clinic",c:"#c41f63",
+  t:K("Feeling sick","অসুস্থতা"),
+  sure:K("You can talk to a doctor by phone, and government health centres are free or low cost.","ফোনে ডাক্তারের সাথে কথা বলা যায়, আর সরকারি স্বাস্থ্যকেন্দ্রে সেবা বিনামূল্যে বা কম খরচে।"),
+  kw:["অসুস্থ:3","অসুখ:3","জ্বর:3","ব্যথা:2","ডাক্তার:3","হাসপাতাল:3","চিকিৎসা:3","ওষুধ:2","কাশি:2","ডায়রিয়া:3","পাতলা পায়খানা:3","মাথা ঘোরে:2","sick:3","fever:3","pain:2","doctor:3","hospital:3","medicine:2","treatment:3","cough:2","diarrhoea:3","diarrhea:3","vomiting:3","jor:2","jvor:3","daktar:3","oshukh:3","osustho:3","betha:2"],
+  calls:[["16263",K("Doctor's advice by phone","ফোনে ডাক্তারের পরামর্শ")],["999",K("Ambulance in an emergency","জরুরি অবস্থায় অ্যাম্বুলেন্স")]],
+  steps:[
+   {p:"call",t:K("Call 16263 for advice","পরামর্শের জন্য ১৬২৬৩-এ কল করুন"),b:K("Shastho Batayon doctors answer by phone. If it doesn't connect, go to a health centre.","স্বাস্থ্য বাতায়নের ডাক্তাররা ফোনে উত্তর দেন। সংযোগ না পেলে স্বাস্থ্যকেন্দ্রে যান।")},
+   {p:"clinic",t:K("Find the nearest government facility","কাছের সরকারি স্বাস্থ্যকেন্দ্র খুঁজুন"),b:K("Community clinic, Upazila Health Complex or district hospital.","কমিউনিটি ক্লিনিক, উপজেলা স্বাস্থ্য কমপ্লেক্স বা জেলা হাসপাতাল।")},
+   {p:"stop",t:K("Severe? Don't wait","গুরুতর হলে দেরি করবেন না"),b:K("Trouble breathing, heavy bleeding, fainting or fits: go to hospital or call 999.","শ্বাসকষ্ট, বেশি রক্তপাত, অজ্ঞান হওয়া বা খিঁচুনি: হাসপাতালে যান বা ৯৯৯-এ কল করুন।")}],
+  tools:[["#map","map",K("Find the nearest hospital","কাছের হাসপাতাল খুঁজুন")],["#ask","ask",K("Ask an expert","বিশেষজ্ঞকে জিজ্ঞাসা")],["#g-health","clinic",K("Reliable health information","নির্ভরযোগ্য স্বাস্থ্য তথ্য")]],
+  res:["hb16263","dghsfr","s01"],off:["cs"]},
+
+ {id:"anaemia",p:"greens",c:"#1d7a45",
+  t:K("Always tired or weak","সবসময় ক্লান্ত বা দুর্বল"),
+  sure:K("Feeling weak all the time is often low iron (anaemia). It is common, and cheap food can help.","সবসময় দুর্বল লাগা অনেক সময় আয়রনের ঘাটতি (রক্তস্বল্পতা)। এটি সাধারণ, আর কম দামের খাবারেও উপকার হয়।"),
+  kw:["দুর্বল:3","দুর্বলতা:3","ক্লান্ত:3","ক্লান্তি:3","রক্তশূন্যতা:4","রক্তস্বল্পতা:4","আয়রন:4","মাথা ঘোরা:2","হাত পা ঠান্ডা:2","weak:3","weakness:3","tired:3","anaemia:4","anemia:4","iron:3","dizzy:2","durbol:3","klanto:3"],
+  calls:[["16263",K("Health advice by phone","ফোনে স্বাস্থ্য পরামর্শ")]],
+  steps:[
+   {p:"greens",t:K("Eat iron-rich food","আয়রনযুক্ত খাবার খান"),b:K("Lentils, dark green leaves, small fish, eggs, liver.","ডাল, গাঢ় সবুজ শাক, ছোট মাছ, ডিম, কলিজা।")},
+   {p:"lemon",t:K("Add lemon or guava; tea later","লেবু বা পেয়ারা খান; চা পরে"),b:K("Vitamin C helps the body take in iron. Tea right after a meal blocks it.","ভিটামিন সি আয়রন শোষণে সাহায্য করে। খাওয়ার পরপরই চা আয়রন আটকে দেয়।")},
+   {p:"clinic",t:K("Get checked","পরীক্ষা করিয়ে নিন"),b:K("A simple blood test shows anaemia. Iron tablets are given at health centres.","সাধারণ রক্ত পরীক্ষায় রক্তস্বল্পতা ধরা পড়ে। স্বাস্থ্যকেন্দ্রে আয়রন ট্যাবলেট দেওয়া হয়।")}],
+  tools:[["#iron","greens",K("Blood and food","রক্ত ও খাবার")]],
+  res:["hb16263"],off:["cs"]},
+
+ {id:"calm",p:"breathe",c:"#2378d1",
+  t:K("Feeling sad, scared or stressed","মন খারাপ, ভয় বা দুশ্চিন্তা"),
+  sure:K("What you feel matters. It is not weakness, and you don't have to carry it alone.","আপনার অনুভূতির গুরুত্ব আছে। এটি দুর্বলতা নয়, আর একা বয়ে বেড়াতে হবে না।"),
+  kw:["মন খারাপ:4","মন ভালো না:4","কষ্ট:2","কান্না:3","কাঁদি:3","কাদি:2","একা লাগে:3","একাকী:3","দুশ্চিন্তা:4","টেনশন:3","ভয় লাগে:3","ঘুম হয় না:3","ঘুম আসে না:3","হতাশ:4","ডিপ্রেশন:4","বিষণ্ণ:4","sad:3","depressed:4","depression:4","anxious:4","anxiety:4","stress:3","stressed:3","lonely:3","alone:2","feel alone:3","cry:3","crying:3","cant sleep:3","scared:2","mon kharap:4","tension:3","kosto:2","eka:2","kanna:3"],
+  calls:[["09612119911",K("Kaan Pete Roi: someone listens, 3 pm–3 am","কান পেতে রই: কেউ শুনবে, বিকেল ৩টা–রাত ৩টা")]],
+  steps:[
+   {p:"breathe",t:K("Breathe for one minute","এক মিনিট শ্বাস নিন"),b:K("Slowly in for 4, out for 6. NariPath's circle guides you.","৪ গুনে ধীরে শ্বাস নিন, ৬ গুনে ছাড়ুন। নারীপথের বৃত্ত আপনাকে দেখাবে।")},
+   {p:"talk",t:K("Talk to someone","কারো সাথে কথা বলুন"),b:K("A sister or friend, or Kaan Pete Roi's trained volunteers, who keep what you say private.","বোন বা বান্ধবী, অথবা কান পেতে রই-এর প্রশিক্ষিত স্বেচ্ছাসেবী, যারা আপনার কথা গোপন রাখেন।")},
+   {p:"heart",t:K("Be gentle with yourself","নিজের প্রতি কোমল হোন"),b:K("Eat, drink water, rest. Small things help more than they seem.","খান, পানি পান করুন, বিশ্রাম নিন। ছোট কাজও অনেক সাহায্য করে।")}],
+  tools:[["#calm","breathe",K("Feel better","মন ভালো রাখা")],["#ask","ask",K("Ask an expert","বিশেষজ্ঞকে জিজ্ঞাসা")]],
+  res:["ntcc"],off:[]},
+
+ {id:"job",p:"bag",c:"#5056e6",
+  t:K("Finding work or training","কাজ বা প্রশিক্ষণ খোঁজা"),
+  sure:K("Free training can lead to work. Never pay anyone who promises a job.","বিনামূল্যের প্রশিক্ষণ থেকে কাজ পাওয়া যায়। চাকরির প্রতিশ্রুতি দিয়ে টাকা চাইলে কখনো দেবেন না।"),
+  kw:["চাকরি:4","চাকুরি:4","কাজ খুঁজ:4","কাজ চাই:4","কাজ দরকার:4","কাজ নেই:3","বেকার:4","প্রশিক্ষণ:3","ট্রেনিং:3","সেলাই:2","দক্ষতা:2","আয় করতে:3","রোজগার:3","job:4","jobs:4","work:2","training:3","skills:2","tailoring:3","sewing:3","learn a skill:3","unemployed:4","earn:3","income:2","chakri:4","kaj chai:4","kaj khujchi:4","kaj dorkar:4","training nite:3"],
+  calls:[["333",K("Government information line","সরকারি তথ্য সেবা")]],
+  steps:[
+   {p:"list",t:K("Pick a skill that pays where you live","আপনার এলাকায় আয় হয় এমন দক্ষতা বাছুন"),b:K("Tailoring, beauty work, computers, caregiving, driving, small business.","সেলাই, বিউটি, কম্পিউটার, সেবাকর্ম, ড্রাইভিং, ছোট ব্যবসা।")},
+   {p:"cert",t:K("Join free training","বিনামূল্যে প্রশিক্ষণ নিন"),b:K("SICIP and the Women Affairs office run free courses, some with an allowance.","সিকিপ ও মহিলা বিষয়ক অফিস বিনামূল্যে কোর্স চালায়, কিছুতে ভাতাও দেয়।")},
+   {p:"stop",t:K("Watch for job scams","চাকরির প্রতারণা থেকে সাবধান"),b:K("Real employers don't ask for money to give you a job.","আসল নিয়োগকর্তা চাকরি দিতে টাকা চায় না।")}],
+  tools:[["sit:job","bag",K("Step-by-step plan for work","কাজের জন্য ধাপে ধাপে পরিকল্পনা")],["#wages","factory",K("Wages and leave","মজুরি ও ছুটি")],["#g-career","list",K("Preparing for work","কাজের প্রস্তুতি")]],
+  res:["sicip1","sicip2","dwacare"],off:["dwa"]},
+
+ {id:"study",p:"book",c:"#5056e6",
+  t:K("Continuing education","পড়াশোনা চালিয়ে যাওয়া"),
+  sure:K("Scholarships and stipends exist for girls and women at many levels.","মেয়ে ও নারীদের জন্য বিভিন্ন পর্যায়ে বৃত্তি ও উপবৃত্তি আছে।"),
+  kw:["পড়াশোনা:4","লেখাপড়া:4","পড়তে চাই:4","বৃত্তি:4","উপবৃত্তি:4","স্কলারশিপ:4","ভর্তি:3","কলেজ:2","বিশ্ববিদ্যালয়:3","পরীক্ষা:1","স্কুল:1","study:4","studies:3","scholarship:4","stipend:4","admission:3","college:2","university:3","school:1","porashona:4","lekhapora:4","britti:4","vorti:3"],
+  calls:[],
+  steps:[
+   {p:"list",t:K("Shortlist 2 or 3 options","২–৩টি সুযোগ বেছে নিন"),b:K("Match your level and check each deadline on the original notice.","আপনার পর্যায়ের সাথে মেলান, প্রতিটির শেষ তারিখ মূল নোটিশে দেখুন।")},
+   {p:"idcard",t:K("Gather documents early","আগেভাগে কাগজপত্র গুছিয়ে নিন"),b:K("Certificates, marksheets, birth certificate or NID, photos.","সনদ, মার্কশিট, জন্মনিবন্ধন বা এনআইডি, ছবি।")},
+   {p:"payslip",t:K("Track your application","আবেদন ট্র্যাক করুন"),b:K("NariPath can remind you to follow up.","নারীপথ আপনাকে ফলো-আপের কথা মনে করিয়ে দেবে।")}],
+  tools:[["sit:edu","book",K("Step-by-step plan for study","পড়াশোনার ধাপে ধাপে পরিকল্পনা")],["#apps","payslip",K("My applications","আমার আবেদন")]],
+  res:["ugc1"],off:[]},
+
+ {id:"abroad",p:"plane",c:"#08736f",
+  t:K("Working abroad","বিদেশে কাজ"),
+  sure:K("Going abroad safely is possible. Check every agency and never hand over your passport to a broker.","নিরাপদে বিদেশ যাওয়া সম্ভব। প্রতিটি এজেন্সি যাচাই করুন, দালালের হাতে পাসপোর্ট দেবেন না।"),
+  kw:["বিদেশ:4","বিদেশে:4","প্রবাস:4","প্রবাসী:4","সৌদি:3","দুবাই:3","মালয়েশিয়া:3","ওমান:3","কাতার:3","জর্ডান:3","ভিসা:3","দালাল:3","রিক্রুটিং:3","এজেন্সি:2","গৃহকর্মী হিসেবে:2","abroad:4","overseas:4","migrant:4","migration:3","saudi:3","dubai:3","malaysia:3","oman:3","qatar:3","jordan:3","visa:3","agency:2","broker:3","dalal:3","bidesh:4","probash:4","probashi:4"],
+  calls:[["16135",K("Probash Bondhu, 24 hours","প্রবাস বন্ধু, ২৪ ঘণ্টা")]],
+  steps:[
+   {p:"shield",t:K("Check the agency's licence","এজেন্সির লাইসেন্স যাচাই করুন"),b:K("Three quick checks on BMET and BAIRA. Get every promise on paper.","বিএমইটি ও বায়রায় তিনটি দ্রুত যাচাই। সব প্রতিশ্রুতি লিখিত নিন।")},
+   {p:"cert",t:K("Register and take the training","নিবন্ধন ও প্রশিক্ষণ নিন"),b:K("BMET registration, pre-departure training and the migrant insurance protect you.","বিএমইটি নিবন্ধন, যাত্রাপূর্ব প্রশিক্ষণ আর প্রবাসী বীমা আপনাকে সুরক্ষা দেয়।")},
+   {p:"call",t:K("Save 16135 in your phone","১৬১৩৫ ফোনে সেভ করুন"),b:K("From abroad: +8809610102030. Your family can call too.","বিদেশ থেকে: +৮৮০৯৬১০১০২০৩০। পরিবারও কল করতে পারে।")}],
+  tools:[["#migrate","plane",K("Safe migration guide","নিরাপদ অভিবাসন নির্দেশিকা")],["#g-nid","idcard",K("Get your NID","এনআইডি করুন")]],
+  res:["probash","bmet","pkb"],off:[]},
+
+ {id:"wages",p:"factory",c:"#8f45d6",
+  t:K("Wages, overtime and maternity leave","মজুরি, ওভারটাইম ও মাতৃত্বকালীন ছুটি"),
+  sure:K("The Labour Act protects your wages and your maternity leave. Free help is there if you are refused.","শ্রম আইন আপনার মজুরি ও মাতৃত্বকালীন ছুটি সুরক্ষা দেয়। না দিলে বিনামূল্যে সাহায্য আছে।"),
+  kw:["বেতন:3","মজুরি:4","ওভারটাইম:4","গার্মেন্টস:3","কারখানা:3","ফ্যাক্টরি:3","মাতৃত্বকালীন ছুটি:4","ছুটি দেয় না:4","বেতন দেয় না:4","বেতন আটকে:4","ছাঁটাই:4","চাকরি থেকে বাদ:3","salary:3","wage:4","wages:4","overtime:4","garments:3","factory:3","maternity leave:4","unpaid:3","fired:3","sacked:3","beton:3","chakri theke bad:4","chhatai:4","bad dise:2","mojuri:4","garments e:3"],
+  calls:[["16699",K("Free legal advice","বিনামূল্যে আইনি পরামর্শ")]],
+  steps:[
+   {p:"payslip",t:K("Work out what you are owed","কত পাওনা হিসাব করুন"),b:K("NariPath's calculator does overtime and maternity pay from your basic wage.","নারীপথের হিসাবযন্ত্র মূল মজুরি থেকে ওভারটাইম ও মাতৃত্বকালীন ভাতা বের করে।")},
+   {p:"shot",t:K("Keep your papers","কাগজপত্র রাখুন"),b:K("ID card, pay slips, attendance card, appointment letter. Take photos of them.","আইডি কার্ড, পে-স্লিপ, হাজিরা কার্ড, নিয়োগপত্র। ছবি তুলে রাখুন।")},
+   {p:"law",t:K("Get free help","বিনামূল্যে সাহায্য নিন"),b:K("BLAST, legal aid 16699, or your union.","ব্লাস্ট, আইনি সহায়তা ১৬৬৯৯, বা আপনার ইউনিয়ন।")}],
+  tools:[["#wages","factory",K("Wages calculator","মজুরি হিসাব")]],
+  res:["blast","nlaso","dwacare"],off:["dlao"]},
+
+ {id:"documents",p:"idcard",c:"#b45309",
+  t:K("NID, birth certificate and other papers","এনআইডি, জন্মনিবন্ধন ও অন্যান্য কাগজ"),
+  sure:K("Most papers can be started at a Union Digital Centre near you. NariPath shows the steps and the official fees.","বেশিরভাগ কাগজের কাজ কাছের ইউনিয়ন ডিজিটাল সেন্টার থেকে শুরু করা যায়। নারীপথ ধাপ ও সরকারি ফি দেখায়।"),
+  kw:["এনআইডি:4","আইডি কার্ড:3","জাতীয় পরিচয়পত্র:4","ভোটার আইডি:4","জন্মনিবন্ধন:4","জন্ম নিবন্ধন:4","জন্ম সনদ:4","পাসপোর্ট:3","ট্রেড লাইসেন্স:4","কাগজপত্র:2","সংশোধন:3","হারিয়ে গেছে:2","nid:4","id card:3","national id:4","voter id:4","birth certificate:4","birth registration:4","passport:3","trade licence:4","trade license:4","correction:3","jonmo nibondhon:4","jonmosonod:4"],
+  calls:[["333",K("Government information line","সরকারি তথ্য সেবা")]],
+  steps:[
+   {p:"list",t:K("Open the right guide","সঠিক নির্দেশিকা খুলুন"),b:K("Birth registration, NID (new, correction, lost) and trade licence, with fees.","জন্মনিবন্ধন, এনআইডি (নতুন, সংশোধন, হারানো) ও ট্রেড লাইসেন্স, ফিসহ।")},
+   {p:"udc",t:K("Go to a Union Digital Centre","ইউনিয়ন ডিজিটাল সেন্টারে যান"),b:K("They fill forms online for a small, fixed fee.","অল্প নির্দিষ্ট ফিতে তারা অনলাইনে ফরম পূরণ করে দেয়।")},
+   {p:"stop",t:K("Pay only the official fee","শুধু সরকারি ফি দিন"),b:K("Ask for a receipt. Don't pay brokers.","রসিদ চেয়ে নিন। দালালকে টাকা দেবেন না।")}],
+  tools:[["#g-nid","idcard",K("NID guide","এনআইডি নির্দেশিকা")],["#g-birthreg","cert",K("Birth registration guide","জন্মনিবন্ধন নির্দেশিকা")],["#digital","udc",K("Digital centre","ডিজিটাল সেন্টার")]],
+  res:["h333"],off:["dc"]},
+
+ {id:"business",p:"shop",c:"#946000",
+  t:K("Starting or growing a business","ব্যবসা শুরু বা বড় করা"),
+  sure:K("There are special low-interest loans and support for women entrepreneurs.","নারী উদ্যোক্তাদের জন্য কম সুদের বিশেষ ঋণ ও সহায়তা আছে।"),
+  kw:["ব্যবসা:4","উদ্যোক্তা:4","দোকান:3","লোন:4","ঋণ:4","পুঁজি:3","অনলাইন ব্যবসা:4","ফেসবুক পেজ:2","হাঁস মুরগি:2","গরু পালন:2","business:4","entrepreneur:4","shop:2","loan:4","capital:3","startup:3","f commerce:3","bebsha:4","byabsa:4","uddokta:4"],
+  calls:[["333",K("Government information line","সরকারি তথ্য সেবা")]],
+  steps:[
+   {p:"payslip",t:K("Write a one-page plan","এক পাতার পরিকল্পনা লিখুন"),b:K("What you sell, to whom, costs and expected income.","কী বিক্রি করবেন, কার কাছে, খরচ আর সম্ভাব্য আয়।")},
+   {p:"cert",t:K("Get a trade licence and a bank account","ট্রেড লাইসেন্স ও ব্যাংক অ্যাকাউন্ট করুন"),b:K("Banks ask for these before a loan.","ঋণের আগে ব্যাংক এগুলো চায়।")},
+   {p:"coins",t:K("Ask for the women entrepreneur loan","নারী উদ্যোক্তা ঋণের কথা বলুন"),b:K("Bangladesh Bank refinance loans and SME Foundation's WE-HELP.","বাংলাদেশ ব্যাংকের পুনঃঅর্থায়ন ঋণ ও এসএমই ফাউন্ডেশনের উই-হেল্প।")}],
+  tools:[["#g-tradelicence","cert",K("Trade licence guide","ট্রেড লাইসেন্স নির্দেশিকা")],["#g-account","coins",K("Open an account","অ্যাকাউন্ট খুলুন")],["#money","piggy",K("Money safety","টাকা নিরাপদ")]],
+  res:["bbwomen","wehelp","bbnew"],off:[]},
+
+ {id:"money",p:"piggy",c:"#0b8a6a",
+  t:K("Saving money","টাকা জমানো"),
+  sure:K("Saving a little every week, in an account in your own name, makes you stronger.","প্রতি সপ্তাহে অল্প অল্প করে, নিজের নামের অ্যাকাউন্টে জমালে আপনি শক্তিশালী হন।"),
+  kw:["সঞ্চয়:4","টাকা জমা:4","জমাতে চাই:4","ব্যাংক অ্যাকাউন্ট:4","অ্যাকাউন্ট খুল:4","সঞ্চয়পত্র:4","খরচ বেশি:2","টাকা থাকে না:3","save money:4","saving:4","savings:4","bank account:4","account khulte:4","account khulbo:4","budget:3","sonchoy:4","taka joma:4"],
+  calls:[],
+  steps:[
+   {p:"piggy",t:K("Save a little every week","প্রতি সপ্তাহে অল্প জমান"),b:K("Even 50 taka. Keep it apart from spending money.","৫০ টাকা হলেও। খরচের টাকা থেকে আলাদা রাখুন।")},
+   {p:"idcard",t:K("Open an account in your own name","নিজের নামে অ্যাকাউন্ট খুলুন"),b:K("A bank, a 10-taka farmer's account, or bKash/Nagad with your own NID.","ব্যাংক, ১০ টাকার কৃষক অ্যাকাউন্ট, বা নিজের এনআইডি দিয়ে বিকাশ/নগদ।")},
+   {p:"key",t:K("Keep your PIN secret","পিন গোপন রাখুন"),b:K("Never share your PIN or codes, even with family.","পিন বা কোড কাউকে দেবেন না, পরিবারকেও না।")}],
+  tools:[["#money","piggy",K("Money safety and saving","টাকা নিরাপদ ও সঞ্চয়")],["#g-account","coins",K("Open an account","অ্যাকাউন্ট খুলুন")]],
+  res:[],off:[]},
+
+ {id:"land",p:"land",c:"#6d3fc0",
+  t:K("Land and inheritance","জমি ও উত্তরাধিকার"),
+  sure:K("Women have a share in inheritance by law. A free lawyer can explain your share.","আইন অনুযায়ী উত্তরাধিকারে নারীর অংশ আছে। বিনামূল্যের আইনজীবী আপনার অংশ বুঝিয়ে বলবেন।"),
+  kw:["জমি:4","সম্পত্তি:4","উত্তরাধিকার:4","ওয়ারিশ:4","ভাগ দেয় না:4","বাবার সম্পত্তি:4","খতিয়ান:4","দলিল:3","নামজারি:4","land:4","property:4","inheritance:4","share of land:4","khatian:4","dolil:3","jomi:4","sompotti:4"],
+  calls:[["16699",K("Free legal advice","বিনামূল্যে আইনি পরামর্শ")]],
+  steps:[
+   {p:"cert",t:K("Collect the land papers","জমির কাগজ সংগ্রহ করুন"),b:K("Khatian, deed and mutation records. Union Digital Centres can get copies.","খতিয়ান, দলিল ও নামজারির কাগজ। ইউনিয়ন ডিজিটাল সেন্টার থেকে কপি পাওয়া যায়।")},
+   {p:"law",t:K("Ask a free lawyer","বিনামূল্যের আইনজীবীর পরামর্শ নিন"),b:K("Call 16699 or visit the District Legal Aid Office.","১৬৬৯৯-এ কল করুন বা জেলা লিগ্যাল এইড অফিসে যান।")},
+   {p:"talk",t:K("Try a family meeting first, if safe","নিরাপদ হলে আগে পারিবারিক আলোচনা"),b:K("Legal aid offices can also arrange mediation, free.","লিগ্যাল এইড অফিস বিনামূল্যে মধ্যস্থতাও করে দিতে পারে।")}],
+  tools:[["#digital","udc",K("Digital centre","ডিজিটাল সেন্টার")],["#g-rights","law",K("Your rights","আপনার অধিকার")]],
+  res:["nlaso","dlao","blast"],off:["dlao","dc"]},
+
+ {id:"disaster",p:"storm",c:"#2378d1",
+  t:K("Cyclone or flood","ঘূর্ণিঝড় বা বন্যা"),
+  sure:K("Leaving early keeps your family safe. Shelters are for everyone, free.","আগেভাগে সরে গেলে পরিবার নিরাপদ থাকে। আশ্রয়কেন্দ্র সবার জন্য, বিনামূল্যে।"),
+  kw:["ঘূর্ণিঝড়:4","সাইক্লোন:4","বন্যা:4","পানি উঠেছে:4","জলোচ্ছ্বাস:4","সিগন্যাল:3","আশ্রয়কেন্দ্র:4","ত্রাণ:3","cyclone:4","flood:4","storm:3","signal:2","shelter:3","relief:3","ghurnijhor:4","bonna:4"],
+  calls:[["1090",K("Early warnings, free","আগাম সতর্কবার্তা, বিনামূল্যে")],["999",K("Rescue","উদ্ধার")]],
+  steps:[
+   {p:"bag",t:K("Pack documents in a plastic bag","কাগজপত্র প্লাস্টিকের ব্যাগে রাখুন"),b:K("NID, birth certificates, land papers, medicines, some money.","এনআইডি, জন্মনিবন্ধন, জমির কাগজ, ওষুধ, কিছু টাকা।")},
+   {p:"house",t:K("Know your shelter","আপনার আশ্রয়কেন্দ্র চিনে রাখুন"),b:K("NariPath finds shelters by upazila. Confirm with the Union Parishad or CPP volunteers.","নারীপথ উপজেলা ধরে আশ্রয়কেন্দ্র খোঁজে। ইউপি বা সিপিপি স্বেচ্ছাসেবকের কাছে নিশ্চিত হোন।")},
+   {p:"walk",t:K("Leave early, together","আগে বের হোন, একসাথে"),b:K("Don't wait for the water. Women and girls should go with family or a group.","পানির জন্য অপেক্ষা করবেন না। নারী ও মেয়েরা পরিবার বা দলের সাথে যান।")}],
+  tools:[["#disaster","storm",K("Cyclone and flood guide","ঘূর্ণিঝড় ও বন্যা নির্দেশিকা")],["#map","map",K("Shelter finder","আশ্রয়কেন্দ্র খুঁজুন")]],
+  res:["ews1090","s01"],off:["dc"]}
+];
+const BL_K=Object.fromEntries(BOLO.map(x=>[x.id,x.kw.map(blKw)]));
+/* District names in Bangla and English (plus old spellings), so "আমি খুলনায় থাকি"
+   or "I live in Bogura" brings in that district's offices. */
+const BL_DIST=Object.entries(DISTRICTS).filter(([k])=>k!=="nationwide").map(([k,d])=>{
+  const alt={bogura:["bogra"],chattogram:["chittagong"],cumilla:["comilla"],jashore:["jessore"],barishal:["barisal"],coxsbazar:["cox's bazar","coxs bazar","cox bazar"]}[k]||[];
+  return {k,ws:[blNorm(d.bn),blNorm(d.en),...alt.map(blNorm)].filter(w=>w.length>=3)};
+});
+
+/* The matcher. Returns ranked situations with the words that matched. */
+function blMatch(input){
+  const text=" "+blNorm(input)+" ";
+  const out=BOLO.map(x=>{
+    const hits=BL_K[x.id].filter(k=>blHit(text,k));
+    const score=hits.reduce((s,k)=>s+k.wt,0);
+    return {x,score,hits:[...new Set(hits.map(k=>k.w))]};
+  }).filter(m=>m.score>=2)
+  /* Safety first: violence, sexual violence and child marriage rank a little
+     higher when they are clearly mentioned alongside something else. */
+    .sort((a,b)=>(b.score+(b.x.urgent&&b.score>=3?2:0))-(a.score+(a.x.urgent&&a.score>=3?2:0)));
+  const danger=BL_DANGER_K.filter(k=>blHit(text,k)).reduce((s,k)=>s+k.wt,0)>=3;
+  const self=BL_SELF.some(k=>blHit(text,k));
+  let dist="";
+  for(const d of BL_DIST){ if(d.ws.some(w=>/^[a-z ]+$/.test(w)?new RegExp("(^|[^a-z])"+w).test(text):text.includes(w))){ dist=d.k; break; } }
+  /* Feelings about ending one's life always lead with support. */
+  if(self){ const i=out.findIndex(m=>m.x.id==="calm"); const c=i>=0?out.splice(i,1)[0]:{x:BOLO.find(b=>b.id==="calm"),score:9,hits:[]}; out.unshift(c); }
+  return {list:out.slice(0,4),danger,self,dist};
+}
+
+/* ---- Page ---- */
+S.bl={q:"",pick:"",listening:false};
+const BL_EX=[
+  K("My husband beats me","স্বামী মারধর করে"),
+  K("Someone is threatening to leak my photos on Facebook","ফেসবুকে ছবি ছড়িয়ে দেওয়ার হুমকি দিচ্ছে"),
+  K("My husband died. Can I get an allowance?","স্বামী মারা গেছেন, ভাতা পাব?"),
+  K("They are marrying my 15-year-old sister off","১৫ বছরের বোনকে জোর করে বিয়ে দিচ্ছে"),
+  K("I want to work in Saudi Arabia","সৌদি আরবে কাজে যেতে চাই"),
+  K("I feel very sad and can't sleep","খুব মন খারাপ, ঘুম আসে না")
+];
+const blSR=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
+function blComposer(where){
+  const sr=!!blSR();
+  return `<form class="bl-box" id="bl-form" role="search" data-where="${where}">
+    <label for="bl-q" class="bl-label">${pic("mic","#e23a7a")}<span><b>${tx("What's going on? Just say it.","কী হয়েছে? নিজের মতো করে বলুন।")}</b><small>${tx("In Bangla, English or Banglish. NariPath finds the right help.","বাংলায়, ইংরেজিতে বা বাংলিশে। নারীপথ ঠিক সাহায্যটা খুঁজে দেবে।")}</small></span></label>
+    <div class="bl-row">
+      <textarea id="bl-q" rows="2" maxlength="400" placeholder="${tx("e.g. My husband takes my salary and beats me","যেমন: স্বামী আমার বেতন নিয়ে নেয়, মারধর করে")}" enterkeyhint="search">${esc(S.bl.q)}</textarea>
+      ${sr?`<button type="button" class="bl-mic ${S.bl.listening?"on":""}" id="bl-mic" aria-pressed="${S.bl.listening}" aria-label="${tx("Speak instead of typing","লেখার বদলে বলুন")}">${pic("mic","#fff")}</button>`:""}
+    </div>
+    <button type="submit" class="btn primary bl-go">${tx("Show my path","আমার পথ দেখান")} →</button>
+    <p class="bl-priv small">${icon("shield")}<span>${tx("What you write stays on this phone. It is not saved or sent anywhere.","যা লিখবেন তা এই ফোনেই থাকে। কোথাও সংরক্ষণ বা পাঠানো হয় না।")}${sr?" "+tx("If you use the microphone, your phone's browser turns speech into text.","মাইক ব্যবহার করলে ফোনের ব্রাউজার কথাকে লেখায় রূপ দেয়।"):""}</span></p>
+  </form>`;
+}
+function blHome(){
+  return `<div class="band-search bl-home">${blComposer("home")}
+    <div class="bl-ex" role="group" aria-label="${tx("Examples","উদাহরণ")}">${BL_EX.slice(0,4).map((e,i)=>`<button type="button" class="chip" data-blex="${i}">${L(e)}</button>`).join("")}</div>
+  </div>`;
+}
+function blTool(tl){
+  const [h,p,lab]=tl, c="var(--primary)";
+  if(h.startsWith("sit:")) return `<button type="button" class="bl-tool" data-sit="${h.slice(4)}">${pic(p,c)}<span>${L(lab)}</span>${icon("chev","chev")}</button>`;
+  return `<a class="bl-tool" href="${h}">${pic(p,c)}<span>${L(lab)}</span>${icon("chev","chev")}</a>`;
+}
+function blOffices(m,dist){
+  if(!dist||!m.x.off.length) return "";
+  const list=[];
+  m.x.off.forEach(o=>{ if(o==="occ") R.filter(r=>/^occ\d/.test(r.id)&&r.loc===dist).forEach(r=>list.push(r)); else { const r=byId(o+"-"+dist); if(r) list.push(r); } });
+  if(!list.length) return "";
+  return `<section class="section"><h2 class="ez-h2">${pic("mappin","var(--primary)")} ${tx(`In ${DISTRICTS[dist].en}`,`${DISTRICTS[dist].bn} জেলায়`)}</h2>
+    <div class="list">${list.map(r=>resCard(r)).join("")}</div>
+    <a class="small" href="#map" data-blmap="${dist}">${tx("Show on the map, with directions","মানচিত্রে দেখুন, পথনির্দেশসহ")} →</a></section>`;
+}
+function viewBolo(){
+  EZ.say=[];
+  const q=S.bl.q.trim();
+  const top=`${backLink("#home",t("back"))}<h1 class="bl-h1">${tx("Just say it","বলুন")}</h1>`;
+  if(!q) return top+blComposer("page")+`<section class="section"><h2 class="ez-h2">${tx("Or try one of these","অথবা এগুলোর একটি চেষ্টা করুন")}</h2><div class="bl-ex">${BL_EX.map((e,i)=>`<button type="button" class="chip" data-blex="${i}">${L(e)}</button>`).join("")}</div></section>${blAll()}`;
+  const head=`${top}<div class="bl-said"><span class="small muted">${tx("You said","আপনি বলেছেন")}</span><q>${esc(q)}</q><button type="button" class="btn ghost bl-edit" data-bledit="1">${tx("Change","বদলান")}</button></div>`;
+  const again=`<section class="section bl-again"><h2 class="ez-h2">${tx("Say it another way","অন্যভাবে বলুন")}</h2>${blComposer("page")}</section>`;
+  const res=blMatch(q);
+  let m=res.list[0]; if(S.bl.pick){ const f=BOLO.find(b=>b.id===S.bl.pick); if(f) m=res.list.find(z=>z.x.id===f.id)||{x:f,score:0,hits:[]}; }
+  const others=res.list.filter(z=>z!==m);
+  const words=blNorm(q).split(" ").filter(w=>w.length>2);
+  const found=R.filter(r=>!r.office&&words.some(w=>[r.name.en,r.name.bn,r.org.en,r.org.bn].join(" ").toLowerCase().includes(w))).slice(0,3);
+  const danger=res.danger?`<section class="section card bl-danger" role="alert">
+      ${pic("stop","#c42b3a")}<div><h2>${tx("In danger right now? Call 999","এখনই বিপদে? ৯৯৯-এ কল করুন")}</h2><p>${tx("Free from any phone, day and night. If you can't talk, stay on the line or text a trusted person.","যেকোনো ফোন থেকে বিনামূল্যে, দিন-রাত। কথা বলতে না পারলে লাইনে থাকুন বা বিশ্বস্ত কাউকে মেসেজ দিন।")}</p>
+      <div class="ez-act">${ezCall("999",tx("Emergency","জরুরি সেবা"))}${ezCall("109",tx("Women & children","নারী ও শিশু"))}</div></div></section>`:"";
+  const self=res.self?`<section class="section card bl-self" role="alert">
+      ${pic("heart","#2378d1")}<div><h2>${tx("Thank you for telling me. You are not alone.","বলার জন্য ধন্যবাদ। আপনি একা নন।")}</h2><p>${tx("When everything feels too heavy, talking to someone helps. Kaan Pete Roi listens without judging, every day from 3 pm to 3 am. If you might hurt yourself now, call 999 or ask someone near you to stay with you.","সবকিছু অসহ্য লাগলে কারো সাথে কথা বললে হালকা লাগে। কান পেতে রই বিচার না করে শোনে, প্রতিদিন বিকেল ৩টা থেকে রাত ৩টা। এখনই নিজের ক্ষতি করার ভাবনা এলে ৯৯৯-এ কল করুন বা কাছের কাউকে পাশে থাকতে বলুন।")}</p>
+      <div class="ez-act">${ezCall("09612119911",tx("Kaan Pete Roi","কান পেতে রই"))}${ezCall("999",tx("Emergency","জরুরি সেবা"))}</div></div></section>`:"";
+  if(!m) return head+danger+self+`<section class="section card bl-none">${pic("ask","var(--primary)")}<h2 tabindex="-1">${tx("I couldn't tell what this is about yet","এখনো বুঝতে পারিনি বিষয়টি কী")}</h2>
+      <p>${tx("Try a few more words, like who, what happened, or what you need. Or tap the closest picture below.","আরও কয়েকটি শব্দ লিখুন, যেমন কে, কী ঘটেছে, বা কী দরকার। অথবা নিচের সবচেয়ে কাছের ছবিতে চাপ দিন।")}</p></section>
+      ${found.length?`<section class="section"><h2 class="ez-h2">${tx("Listings that match your words","আপনার শব্দের সাথে মেলে এমন সেবা")}</h2><div class="list">${found.map(r=>resCard(r)).join("")}</div></section>`:""}${again}${blAll()}`;
+  const x=m.x, c=x.c;
+  const sayAll=[raw(x.t),raw(x.sure),...x.steps.map(s=>raw(s.t)+"।\n"+raw(s.b))].join("।\n");
+  const res2=x.res.map(byId).filter(Boolean);
+  const extra=found.filter(r=>!x.res.includes(r.id));
+  return head+danger+self+`
+  <section class="bl-result" style="--gc:${c}" aria-live="polite">
+    <div class="bl-hero">${pic(x.p,c)}<div><span class="bl-kicker">${tx("It sounds like","মনে হচ্ছে বিষয়টি")}</span><h2 tabindex="-1">${L(x.t)}</h2></div></div>
+    <p class="bl-sure">${L(x.sure)}</p>
+    ${m.hits.length?`<p class="bl-why small">${tx("Because you wrote","কারণ আপনি লিখেছেন")}: ${m.hits.slice(0,4).map(w=>`<mark>${esc(w)}</mark>`).join(" ")}</p>`:""}
+    ${others.length?`<div class="bl-alt"><span class="small muted">${tx("Not quite? It could also be:","ঠিক মেলেনি? এটাও হতে পারে:")}</span>${others.map(z=>`<button type="button" class="chip" data-blpick="${z.x.id}">${L(z.x.t)}</button>`).join("")}</div>`:""}
+  </section>
+  ${x.calls.length?`<section class="section"><h2 class="ez-h2">${tx("Call now","এখনই কল করুন")}</h2><div class="bl-calls">${x.calls.map(([n,l])=>ezCall(n,L(l))).join("")}</div></section>`:""}
+  <section class="section" style="--gc:${c}"><h2 class="ez-h2">${tx("Your path","আপনার পথ")}</h2>
+    <button type="button" class="ez-all" data-ezsay="${ezSay(sayAll)}">${icon("speaker")}<span>${tx("Listen to my path","আমার পথ শুনুন")}</span></button>
+    ${ezCards(x.steps,c,true)}</section>
+  ${blOffices(m,res.dist)}
+  ${!res.dist&&x.off.length?`<p class="small muted bl-tip">${tx("Tip: add your district (for example \"I live in Rangpur\") to see offices near you.","টিপ: আপনার জেলার নাম লিখুন (যেমন \"আমি রংপুরে থাকি\"), কাছের অফিস দেখাবে।")}</p>`:""}
+  <section class="section"><h2 class="ez-h2">${tx("Open in NariPath","নারীপথে খুলুন")}</h2><div class="bl-tools">${x.tools.map(blTool).join("")}</div></section>
+  ${res2.length||extra.length?`<section class="section"><h2 class="ez-h2">${tx("Services that can help","যে সেবাগুলো সাহায্য করতে পারে")}</h2><div class="list">${[...res2,...extra].slice(0,6).map(r=>resCard(r)).join("")}</div></section>`:""}
+  <section class="section bl-share card"><p class="small">${tx("Helping someone else? Share these steps with her. Nothing about you is included.","অন্য কাউকে সাহায্য করছেন? ধাপগুলো তাকে পাঠান। আপনার কোনো তথ্য যাবে না।")}</p>
+    <a class="btn ghost" href="https://wa.me/?text=${encodeURIComponent(blShareText(x))}" target="_blank" rel="noopener noreferrer">${icon("share")} WhatsApp</a>
+    <a class="btn ghost" href="sms:?&body=${encodeURIComponent(blShareText(x))}" target="_top">${icon("phone")} SMS</a></section>
+  ${again}
+  <p class="small muted">${tx("NariPath matches words, it does not diagnose or give legal advice. It only points to services that already exist.","নারীপথ শব্দ মিলিয়ে দেখে; এটি রোগ নির্ণয় বা আইনি পরামর্শ দেয় না। শুধু বিদ্যমান সেবাগুলো দেখিয়ে দেয়।")}</p>
+  ${blAll()}`;
+}
+function blShareText(x){
+  return [raw(x.t)+":", ...x.steps.map((s,i)=>(i+1)+". "+raw(s.t)), ...x.calls.map(([n,l])=>"☎ "+n+" ("+raw(l)+")"), "", "NariPath: "+APP_URL].join("\n");
+}
+function blAll(){
+  return `<section class="section"><h2 class="ez-h2">${tx("Or tap the closest picture","অথবা সবচেয়ে কাছের ছবিতে চাপ দিন")}</h2>
+    <div class="bl-grid">${BOLO.map(b=>`<button type="button" class="bl-pick" data-blpick="${b.id}" data-blforce="1" style="--gc:${b.c}">${pic(b.p,b.c)}<span>${L(b.t)}</span></button>`).join("")}</div></section>`;
+}
+function blGo(q){
+  S.bl.q=String(q||"").slice(0,400); S.bl.pick=""; stopSpeech();
+  if(route()!=="bolo") location.hash="bolo"; else { render(); window.scrollTo(0,0); }
+  setTimeout(()=>{ const h=document.querySelector(".bl-result h2,.bl-none h2"); if(h) h.focus({preventScroll:true}); },60);
+}
+
+/* ---- Voice input (only where the browser offers it) ---- */
+let blRec=null;
+function blListen(){
+  const SR=blSR(); if(!SR) return;
+  if(blRec){ try{ blRec.stop(); }catch(e){} return; }
+  const rec=new SR(); blRec=rec;
+  rec.lang=S.lang==="bn"?"bn-BD":"en-IN"; rec.interimResults=true; rec.maxAlternatives=1;
+  const box=document.getElementById("bl-q"), base=(box&&box.value?box.value.trim()+" ":"");
+  let finalText="";
+  rec.onresult=e=>{ let interim=""; for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i]; if(r.isFinal) finalText+=r[0].transcript+" "; else interim+=r[0].transcript; }
+    const b=document.getElementById("bl-q"); if(b) b.value=(base+finalText+interim).trim(); };
+  const done=()=>{ blRec=null; S.bl.listening=false; const btn=document.getElementById("bl-mic"); if(btn){ btn.classList.remove("on"); btn.setAttribute("aria-pressed","false"); }
+    const b=document.getElementById("bl-q"); if(b&&b.value.trim()&&finalText.trim()) blGo(b.value); };
+  rec.onerror=e=>{ if(e.error==="not-allowed"||e.error==="service-not-allowed") toast(tx("Microphone not allowed. You can type instead.","মাইক্রোফোনের অনুমতি নেই। লিখেও বলতে পারেন।")); else if(e.error==="no-speech") toast(tx("I didn't hear anything. Try again.","কিছু শুনতে পাইনি। আবার চেষ্টা করুন।")); else if(e.error==="network") toast(tx("Speaking needs internet. You can type instead.","বলার জন্য ইন্টারনেট লাগে। লিখেও বলতে পারেন।")); };
+  rec.onend=done;
+  try{ rec.start(); S.bl.listening=true; const btn=document.getElementById("bl-mic"); if(btn){ btn.classList.add("on"); btn.setAttribute("aria-pressed","true"); } toast(tx("Listening… speak now","শুনছি… এখন বলুন")); }catch(e){ blRec=null; }
+}
+
+document.addEventListener("submit",e=>{ if(e.target.id==="bl-form"){ e.preventDefault(); e.stopImmediatePropagation(); const v=document.getElementById("bl-q").value; if(!v.trim()){ document.getElementById("bl-q").focus(); return; } blGo(v); } },true);
+document.addEventListener("keydown",e=>{ if(e.target&&e.target.id==="bl-q"&&e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); const v=e.target.value; if(v.trim()) blGo(v); } });
+document.addEventListener("input",e=>{ if(e.target&&e.target.id==="bl-q") S.bl.q=e.target.value.slice(0,400); });
+document.addEventListener("click",e=>{
+  const el=e.target;
+  const ex=el.closest("[data-blex]"); if(ex){ blGo(raw(BL_EX[+ex.dataset.blex])); return; }
+  const pk=el.closest("[data-blpick]"); if(pk){ S.bl.pick=pk.dataset.blpick; if(pk.dataset.blforce&&!S.bl.q.trim()) S.bl.q=raw(BOLO.find(b=>b.id===S.bl.pick).t); stopSpeech(); if(route()!=="bolo") location.hash="bolo"; else render(); window.scrollTo(0,0); setTimeout(()=>{ const h=document.querySelector(".bl-result h2"); if(h) h.focus({preventScroll:true}); },60); return; }
+  if(el.closest("#bl-mic")){ blListen(); return; }
+  if(el.closest("[data-bledit]")){ const b=document.getElementById("bl-q"); if(b){ b.scrollIntoView({block:"center",behavior:reduceMotion()?"auto":"smooth"}); b.focus({preventScroll:true}); b.setSelectionRange(b.value.length,b.value.length); } return; }
+  const mp=el.closest("[data-blmap]"); if(mp){ S.mapSel=mp.dataset.blmap; S.mapDiv=(DISTRICTS[S.mapSel]||{}).div||""; return; }
+});
+window.addEventListener("hashchange",()=>{ if(location.hash.slice(1)!=="bolo"&&blRec){ try{ blRec.abort(); }catch(e){} } });
+
 /* ---------- Map ---------- */
 S.mapSel=""; S.mapDiv=""; S.mapVB=null; S.mapCoast=false;
 const PLACES_EN=r=>{ const ad=r.address&&r.address.en||"", nm=r.name.en, place=ad&&nm.includes(ad)?nm:(ad?(ad.includes(nm)?ad:nm+", "+ad):nm);
@@ -5185,6 +5739,7 @@ function render(){
   else if(r==="iron") html=viewIron();
   else if(r==="digital") html=viewDigital();
   else if(r==="ask") html=viewAsk();
+  else if(r==="bolo") html=viewBolo();
   else if(r.startsWith("period-")) html=viewPeriodLesson(r.slice(7));
   else html=viewHome();
   const fk=focusKey(document.activeElement);
