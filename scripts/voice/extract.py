@@ -14,7 +14,7 @@ async def main():
         gds=await pg.evaluate("GUIDES.map(g=>'g-'+g.id)")
         les=await pg.evaluate("PS_LESSONS.map(l=>'period-'+l.id)")
         routes=["home","explore","learn","path","settings","about","gaps","navigator","check","allowances","apps","migrate","mother","disaster","map","district",
-                "period","period-check","period-group","period-cal","daily","online","money","scam","wages","calm","iron","digital","ask","bolo","people","words","health","sick","dengue","measles"]+les+gds+res
+                "period","period-check","period-group","period-cal","daily","online","money","scam","wages","calm","iron","digital","ask","bolo","people","words","health","sick","dengue","measles","study"]+les+gds+res
         out=[]
         async def grab(name):
             ch=await pg.evaluate("speechChunks(readableText(document.getElementById('view')))")
@@ -43,6 +43,10 @@ async def main():
             if r=="disaster":
                 for k in ["during","after"]:
                     await pg.click(f"[data-distab='{k}']"); await pg.wait_for_timeout(80); await grab(r)
+            if r=="study":  # every class's book list, optional subjects open
+                for c in range(1,10):
+                    await pg.evaluate(f"(()=>{{S.cls={c}; render(); document.querySelectorAll('.bk-more').forEach(d=>d.open=true);}})()"); await pg.wait_for_timeout(40); await grab(r)
+                await pg.evaluate("(()=>{S.cls=0; render();})()")
             if r=="sick":  # every illness tab
                 for tab in ["cold","diarr"]:
                     await pg.evaluate(f"(()=>{{S.sick='{tab}'; render();}})()"); await pg.wait_for_timeout(40)

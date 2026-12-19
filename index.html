@@ -1342,6 +1342,27 @@ html[data-motion="reduce"] .bars i{animation:none;height:70%}
 @media (min-width:640px){ .dg-grid{grid-template-columns:repeat(3,1fr)} }
 @media (prefers-reduced-motion:no-preference){ html:not([data-motion="reduce"]) .dg-go{animation:dgIn .45s cubic-bezier(.3,1.4,.5,1)} }
 @keyframes dgIn{from{opacity:0;transform:scale(.96)}}
+/* ---------- Study: NCTB textbooks ---------- */
+.cls-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cls-btn{min-height:52px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-weight:800;font-size:1.15rem;cursor:pointer}
+.cls-btn[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 20px -12px rgba(80,86,230,.9)}
+.bk-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.bk{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line)}
+.bk.saved{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.bk-cover{width:46px;height:60px;border-radius:6px 10px 10px 6px;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,#5056e6,#8f45d6);box-shadow:inset 5px 0 0 rgba(0,0,0,.18)}
+.bk-cover svg{width:22px;height:22px}
+.bk-body b{display:block;font-size:1.05rem;line-height:1.35}
+.bk-tag{display:inline-block;margin-top:4px;font-size:.85rem;font-weight:700;color:var(--ok)}
+.bk-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.bk-act .btn{min-height:44px;display:inline-flex;gap:6px;align-items:center}
+.bk-act .btn svg{width:18px;height:18px}
+.bk-mirror{padding:10px 2px}
+.bk-act .btn{padding:0 14px}
+.bk-more{margin-top:12px}
+.bk-more>summary{cursor:pointer;font-weight:700;padding:12px 14px;border-radius:16px;background:var(--surface);border:1.5px solid var(--line);min-height:44px}
+.bk-more[open]>summary{margin-bottom:10px}
+.study-banner{margin-bottom:14px}
+@media (min-width:640px){ .cls-row{grid-template-columns:repeat(9,1fr)} .bk-list{grid-template-columns:1fr 1fr} }
 </style>
 </head>
 <body>
@@ -2291,7 +2312,7 @@ const A11Y_DEFAULT={qx:"on",gloss:"on",text:"normal",contrast:"normal",simple:"o
 const store = {
   get(k,d){try{const v=localStorage.getItem("naripath:"+k);return v?JSON.parse(v):d}catch(e){return d}},
   set(k,v){try{localStorage.setItem("naripath:"+k,JSON.stringify(v))}catch(e){}},
-  clear(){try{["lang","saved","paths","plans","reminders","a11y","reports","hide","apps","mig","dis","ps","pss","pcal","voiceSaved",/* legacy keys from the removed safety demo: */"circle","lastTest"].forEach(k=>localStorage.removeItem("naripath:"+k))}catch(e){}}
+  clear(){try{["lang","saved","paths","plans","reminders","a11y","reports","hide","apps","mig","dis","ps","pss","pcal","voiceSaved","cls","booksSaved",/* legacy keys from the removed safety demo: */"circle","lastTest"].forEach(k=>localStorage.removeItem("naripath:"+k))}catch(e){}}
 };
 const S = {
   lang: store.get("lang","bn"),
@@ -2920,6 +2941,7 @@ function viewLearn(){
     </section>
     ${periodBanner()}
     <a class="ps-banner ez-banner" href="#daily" style="--gc:#5056e6">${pic("hands","#5056e6")}<span><b>${tx("Everyday help","প্রতিদিনের সাহায্য")}</b><span>${tx("Online safety, money, wages, feeling better, food and more","অনলাইন নিরাপত্তা, টাকা, মজুরি, মন ভালো রাখা, খাবার ও আরও")}</span></span>${icon("chev","chev")}</a>
+    ${studyBanner()}
     <a class="ps-banner ez-banner" href="#words" style="--gc:#5a3fd1">${pic("ask","#5a3fd1")}<span><b>${tx("Hard words, explained","কঠিন শব্দের সহজ মানে")}</b><span>${tx("Legal aid, denmohor, affidavit and more, in plain words","আইনি সহায়তা, দেনমোহর, হলফনামা ও আরও শব্দ, সহজ ভাষায়")}</span></span>${icon("chev","chev")}</a>
     <h2>${t("docsTitle")}</h2><p class="small muted">${t("docsSub")}</p>
     <div class="list">${GUIDES.filter(g=>g.kind==="doc").map(g=>`<a class="res guide-card" href="#g-${g.id}" ${pc(g.p)}>
@@ -5448,13 +5470,13 @@ const BOLO=[
  {id:"study",p:"book",c:"#5056e6",
   t:K("Continuing education","পড়াশোনা চালিয়ে যাওয়া"),
   sure:K("Scholarships and stipends exist for girls and women at many levels.","মেয়ে ও নারীদের জন্য বিভিন্ন পর্যায়ে বৃত্তি ও উপবৃত্তি আছে।"),
-  kw:["পড়াশোনা:4","লেখাপড়া:4","পড়তে চাই:4","বৃত্তি:4","উপবৃত্তি:4","স্কলারশিপ:4","ভর্তি:3","কলেজ:2","বিশ্ববিদ্যালয়:3","পরীক্ষা:1","স্কুল:1","study:4","studies:3","scholarship:4","stipend:4","admission:3","college:2","university:3","school:1","porashona:4","lekhapora:4","britti:4","vorti:3"],
+  kw:["পড়াশোনা:4","লেখাপড়া:4","পাঠ্যবই:5","পাঠ্য বই:5","বই পড়তে:3","বইয়ের পিডিএফ:5","এনসিটিবি:5","পড়তে চাই:4","বৃত্তি:4","উপবৃত্তি:4","স্কলারশিপ:4","ভর্তি:3","কলেজ:2","বিশ্ববিদ্যালয়:3","পরীক্ষা:1","স্কুল:1","study:4","studies:3","textbook:5","textbooks:5","nctb:5","book pdf:5","boi:2","boi pdf:5","scholarship:4","stipend:4","admission:3","college:2","university:3","school:1","porashona:4","lekhapora:4","britti:4","vorti:3"],
   calls:[],
   steps:[
    {p:"list",t:K("Shortlist 2 or 3 options","২–৩টি সুযোগ বেছে নিন"),b:K("Match your level and check each deadline on the original notice.","আপনার পর্যায়ের সাথে মেলান, প্রতিটির শেষ তারিখ মূল নোটিশে দেখুন।")},
    {p:"idcard",t:K("Gather documents early","আগেভাগে কাগজপত্র গুছিয়ে নিন"),b:K("Certificates, marksheets, birth certificate or NID, photos.","সনদ, মার্কশিট, জন্মনিবন্ধন বা এনআইডি, ছবি।")},
    {p:"payslip",t:K("Track your application","আবেদন ট্র্যাক করুন"),b:K("NariPath can remind you to follow up.","নারীপথ আপনাকে ফলো-আপের কথা মনে করিয়ে দেবে।")}],
-  tools:[["sit:edu","book",K("Step-by-step plan for study","পড়াশোনার ধাপে ধাপে পরিকল্পনা")],["#apps","payslip",K("My applications","আমার আবেদন")]],
+  tools:[["#study","book",K("Free textbooks, class 1 to 10","বিনামূল্যে পাঠ্যবই, ১ম থেকে ১০ম শ্রেণি")],["sit:edu","list",K("Step-by-step plan for study","পড়াশোনার ধাপে ধাপে পরিকল্পনা")],["#apps","payslip",K("My applications","আমার আবেদন")]],
   res:["ugc1"],off:[]},
 
  {id:"abroad",p:"plane",c:"#08736f",
@@ -6206,6 +6228,71 @@ function viewHealth(){
   ${ezReview("health")}`;
 }
 
+const NCTB_BOOKS={"1":[["আমার বাংলা বই","1hf-W5GVlAy3cHstFlozNBuE2oz7u9YXy","j2OipTMp0QihpIR"],["English for Today","1UX9fbOBUKrf3mMh6E0I-Gw2emoQV-XWy","CW6nYiJRMJE8trb"],["প্রাথমিক গণিত","1V5eBwsQYrG-6qajVZUwwetml5Oezl10r","UhraLRRxdBynh1U"]],"2":[["আমার বাংলা বই","1XKPmmrgK1vVSjybgbzu_RZMCOVXqFHH3","hQkbdKeleEWmqQ5"],["English for Today","1timM9_-X87oqE-C5yCsV5kYf2JKydzEK","Qg7pzPPvzl1AnPS"],["প্রাথমিক গণিত","1QY1URkKhpoAqVTuPRaLHgBJZ7_3lGpyq","VeBQB1ZuzSZPRBJ"]],"3":[["আমার বাংলা বই","1Je1KylPoJBiYt-lW5qqaH8BszIk0VJVz","09v2RIHbjCIHV8g"],["English For Today","1gy7q4njDpOKGULXzGQVvhq2ZGpZMOfif","uBJQBKhwhLdCGSp"],["প্রাথমিক গণিত","1sd7ebdMkuU6Wv0BUgccqYV4UxpwUmTyC","c97udcl4dlxev8s"],["প্রাথমিক বিজ্ঞান","1jn-X5lOgECnoypp29eYtYAw_DHZ9qhm6","7eXICQ394KDIGr9"],["বাংলাদেশ ও বিশ্বপরিচয়","15XHREkEQf7PioxmaVo7fW-EWLRKYrDEw","mjAT4z4uvNEVIlV"],["ইসলাম শিক্ষা","1KSegBPjHNygGuJJE77byNjBAv-HNvz9y","PBXZ0gAlYL9JBGN"],["হিন্দুধর্ম শিক্ষা","1MnUeQUpgNz83fslF3lCT-ttuWaPkrRs0","1IZRkMQBIhWbJ9o"],["বৌদ্ধধর্ম শিক্ষা","1hStfhnRzkyVi-LIJ65Z2XNn-Ul-2wfC2","KU1IupjxdIIVIYf"],["খ্রিষ্টধর্ম শিক্ষা","1g5celNzNGe0pLzfT28PWxCIEg1pmOg_Y","s5iZa5K3QvSzMl4"]],"4":[["আমার বাংলা বই","1X5GZzzBUU7bPZU6k9cdY3FyPf7wkZgOI","MBny2ZiG5TBOtdc"],["English For Today","1uDrBEoEo2DNbVnTIrMTTqr4pTsaGml-4","5UGmR1vSkxM0dU0"],["প্রাথমিক গণিত","1xF9mIw5rJce8_5D-lC6kepBms-ZwLxp6","UNNwYpHO9KeZiCU"],["প্রাথমিক বিজ্ঞান","1c4IxTVZLnNXnI1t2aCWSKWuHCxT988NL","DzEKA84BZVNmPLN"],["বাংলাদেশ ও বিশ্বপরিচয়","1WwAgcX-CxgYEZv9kmjDDW5M-qzSJFxa3","I9DhBWDI8i1dKFR"],["ইসলাম শিক্ষা","1sZupwNI7-P5rWtUlA0CYy28TxmHJXpZ2","6ehJfVfdQPEmG9f"],["হিন্দুধর্ম শিক্ষা","1YWpeZDJccxTUQ2li1w-VgWOVIrH_xYVo","pE3KtFcEF3j44R6"],["বৌদ্ধধর্ম শিক্ষা","1JxBSAPEYJ2sS3KqSQLB6MJo7wR3mNjQw","BMuIqLxjEG7xsTO"],["খ্রিষ্টধর্ম শিক্ষা","1TSukmeDPLFBuuQEf8GsEe77d4h7tVNrQ","1XN0FnFF1FJw8dT"]],"5":[["আমার বাংলা বই","1tl5r94UF_9NeFC9poSv5Fdv3pTF_Qr_g","faKgRD9CEwmZwkf"],["English For Today","1zMTa3Xo26hByw7UJdAubIJlMg-jEZLMX","rOVIdpFOa2DA8AT"],["প্রাথমিক গণিত","1H4X4rFWz2gnNHBdPfBUcBw-E0tuHpLLR","gSLw96ZI64NHREV"],["প্রাথমিক বিজ্ঞান","14ejrQyTTMfy5JDPDcnPOcekBAn1b9Kdf","5tWe5mERWEwObNe"],["বাংলাদেশ ও বিশ্বপরিচয়","1GHzZDKLvGcS6M-13XtcPZu2nOsnfkVwN","11OTb3vX4sca3VD"],["ইসলাম শিক্ষা","1SS08MLyximWuSMTPOph_NflIIMFR2OkV","jQh2NI1LlT7qx6P"],["হিন্দুধর্ম শিক্ষা","1FjsZYJPhB4PeUyu_BXqubCBKSAdlp4Lp","31bcVJSRlWOwY5B"],["বৌদ্ধধর্ম শিক্ষা","1RypAhZAcSGOz88-2zhAMHVzbueMPbaiC","dcuQdDpLLvxXKHS"],["খ্রিষ্টধর্ম শিক্ষা","1JZQ7ZkTHdfG9WdRKtT06E3BQrLOKg42a","Rvs9jcgOZoZLWUY"]],"6":[["চারুপাঠ","1jbIqeDMYPZMNIi0X54CLZ5DvJE_UChY9","WZ2FQlnIXv7NfZW"],["আনন্দপাঠ","1tflfTwzd2s8maa45Vw7xjpShlQxQ3S0O","Jm5nOcbFhMspLrB"],["বাংলা ব্যাকরণ ও নির্মিতি","1rQ3XbgX7azu9CWBvyWNtI8uB9PDa-DYX","72udd7yiI8ZE32J"],["English For Today","1MsLUFdmZoZ8qKSVH74rpXm-wQCHEESiB","00PDZJDuOCv9ttL"],["English Grammar and Composition","1WhdraA55PFWAigg2UcN9_LpQcy1lEMfe","oqujd6cAV44N5xM"],["গণিত","1oqu8SmpC5WmAOy4kT4ETViYJCq02Oojm","8DLCm943XS8vu3L"],["তথ্য ও যোগাযোগ প্রযুক্তি","1m95qutwK8KqlcvmJiAoiT2Bi1LYF3um-","u4g6PEmgrVjWqys"],["বাংলাদেশ ও বিশ্বপরিচয়","1MwPARV0cDBIPEvIcyBLyI_ywLfrqOHNI","lCmgQketjBzgGWD"],["বিজ্ঞান","10DVauOWIN6gPmKKjd-rxRPVLLyolBcJD","5JjvBBFtHh0inIe"],["শারীরিক শিক্ষা ও স্বাস্থ্য","1LtY-DN7dvz17bwnlablW8OMjDSAVzlON","23sSWMnOKJFgbn1"],["কর্ম ও জীবনমুখী শিক্ষা","1A8dGvGV4jvuNN932k_ITsFkFk_MPQyXa","jAIC3mgk2JrzDn1"],["কৃষিশিক্ষা","1ZuhRBfH9jkf88BtbOwn7PR14VIU2jttD","J8CA97UXlVzuHtj"],["গার্হস্থ্যবিজ্ঞান","1LPo9Myph0-bOXDQOjmR7wdMGmFHTenu3","THoU8CHhhNUz7Jr"],["চারু ও কারুকলা","18yK5lW2VdxGXsuBaeBQDChlkJXcLDPfo","TaxrDKRaoajaBt2"],["ইসলাম শিক্ষা","1ZKj_ig4py_GvUxRtsBhCLgJMhmShcrGX","NOp6JPqoDa0OJss"],["হিন্দুধর্ম শিক্ষা","1lyza8ziLMuotkD-jK18uhxVYbs7Bl3SW","O7yKFhapgVf80C2"],["খ্রীষ্টধর্ম শিক্ষা","14C5MLUg2HMm1w8nH7dyTeJ4J2BseCWSN","XUn6vo03Kf4n2hR"],["বৌদ্ধধর্ম শিক্ষা","13nH3rG-AWqTmjPBv83ohdRW1l3nDotvd","QPPSUTBkTNZbRkU"],["সচিত্র আরবি পাঠ","12tfybndKT3EjyeYgofS8wHWQoSrUU0FE","RpYB68BI9Vz8D24"],["সংস্কৃত","1b3hRQyckERKpHfyG1CptWro-NbJf85x0","3cnILGxDh25rewK"],["পালি","1cs-JEcmvNSslABAxvrnIrZEpujtYWkHE","UuTGj68tQ3XULvD"],["সংগীত","1OowiYOekdylcl3G5b26JNdbgq1izy9PU","xmfxFlpYISgdzXC"]],"7":[["সপ্তবর্ণা","1ckEB1y0SGO10-pfmplYFbxEUlOAWZ6tx","6OfwhgP4Vhr6sox"],["আনন্দপাঠ","1Lny99FCqRPj0B1OkNE6TmuBVmlyIdht0","VivwIJDEF5Ya80t"],["বাংলা ব্যাকরণ ও নির্মিতি","1sjIDgfX268s2YwuFzVN9xD1-59V8el_L","zP5FdWFMzzgLb7A"],["English For Today","1Wtqc-MSvKsZoXX_oag7tTZpQ_VB8z8DG","gL2i3wNhvieyZbQ"],["English Grammar and Composition","1ZGVzHw8KHYDxWTU_2m5JEDrhhW_bkyNF","li2wmtWuUyc0qRP"],["গণিত","1kMlc6PdjKBo7zNw_8wFg7-zMpTe__JTQ","oMoHb1etKy5MuwX"],["তথ্য ও যোগাযোগ প্রযুক্তি","1vCUjD8YODj5iaMFu3j-Br1xbbukUhfzj","1d7G3kmriLA53JV"],["বাংলাদেশ ও বিশ্বপরিচয়","1-Bh4zciohlzPkTm_TZ_AMUgOCipWCIZp","AsEhiVkv4WoDdZO"],["বিজ্ঞান","1qBff8MLDQdilreUecN2cElXRoJnlQMW_","wwDdbxHoVkBRpPA"],["শারীরিক শিক্ষা ও স্বাস্থ্য","1V6qpPzg5el7NpjDtMyeC_CweCHy3_o8g","MO4fQogVipZulcH"],["কর্ম ও জীবনমুখী শিক্ষা","1n3GnqJbtWEO4BygD8hAXZP_OS4YGu-yo","FHPs9uqDhcvbh9I"],["কৃষিশিক্ষা","1Owrh1Whx-dLdhL89UAApvk0xj1JalkTw","qPNzZeHVVv5eYIE"],["গার্হস্থ্যবিজ্ঞান","1WY2zUdc0i35ENeGj-FA5xJ9OrGW2TcoQ","rCEaBHcm7mx2gUA"],["চারু ও কারুকলা","12R9o9C4PFG3xwJoiC8auzFVk5UnXa5Pa","g6yDII9IsdEMS1U"],["ইসলাম শিক্ষা","1wEvmaJ_PNQE7KMNJcFukoWSYYqjnFjRS","5u3mqVAhhFSF9JC"],["হিন্দুধর্ম শিক্ষা","1vgNVMh8wqf9OU8LDZg57FPOF23O2qovO","eVZ684ZmyNBGcaQ"],["খ্রীষ্টধর্ম শিক্ষা","1mQBZRkdIM-AduCQ_LOJS-iy9by3kj8B0","gzLkPFL6OiqlIsl"],["বৌদ্ধধর্ম শিক্ষা","1GQTSwACAiwUv0C7Bq81Px-TILdT7wL_I","tWxn0zZXtdc9vDc"],["সহজ আরবি পাঠ","12cpR3_PtyNjDP8HxpP3tVvLSZHeWOx1s","4FMDRZQyGEPcpI7"],["সংস্কৃত","1O7OxbpwIFNPXcMMjUYfiTnqkRmzBWDSD","xRgmGxWxI2VLw2F"],["পালি","10Kp4LU4Aa1G0MI9GAA6xjfj27jmDk4p9","HjIjv0lM02ZfHv7"],["সংগীত","14XOao56uUWXLatKlsYC34KYzPeb823O9","W2EBd373JnnaWur"]],"8":[["সাহিত্য-কণিকা","1CRDDFTH32XZoy78SrFQ3m8wUujbLeuFY","YBnK8nxVuF8YHaD"],["আনন্দপাঠ","1g77qC2lEOdnFqMYxM8DpyYzhS3m0wgLK","lsz7WPFLAZv7gmo"],["বাংলা ব্যাকরণ ও নির্মিতি","1O0aS5cJsRDqc47nIWY2uVLqldAEZGtk-","c0BButuHGZRxugA"],["English For Today","1m7TlILofUr64YC61XBW96rhW0fvCI_dv","gnSVZ8LoHftPSdo"],["English Grammar and Composition","1OfJd_F1uVMqE1KDaQHKhN3mQ-LcPm7rt","D8FEJJlaJYtzSr8"],["গণিত","12ygatNBK0ilJdccpnpuoT1N2G4pcaCya","h4caIbfzbyxWmNc"],["তথ্য ও যোগাযোগ প্রযুক্তি","1Iiil02LWRp7cZDjOyRF3Lsw3ECkuMWfn","ipadnjIh0hQ7xMR"],["বাংলাদেশ ও বিশ্বপরিচয়","1aY3sFRDEQsAGUlUg3SvKgh5TI3lKJ1RB","yc5DKo4i94aicwV"],["বিজ্ঞান","13Ms7Jse6GAssepHFewohlp_ioc-UuyjH","0bOss47EGDKxsPp"],["শারীরিক শিক্ষা ও স্বাস্থ্য","1MdFW8NrS2VSJyP76cpPS2peedOjdVgxd","SeHGIgAF9wJylfZ"],["কর্ম ও জীবনমুখী শিক্ষা","1viLt9c64KAp3mC065pLOYCzcYFpF2536","1yqIKwAbGVaUBMj"],["কৃষিশিক্ষা","1v0X0Ue9aG0TQrS_8eljyyE7iux9jvfh1","G8XM3DjCVIrktFz"],["গার্হস্থ্যবিজ্ঞান","1r0OGrM-rtV8HLRDy-fYBLh5rU9QSPwZd","hDyguWiCdqUZhXc"],["চারু ও কারুকলা","1KxVp12VkGQwbF7yPHOrs9a-6N6n138DG","76rDU0nVtLuMIBv"],["ইসলাম শিক্ষা","1G9Rd8sUl_8yonygVz5-kBFTJVkiXR97T","TbhAtkiy9TtrVTb"],["হিন্দুধর্ম শিক্ষা","1oBHy90td3J6cXppn9xEYXZMg8VMfVl0d","AVA2KOxQhhuspiR"],["খ্রীষ্টধর্ম শিক্ষা","1OtKhYb1VrFsGhk1qLpKyhfKOYUDPLFA4","9aijQTcvhjXEjFr"],["বৌদ্ধধর্ম শিক্ষা","1_dHx8m40WRerQwE_jEFWVVdv0F6aCE48","1SSLyfkUK63ieDC"],["সহজ আরবি পাঠ","1BlvWXeC5y3hP3HJKGgk1OToZyHsZ2Cjj","laWSuTFzbLZnTEy"],["সংস্কৃত","1W8w5VDRyBW-jjEAUvftRPQ3UrxoXmzUt","70Dyt02BVIJVVh7"],["পালি","12bk5JXQjh_PR70tYmjn9ANlQVJSkcThK","tVQFsoeuE22iciA"],["সংগীত","1_ASqZJZq6TXOEVYd1qATbZcH25S2AtfT","UUMT4sbS1Wzjovk"]],"9":[["বাংলা সাহিত্য","1yjdxHcyFeQLBKLD8tykuqGABh_CaCXIn","bspYlB4Rwd4VFUM"],["বাংলা সহপাঠ","1NqVcm3tt4olBGRPqi_tVksF__yknMNL8","DJ6TEuMohVdTuht"],["বাংলা ভাষার ব্যাকরণ ও নির্মিতি","1yqoG73PYj6F8xlB-WTNfGSUk9Yf1z_tR","z7CNJUJAw9UuPv5"],["English For Today","119HUFSrDZ9GrG_cLGAgVVzM4XMPkA_1g","CobRtJNoc1ISrGv"],["English Grammar and Composition","1bcIWidHEPsNpwx4Q9EXHdCbFA6HBQWbr","6cNd5kYL7lbK62r"],["গণিত","1-Dj-9Y1Q79AWN7fViMR8fj4jvzDVNYYl","HwrCrAtDhb9K484"],["তথ্য ও যোগাযোগ প্রযুক্তি","1jgAhqSmR6zXZzcSr0fpkWbcw3_07pPGe","PjriLZ5LTTdrkDc"],["বিজ্ঞান","1AYg7uY_WjVYJmoskhb0-D58iFPvgwmpJ","NupFtnqI21e6svU"],["পদার্থবিজ্ঞান","13P5E08HcNbpALj8-aC-RUCy0d3iwodet","KOdI1T0gyhPiFRz"],["রসায়ন","1lbgge3uWpQmuHOBvlxJ4AuPP2Na1RYQ8","sDHVsdQgt7dVQzO"],["জীববিজ্ঞান","11WRMSWpqi4KtgxClDCBXely2XdiAhoju","MCyVlYL9pnrc5gy"],["উচ্চতর গণিত","18osCGwa0nHp-q3XgkjEFcoBqteORdiXE","iSz6xhjfGbQnu4G"],["ভূগোল ও পরিবেশ","1IBxZA_tZ8Ayhcm0s7IAOXaju0iFt2Xsc","4KF6LH72lUYwYBB"],["অর্থনীতি","1pr8PKw5S_eBcmwzBMmIzmsuqfjTX0iTo","1IRiTMSIe5NfWHt"],["কৃষিশিক্ষা","1vcbOBJYqqH9RrWM7q1FTSAWkFwhrhSwj","WlPU0WZt9GuN5mR"],["গার্হস্থ্যবিজ্ঞান","1RaKjS79_GO6mP3nZ8fLTyqFa5s5fBdMm","aEU87jLhPFgokSM"],["পৌরনীতি ও নাগরিকতা","1h5OQIDlC4TuOQjbaqlTVXa7QKUhAAAla","SqDKm7Un96QkeFB"],["হিসাববিজ্ঞান","1rdxqp5pbj4L_YOARjByJQm4YH8WhYm-D","IxTLwFRfjGP6AO4"],["ফিন্যান্স ও ব্যাংকিং","1mTSzCxZWjbmGZQWaiwV6y0Y170pwrNDD","hMQenv7qpYI7A9k"],["ব্যবসায় উদ্যোগ","1eR_R_nf_GGgeDvRPiSeZa35o1gOtSO-3","ZSSo3l4WrIIuMZW"],["ইসলাম শিক্ষা","1-2tcr1JJFEB56yOlVhqRpssKJOIaXNM6","P4DQEn2UadaVBjS"],["হিন্দুধর্ম শিক্ষা","1hoqjWrhNdcWEcOmzX5x9-g9Zeav85RTl","GegidKtMYGxrD08"],["বৌদ্ধধর্ম শিক্ষা","16414iujNW-t1KgfPQ-6DP_JD96jmMNFy","Fl8XtU8s05CV4Xp"],["খ্রীষ্টধর্ম শিক্ষা","1wOP30jDvxRi1OlerfLcOkLLLzfUXsjhl","U23mxNCkIksJgdh"],["ক্যারিয়ার শিক্ষা","1EuhyBut1DVTgv-gn0AdLxMtb8RWE4veB","BbG1MTVu3u4ZHa8"],["বাংলাদেশ ও বিশ্বপরিচয়","1y8nVlBXO8JA7yCVka_kaf2xFQZl5alS2","beRqNxgYNDPUhUL"],["চারু ও কারুকলা","1vfgAb9Zu5LKTbv2PNN8ZzW-NU8Pdv0Ob","kfTOv4FVmvrUlLC"],["বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা","1fIva2037ZxRmu3kZRgRevoWt18yBo_22","VHN7XYl6J4N6fUy"],["শারীরিক শিক্ষা, স্বাস্থ্যবিজ্ঞান ও খেলাধুলা","1AjugtP-ryP2EP1dFYvZpxePwoKRx_1g_","jTHGfZtNd1cMYng"],["আরবি","1F6dVVhNwBnC7KUU90D2PvdjOaCp-SBcP","0v8bCt3jzChsHjp"],["সংস্কৃত","1cSuXq6Rb7jznSTKFfBz1itT5W_GHs0NZ","ZxVzQJFjzUrdID6"],["পালি","1tCjLZUpzv3wKJPP8KCQlvgLOeKhJpcLQ","CU1Qb8KtLq2B2nd"],["সংগীত","1DUXoGjckESSMz-DDLhMX2H8x8pXv6cfj","J59kxcDvR2Op2yH"]]};
+const NCTB_PAGES={"1": "695b9adec4774958d7b708cd", "2": "695b9935c4774958d7b70508", "3": "695b9980c4774958d7b70591", "4": "695b99ccc4774958d7b70680", "5": "695b9a68c4774958d7b707a5", "6": "695b987ac4774958d7b7040b", "7": "695b9aeec4774958d7b70908", "8": "695b9858c4774958d7b703d8", "9": "695b99afc4774958d7b70612"};
+/* =====================================================================
+   পড়াশোনা · Study
+   Every NCTB 2026 textbook for classes 1 to 10 (Bangla version), linked
+   to the official copies. A book is saved to the phone with one tap and
+   can then be read without internet in any PDF reader. NariPath remembers
+   only which books she marked as saved, on this phone.
+   ===================================================================== */
+Object.assign(GSRC,{
+  st_nctb:{en:"NCTB: textbooks of all levels for the 2026 academic year",bn:"এনসিটিবি: ২০২৬ শিক্ষাবর্ষের সকল স্তরের পাঠ্যপুস্তক",url:"https://nctb.gov.bd/pages/static-pages/695b97ffc4774958d7b70329"},
+  st_bouOS:{en:"Bangladesh Open University: Open School (SSC, HSC at any age)",bn:"বাংলাদেশ উন্মুক্ত বিশ্ববিদ্যালয়: উন্মুক্ত স্কুল (যেকোনো বয়সে এসএসসি, এইচএসসি)",url:"https://bou.ac.bd/School/OS"},
+  st_bouAdm:{en:"Bangladesh Open University: admission notices",bn:"বাংলাদেশ উন্মুক্ত বিশ্ববিদ্যালয়: ভর্তির নোটিশ",url:"https://www.bou.ac.bd/NoticeBoard/Admission"}
+});
+const bookRead=id=>`https://drive.google.com/file/d/${id}/view`;
+const bookSave=id=>`https://drive.google.com/uc?export=download&id=${id}`;
+const bookMirror=id=>`https://drive.egovcloud.gov.bd/index.php/s/${id}`;
+const classPage=c=>`https://nctb.gov.bd/pages/static-pages/${NCTB_PAGES[c]}`;
+S.cls=store.get("cls",0); S.booksSaved=store.get("booksSaved",[]);
+const clsName=c=>c===9?tx("Class 9–10","৯ম–১০ম শ্রেণি"):tx(`Class ${c}`,`${["","১ম","২য়","৩য়","৪র্থ","৫ম","৬ষ্ঠ","৭ম","৮ম"][c]} শ্রেণি`);
+const STUDY_HOW=[
+  {p:"phone",t:K("Tap \"Save to phone\" while you have internet","ইন্টারনেট থাকতে \"ফোনে রাখুন\" চাপুন"),b:K("The book downloads once. Books are large, so use Wi-Fi or a data pack if you can.","বইটি একবার ডাউনলোড হবে। বই বড় ফাইল, তাই সম্ভব হলে ওয়াই-ফাই বা ডেটা প্যাক ব্যবহার করুন।")},
+  {p:"bag",t:K("It goes to the Download folder","এটি ডাউনলোড ফোল্ডারে যায়"),b:K("Open the Files app on your phone, then Downloads.","ফোনের Files অ্যাপ খুলুন, তারপর Downloads।")},
+  {p:"book",t:K("Read any time, without internet","যেকোনো সময় পড়ুন, ইন্টারনেট ছাড়াই"),b:K("Tap the book to open it. It stays on your phone until you delete it.","বইটিতে চাপ দিলেই খুলবে। আপনি মুছে না ফেলা পর্যন্ত ফোনেই থাকবে।")}
+];
+const STUDY_BACK=[
+  {p:"cert",t:K("Left school? You can still finish","স্কুল ছেড়ে দিয়েছেন? এখনো শেষ করতে পারেন"),b:K("Bangladesh Open University's Open School runs SSC and HSC programmes for people of any age. You study at home and attend classes at a study centre near you.","বাংলাদেশ উন্মুক্ত বিশ্ববিদ্যালয়ের উন্মুক্ত স্কুল যেকোনো বয়সের মানুষের জন্য এসএসসি ও এইচএসসি প্রোগ্রাম চালায়। বাড়িতে পড়বেন, কাছের স্টাডি সেন্টারে ক্লাস করবেন।"),link:["https://bou.ac.bd/School/OS",K("Open School","উন্মুক্ত স্কুল")]},
+  {p:"wallet",t:K("Money for school","পড়াশোনার টাকা"),b:K("Stipends and scholarships help girls stay in school. They are free to apply for.","উপবৃত্তি ও বৃত্তি মেয়েদের স্কুলে থাকতে সাহায্য করে। আবেদন বিনামূল্যে।")}
+];
+const BOOK_OPT=/ধর্ম|ইসলাম|আরবি|সংস্কৃত|পালি|সংগীত/;
+function bookList(list){
+  return `<ul class="bk-list">${list.map(([n,d,e])=>{ const saved=S.booksSaved.includes(d); return `<li class="bk ${saved?"saved":""}">
+      <span class="bk-cover" aria-hidden="true">${icon("book")}</span>
+      <div class="bk-body"><b lang="${/^[A-Za-z]/.test(n)?"en":"bn"}">${esc(n)}</b>${saved?`<span class="bk-tag">✓ ${tx("Saved on this phone","এই ফোনে রাখা আছে")}</span>`:""}
+        <div class="bk-act">
+          <a class="btn primary bk-save" href="${bookSave(d)}" target="_blank" rel="noopener noreferrer" data-booksave="${d}" aria-label="${esc(n)}: ${saved?tx("save again","আবার রাখুন"):tx("save to phone","ফোনে রাখুন")}">${icon("phone")} ${saved?tx("Save again","আবার রাখুন"):tx("Save","ফোনে রাখুন")}</a>
+          <a class="btn ghost" href="${bookRead(d)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(n)}: ${tx("read online","অনলাইনে পড়ুন")}">${tx("Read","পড়ুন")} ↗</a>
+          <a class="small bk-mirror" href="${bookMirror(e)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(n)}: ${tx("link 2, government cloud","লিংক ২, সরকারি ক্লাউড")}">${tx("Link 2","লিংক ২")}</a>
+        </div></div></li>`; }).join("")}</ul>`;
+}
+function viewStudy(){
+  EZ.say=[]; const c="#5056e6", cls=S.cls;
+  const list=cls?NCTB_BOOKS[cls]||[]:[];
+  return `${backLink("#learn",t("learnTitle"))}
+  ${ezHero("book",c,K("Study","পড়াশোনা"),K("Every NCTB textbook from class 1 to 10, free. Save a book to your phone once and read it without internet.","১ম থেকে ১০ম শ্রেণির এনসিটিবির সব পাঠ্যবই, বিনামূল্যে। একবার ফোনে রেখে দিন, তারপর ইন্টারনেট ছাড়াই পড়ুন।"))}
+  <section class="section" aria-labelledby="cls-h"><h2 class="ez-h2" id="cls-h">${tx("Choose your class","আপনার শ্রেণি বেছে নিন")}</h2>
+    <div class="cls-row" role="group" aria-labelledby="cls-h">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" class="cls-btn" data-cls="${n}" aria-pressed="${n===cls}">${n===9?num(9)+"–"+num(10):num(n)}</button>`).join("")}</div></section>
+  ${cls?`<section class="section" aria-labelledby="bk-h"><div class="section-head"><h2 class="ez-h2" id="bk-h">${clsName(cls)}: ${tx(`${list.length} books`,`${num(list.length)}টি বই`)}</h2></div>
+    ${bookList(list.filter(b=>!BOOK_OPT.test(b[0])))}
+    ${list.some(b=>BOOK_OPT.test(b[0]))?`<details class="bk-more"><summary>${tx("Religion and optional subjects","ধর্ম ও ঐচ্ছিক বিষয়")} (${num(list.filter(b=>BOOK_OPT.test(b[0])).length)})</summary>${bookList(list.filter(b=>BOOK_OPT.test(b[0])))}</details>`:""}
+    <p class="small muted">${tx("Official NCTB 2026 books, Bangla version. English version books are on","এনসিটিবির ২০২৬ সালের অফিসিয়াল বই, বাংলা ভার্সন। ইংরেজি ভার্সনের বই আছে")} <a href="${classPage(cls)}" target="_blank" rel="noopener noreferrer">${tx("NCTB's page for this class","এই শ্রেণির জন্য এনসিটিবির পাতায়")} ↗</a>.</p></section>`
+  :`<p class="small muted">${tx("Pick a class to see its books.","বই দেখতে একটি শ্রেণি বেছে নিন।")}</p>`}
+  <section class="section"><h2 class="ez-h2">${tx("Read without internet","ইন্টারনেট ছাড়া পড়ুন")}</h2>${ezListenAll(STUDY_HOW)}${ezCards(STUDY_HOW,c,true)}</section>
+  <section class="section"><h2 class="ez-h2">${tx("Keep studying","পড়াশোনা চালিয়ে যান")}</h2>${ezCards(STUDY_BACK,"#0b8a6a")}
+    <div class="bl-tools">${[["sit:edu","list",K("Step-by-step plan: stipends and scholarships","ধাপে ধাপে পরিকল্পনা: উপবৃত্তি ও বৃত্তি")],["#check","check",K("Check what you may be eligible for","কোন সুযোগ পেতে পারেন যাচাই করুন")],["#apps","payslip",K("Track your applications","আবেদন ট্র্যাক করুন")]].map(blTool).join("")}</div></section>
+  ${srcList(["st_nctb","st_bouOS","st_bouAdm"])}`;
+}
+document.addEventListener("click",e=>{
+  const cb=e.target.closest("[data-cls]"); if(cb){ S.cls=+cb.dataset.cls; store.set("cls",S.cls); render(); const h=document.getElementById("bk-h"); if(h) h.scrollIntoView({block:"start",behavior:reduceMotion()?"auto":"smooth"}); const n=document.querySelector(`[data-cls="${S.cls}"]`); if(n) n.focus({preventScroll:true}); return; }
+  const sv=e.target.closest("[data-booksave]"); if(sv){ const d=sv.dataset.booksave; if(!S.booksSaved.includes(d)){ S.booksSaved.push(d); store.set("booksSaved",S.booksSaved); } setTimeout(()=>{ render(); toast(tx("Downloading. Find it in your phone's Downloads folder.","ডাউনলোড হচ্ছে। ফোনের Downloads ফোল্ডারে পাবেন।")); },400); }
+});
+function studyBanner(){
+  return `<a class="ps-banner ez-banner study-banner" href="#study" style="--gc:#5056e6">${pic("book","#5056e6")}<span><b>${tx("Textbooks, class 1 to 10","পাঠ্যবই, ১ম থেকে ১০ম শ্রেণি")}</b><span>${tx("Every NCTB book, free. Save once, read without internet.","এনসিটিবির সব বই, বিনামূল্যে। একবার রাখুন, ইন্টারনেট ছাড়াই পড়ুন।")}</span></span>${icon("chev","chev")}</a>`;
+}
+
 /* ---------- Map ---------- */
 S.mapSel=""; S.mapDiv=""; S.mapVB=null; S.mapCoast=false;
 const PLACES_EN=r=>{ const ad=r.address&&r.address.en||"", nm=r.name.en, place=ad&&nm.includes(ad)?nm:(ad?(ad.includes(nm)?ad:nm+", "+ad):nm);
@@ -6360,7 +6447,7 @@ function render(){
   if(fn){ let framed=false; try{framed=window.self!==window.top}catch(e){framed=true}
     if(framed){ fn.hidden=false; fn.innerHTML=`<span>${S.lang==="bn"?"কল ও বাংলা ভয়েস ঠিকমতো চালাতে ফোনের ব্রাউজারে খুলুন:":"For calling and Bangla voice, open NariPath in your phone browser:"} <b>syadanusratnahar-max.github.io/naripath</b> ${copyBtn("https://syadanusratnahar-max.github.io/naripath/").replace(t("copyNum")+"</button>",(S.lang==="bn"?"লিংক কপি":"Copy link")+"</button>")}</span><button type="button" id="frame-close" aria-label="${t("dismiss")}">✕</button>`; } }
   setListenUI();
-  const tab = (r.startsWith("r-")||r==="explore"||r==="district") ? "explore" : (r==="learn"||r==="words"||r.startsWith("g-")||r.startsWith("period")) ? "learn" : (r==="path"||r==="apps") ? "path" : (r==="about"||r==="gaps"||r==="settings") ? "settings" : "home";
+  const tab = (r.startsWith("r-")||r==="explore"||r==="district") ? "explore" : (r==="learn"||r==="words"||r==="study"||r.startsWith("g-")||r.startsWith("period")) ? "learn" : (r==="path"||r==="apps") ? "path" : (r==="about"||r==="gaps"||r==="settings") ? "settings" : "home";
   const TABS=[["home","home"],["explore","search"],["learn","learn"],["path","list"],["settings","gear"]];
   const ti=Math.max(0,TABS.findIndex(([k])=>k===tab));
   const prevTi = typeof window.__ti==="number" ? window.__ti : ti;
@@ -6402,6 +6489,7 @@ function render(){
   else if(r==="bolo") html=viewBolo();
   else if(r==="words") html=viewWords();
   else if(r==="health") html=viewHealth();
+  else if(r==="study") html=viewStudy();
   else if(r==="sick") html=viewSick();
   else if(r==="dengue") html=viewDengue();
   else if(r==="measles") html=viewMeasles();
@@ -6448,7 +6536,7 @@ document.addEventListener("click",e=>{
     location.hash="path";setTimeout(()=>{const a=document.getElementById("path-"+id);if(a)a.scrollIntoView({block:"start"});},30);return;}
   if(el.dataset.rmpath){delete S.paths[el.dataset.rmpath];persist();render();return;}
   if(el.id==="clear-btn"){ if(!S.clearArmed){S.clearArmed=true;render();return;}
-    S.saved=[];S.paths={};S.plans={};S.reminders=[];S.apps=[];S.mig={before:[],abroad:[],home:[]};S.dis={before:[],during:[],after:[]};S.ps={done:[],card:0,check:null};S.pss=[];S.pcal={days:[],pin:null};S.pcalOpen=false;S.a11y=Object.assign({},A11Y_DEFAULT);applyA11y();S.reports=[];S.hide=false;S.revealed=false;S.clearArmed=false;store.clear();store.set("saved",[]);store.set("paths",{});S.flash=t("cleared");render();return;}
+    S.cls=0;S.booksSaved=[];S.saved=[];S.paths={};S.plans={};S.reminders=[];S.apps=[];S.mig={before:[],abroad:[],home:[]};S.dis={before:[],during:[],after:[]};S.ps={done:[],card:0,check:null};S.pss=[];S.pcal={days:[],pin:null};S.pcalOpen=false;S.a11y=Object.assign({},A11Y_DEFAULT);applyA11y();S.reports=[];S.hide=false;S.revealed=false;S.clearArmed=false;store.clear();store.set("saved",[]);store.set("paths",{});S.flash=t("cleared");render();return;}
   if(el.id==="nav-go"){S.nav.district=document.getElementById("nav-district").value;S.nav.freeFirst=document.getElementById("nav-free").checked;S.nav.done=true;render();window.scrollTo(0,0);return;}
   if(el.id==="nav-restart"){location.hash="home";return;}
 });

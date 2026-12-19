@@ -130,6 +130,7 @@ const cases = [
   ["আমার মেয়ের হাম হয়েছে", "measles"], ["my son has measles", "measles"], ["হামের টিকা কোথায় দেয়", "measles"],
   ["গায়ে লাল লাল দানা আর জ্বর", "measles"], ["৩ দিন ধরে জ্বর আর সর্দি", "health"], ["গলা ব্যথা আর কাশি", "health"],
   ["আমার উপর হামলা করেছে স্বামী", "violence"],
+  ["ক্লাস ৭ এর পাঠ্যবই কোথায় পাব", "study"], ["class 5 book pdf", "study"], ["NCTB textbooks for class 9", "study"],
   ["hello", null], ["কেমন আছেন", null], ["আমার একাউন্ট নম্বর কী", null],
 ];
 let pass = 0;
