@@ -74,6 +74,8 @@ def normalize(t: str, respell: bool = True) -> str:
     for k, v in MONTHS.items():
         t = re.sub(r"(?<=[0-9০-৯] )" + k + r"(?=[,\s]|$)", v, t)
     t = t.replace("·", ",")
+    # temperatures: ৩৮°সে, ১০০.৪°ফা
+    t = t.replace("°সে", " ডিগ্রি সেলসিয়াস").replace("°ফা", " ডিগ্রি ফারেনহাইট").replace("°", " ডিগ্রি")
     t = re.sub(r"[“”\"'‘’()\[\]→⋮•🌊✓✕★✗|]", " ", t)
     # fractions a/b → "b-টির মধ্যে a"
     t = re.sub(r"(" + NUM + r")\s*/\s*(" + NUM + r")", lambda m: num_token(m.group(2)) + "টির মধ্যে " + num_token(m.group(1)), t)

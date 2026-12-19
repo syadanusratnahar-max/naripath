@@ -17,6 +17,7 @@ def group(page):
     if page in ("allowances", "migrate", "mother", "disaster", "map", "home"): return page
     if page == "bolo": return "bolo"
     if page in ("people", "words"): return page
+    if page in ("health", "sick", "dengue", "measles"): return "health"
     if page in ("daily", "online", "money", "scam", "wages", "calm", "iron", "digital", "ask"): return page
     return "extra"
 where = collections.defaultdict(list)

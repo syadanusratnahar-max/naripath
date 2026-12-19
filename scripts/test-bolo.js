@@ -125,6 +125,11 @@ const cases = [
   ["ঘূর্ণিঝড় আসছে, কী কী নিয়ে যাব", "disaster"],
   ["my house is flooded", "disaster"],
   ["husband beats me and I live in Sylhet", "violence"],
+  // Health hub additions (December 2026)
+  ["বাচ্চার ডেঙ্গু হয়েছে কি করব", "dengue"], ["platelet komche, dengue positive", "dengue"], ["NS1 পজিটিভ এসেছে", "dengue"],
+  ["আমার মেয়ের হাম হয়েছে", "measles"], ["my son has measles", "measles"], ["হামের টিকা কোথায় দেয়", "measles"],
+  ["গায়ে লাল লাল দানা আর জ্বর", "measles"], ["৩ দিন ধরে জ্বর আর সর্দি", "health"], ["গলা ব্যথা আর কাশি", "health"],
+  ["আমার উপর হামলা করেছে স্বামী", "violence"],
   ["hello", null], ["কেমন আছেন", null], ["আমার একাউন্ট নম্বর কী", null],
 ];
 let pass = 0;

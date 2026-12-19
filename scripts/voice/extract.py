@@ -14,7 +14,7 @@ async def main():
         gds=await pg.evaluate("GUIDES.map(g=>'g-'+g.id)")
         les=await pg.evaluate("PS_LESSONS.map(l=>'period-'+l.id)")
         routes=["home","explore","learn","path","settings","about","gaps","navigator","check","allowances","apps","migrate","mother","disaster","map","district",
-                "period","period-check","period-group","period-cal","daily","online","money","scam","wages","calm","iron","digital","ask","bolo","people","words"]+les+gds+res
+                "period","period-check","period-group","period-cal","daily","online","money","scam","wages","calm","iron","digital","ask","bolo","people","words","health","sick","dengue","measles"]+les+gds+res
         out=[]
         async def grab(name):
             ch=await pg.evaluate("speechChunks(readableText(document.getElementById('view')))")
@@ -43,6 +43,14 @@ async def main():
             if r=="disaster":
                 for k in ["during","after"]:
                     await pg.click(f"[data-distab='{k}']"); await pg.wait_for_timeout(80); await grab(r)
+            if r=="sick":  # every illness tab
+                for tab in ["cold","diarr"]:
+                    await pg.evaluate(f"(()=>{{S.sick='{tab}'; render();}})()"); await pg.wait_for_timeout(40)
+                    await grab(r); out.append([r,await pg.evaluate("EZ.say.flatMap(t=>speechChunks(t))")])
+                await pg.evaluate("(()=>{S.sick='fever'; render();})()")
+            if r in ("sick","dengue","measles"):  # the "go to a hospital now" card
+                await pg.evaluate("(()=>{ Object.keys(S.dg).forEach(k=>S.dg[k]={}); ['sick','dengue','measles'].forEach(k=>S.dg[k]={0:true}); render(); })()"); await pg.wait_for_timeout(40); await grab(r)
+                await pg.evaluate("(()=>{ S.dg={}; render(); })()")
             if r=="bolo":  # every situation page of "Just say it", plus the danger and support cards
                 ids=await pg.evaluate("BOLO.map(b=>b.id)")
                 for bid in ids:
