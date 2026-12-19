@@ -1363,6 +1363,57 @@ html[data-motion="reduce"] .bars i{animation:none;height:70%}
 .bk-more[open]>summary{margin-bottom:10px}
 .study-banner{margin-bottom:14px}
 @media (min-width:640px){ .cls-row{grid-template-columns:repeat(9,1fr)} .bk-list{grid-template-columns:1fr 1fr} }
+/* ---------- Learn a language ---------- */
+.lg-cards{display:grid;gap:10px;margin-bottom:8px}
+.lg-card{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px;border-radius:20px;background:var(--surface);border:1.5px solid color-mix(in srgb,var(--gc) 30%,var(--line));color:var(--text);text-decoration:none}
+.lg-native{display:grid;place-items:center;min-width:76px;height:64px;padding:0 8px;border-radius:18px;font-size:1.25rem;font-weight:700;color:var(--gc);background:color-mix(in srgb,var(--gc) 12%,var(--surface))}
+.lg-native.big{min-width:96px;height:84px;font-size:1.6rem;background:var(--surface)}
+.lg-body{display:grid;gap:3px}
+.lg-body b{font-size:1.1rem}
+.lg-body .small{color:var(--muted);line-height:1.45}
+.lg-bar{display:block;height:7px;border-radius:9px;background:color-mix(in srgb,var(--gc) 14%,var(--line));overflow:hidden;margin-top:4px}
+.lg-bar i{display:block;height:100%;background:var(--gc);border-radius:9px}
+.lg-card .chev,.lg-unit .chev{width:20px;height:20px;color:var(--muted)}
+.lg-hero{grid-template-columns:auto 1fr}
+.lg-units{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.lg-unit{display:grid;grid-template-columns:auto auto 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line);color:var(--text);text-decoration:none}
+.lg-unit.done{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.lg-unit b{display:block;font-size:1.05rem}
+.lg-unit .pic{width:46px;height:46px;border-radius:14px}
+.lg-unit .pic svg{width:30px;height:30px}
+.lg-num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:color-mix(in srgb,var(--gc) 14%,var(--surface));color:var(--gc)}
+.lg-unit.done .lg-num{background:var(--ok);color:#fff}
+.lg-off{margin-top:16px}
+.lg-off .btn{display:inline-flex;gap:8px;align-items:center}
+.lg-list{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.lg-ph{padding:14px 16px;border-radius:20px;background:var(--surface);border:1.5px solid color-mix(in srgb,var(--gc) 22%,var(--line))}
+.lg-tx{font-size:1.6rem;line-height:1.5;font-weight:600;color:color-mix(in srgb,var(--gc) 80%,var(--text))}
+.lg-tx[dir="rtl"]{text-align:right;font-size:1.75rem}
+.lg-pr{font-size:1.2rem;font-weight:700;margin-top:2px}
+.lg-ro{margin-top:2px}
+.lg-mean{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);color:var(--muted)}
+.lg-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lg-playing{background:color-mix(in srgb,var(--gc,var(--primary)) 14%,var(--surface))}
+.lg-quiz{display:grid;gap:10px}
+.lg-qp{font-weight:700;font-size:1.1rem;margin:0}
+.lg-qmean{font-size:1.5rem;font-weight:800;margin:0}
+.lg-bigplay{justify-self:center;width:88px;height:88px;border-radius:50%;border:0;background:var(--grad);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 28px -14px rgba(80,40,160,.9)}
+.lg-bigplay svg{width:40px;height:40px}
+.lg-opts{display:grid;gap:8px}
+.lg-opt{display:grid;gap:2px;text-align:left;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;min-height:56px}
+.lg-opt [dir="rtl"]{text-align:right}
+.lg-opt small{font-weight:500;color:var(--muted)}
+.lg-opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.lg-opt.wrong{border-color:#c42b3a;background:color-mix(in srgb,#c42b3a 10%,var(--surface))}
+.lg-opt:disabled{cursor:default;opacity:1}
+.lg-fb{padding:10px 12px;border-radius:14px;line-height:1.6}
+.lg-fb.ok{background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.lg-fb.no{background:color-mix(in srgb,#c42b3a 8%,var(--surface))}
+.lg-result{text-align:center;display:grid;justify-items:center;gap:6px}
+.lg-result .lg-act{justify-content:center}
+.lg-start{margin-top:4px}
+@media (min-width:640px){ .lg-list{grid-template-columns:1fr 1fr} .lg-cards{grid-template-columns:1fr 1fr} }
+:root[data-theme="dark"] .lg-native,:root[data-theme="dark"] .lg-tx,:root[data-theme="dark"] .lg-num{color:color-mix(in srgb,var(--gc) 45%,#fff)}
 </style>
 </head>
 <body>
@@ -2312,7 +2363,7 @@ const A11Y_DEFAULT={qx:"on",gloss:"on",text:"normal",contrast:"normal",simple:"o
 const store = {
   get(k,d){try{const v=localStorage.getItem("naripath:"+k);return v?JSON.parse(v):d}catch(e){return d}},
   set(k,v){try{localStorage.setItem("naripath:"+k,JSON.stringify(v))}catch(e){}},
-  clear(){try{["lang","saved","paths","plans","reminders","a11y","reports","hide","apps","mig","dis","ps","pss","pcal","voiceSaved","cls","booksSaved",/* legacy keys from the removed safety demo: */"circle","lastTest"].forEach(k=>localStorage.removeItem("naripath:"+k))}catch(e){}}
+  clear(){try{["lang","saved","paths","plans","reminders","a11y","reports","hide","apps","mig","dis","ps","pss","pcal","voiceSaved","cls","booksSaved","langProg","langOff",/* legacy keys from the removed safety demo: */"circle","lastTest"].forEach(k=>localStorage.removeItem("naripath:"+k))}catch(e){}}
 };
 const S = {
   lang: store.get("lang","bn"),
@@ -3553,6 +3604,7 @@ function viewMigrate(){
   const TABS=[["before",tx("Before you go","যাওয়ার আগে")],["abroad",tx("While abroad","প্রবাসে থাকাকালীন")],["home",tx("Coming home","দেশে ফেরা")]];
   return `${backLink("#home",t("back"))}
   ${toolHero("th-mig","plane",tx("Safe migration for work","কাজের জন্য নিরাপদ অভিবাসন"),tx("For women thinking of working abroad, and their families: check the agency, know the costs, know who to call.","বিদেশে কাজের কথা ভাবছেন এমন নারী ও তাদের পরিবারের জন্য: এজেন্সি যাচাই, খরচ জানা, কাকে কল করবেন জানা।"))}
+  ${langBanner()}
   <section class="mig-facts">
     <div><b>${num(62317)}</b><span>${tx("women migrated for work in 2025, 5.5% of all migrant workers","জন নারী ২০২৫ সালে কাজের জন্য বিদেশে গেছেন, মোট অভিবাসী কর্মীর ৫.৫%")}</span><a class="fact-src" href="${esc(safeUrl(GSRC.migStats2.url))}" target="_blank" rel="noopener noreferrer">${tx("The Daily Star, 7 Jan 2026","দ্য ডেইলি স্টার, ৭ জানুয়ারি ২০২৬")}</a></div>
     <div><b>${tx("90%+","৯০%+")}</b><span>${tx("of the 42,000+ women who went abroad for work in January–August 2026 went to Saudi Arabia or Jordan (BMET data)","জানুয়ারি–আগস্ট ২০২৬-এ কাজে বিদেশে যাওয়া ৪২,০০০-এর বেশি নারীর মধ্যে সৌদি আরব বা জর্ডানে গেছেন (বিএমইটির তথ্য)")}</span><a class="fact-src" href="${esc(safeUrl(GSRC.migStats.url))}" target="_blank" rel="noopener noreferrer">${tx("Prothom Alo, 13 Sep 2026","প্রথম আলো, ১৩ সেপ্টেম্বর ২০২৬")}</a></div>
@@ -5482,13 +5534,13 @@ const BOLO=[
  {id:"abroad",p:"plane",c:"#08736f",
   t:K("Working abroad","বিদেশে কাজ"),
   sure:K("Going abroad safely is possible. Check every agency and never hand over your passport to a broker.","নিরাপদে বিদেশ যাওয়া সম্ভব। প্রতিটি এজেন্সি যাচাই করুন, দালালের হাতে পাসপোর্ট দেবেন না।"),
-  kw:["বিদেশ:4","বিদেশে:4","প্রবাস:4","প্রবাসী:4","সৌদি:3","দুবাই:3","মালয়েশিয়া:3","ওমান:3","কাতার:3","জর্ডান:3","ভিসা:3","দালাল:3","রিক্রুটিং:3","এজেন্সি:2","গৃহকর্মী হিসেবে:2","abroad:4","overseas:4","migrant:4","migration:3","saudi:3","dubai:3","malaysia:3","oman:3","qatar:3","jordan:3","visa:3","agency:2","broker:3","dalal:3","bidesh:4","probash:4","probashi:4"],
+  kw:["বিদেশ:4","বিদেশে:4","প্রবাস:4","প্রবাসী:4","সৌদি:3","দুবাই:3","মালয়েশিয়া:3","ওমান:3","কাতার:3","জর্ডান:3","ভিসা:3","দালাল:3","আরবি শিখ:5","জাপানি ভাষা:5","ভাষা শিখতে:4","ইংরেজি শিখ:4","চাইনিজ:3","রিক্রুটিং:3","এজেন্সি:2","গৃহকর্মী হিসেবে:2","abroad:4","overseas:4","migrant:4","migration:3","saudi:3","dubai:3","malaysia:3","oman:3","qatar:3","jordan:3","visa:3","agency:2","learn arabic:5","learn japanese:5","learn english:4","learn chinese:5","learn french:5","arabic:3","japanese:3","broker:3","dalal:3","bidesh:4","probash:4","probashi:4"],
   calls:[["16135",K("Probash Bondhu, 24 hours","প্রবাস বন্ধু, ২৪ ঘণ্টা")]],
   steps:[
    {p:"shield",t:K("Check the agency's licence","এজেন্সির লাইসেন্স যাচাই করুন"),b:K("Three quick checks on BMET and BAIRA. Get every promise on paper.","বিএমইটি ও বায়রায় তিনটি দ্রুত যাচাই। সব প্রতিশ্রুতি লিখিত নিন।")},
    {p:"cert",t:K("Register and take the training","নিবন্ধন ও প্রশিক্ষণ নিন"),b:K("BMET registration, pre-departure training and the migrant insurance protect you.","বিএমইটি নিবন্ধন, যাত্রাপূর্ব প্রশিক্ষণ আর প্রবাসী বীমা আপনাকে সুরক্ষা দেয়।")},
    {p:"call",t:K("Save 16135 in your phone","১৬১৩৫ ফোনে সেভ করুন"),b:K("From abroad: +8809610102030. Your family can call too.","বিদেশ থেকে: +৮৮০৯৬১০১০২০৩০। পরিবারও কল করতে পারে।")}],
-  tools:[["#migrate","plane",K("Safe migration guide","নিরাপদ অভিবাসন নির্দেশিকা")],["#g-nid","idcard",K("Get your NID","এনআইডি করুন")]],
+  tools:[["#migrate","plane",K("Safe migration guide","নিরাপদ অভিবাসন নির্দেশিকা")],["#lang","talk",K("Learn the language of the country","সেই দেশের ভাষা শিখুন")],["#g-nid","idcard",K("Get your NID","এনআইডি করুন")]],
   res:["probash","bmet","pkb"],off:[]},
 
  {id:"wages",p:"factory",c:"#8f45d6",
@@ -6282,7 +6334,7 @@ function viewStudy(){
   :`<p class="small muted">${tx("Pick a class to see its books.","বই দেখতে একটি শ্রেণি বেছে নিন।")}</p>`}
   <section class="section"><h2 class="ez-h2">${tx("Read without internet","ইন্টারনেট ছাড়া পড়ুন")}</h2>${ezListenAll(STUDY_HOW)}${ezCards(STUDY_HOW,c,true)}</section>
   <section class="section"><h2 class="ez-h2">${tx("Keep studying","পড়াশোনা চালিয়ে যান")}</h2>${ezCards(STUDY_BACK,"#0b8a6a")}
-    <div class="bl-tools">${[["sit:edu","list",K("Step-by-step plan: stipends and scholarships","ধাপে ধাপে পরিকল্পনা: উপবৃত্তি ও বৃত্তি")],["#check","check",K("Check what you may be eligible for","কোন সুযোগ পেতে পারেন যাচাই করুন")],["#apps","payslip",K("Track your applications","আবেদন ট্র্যাক করুন")]].map(blTool).join("")}</div></section>
+    <div class="bl-tools">${[["#lang","talk",K("Learn a language: Arabic, Japanese, English, Chinese, French","ভাষা শিখুন: আরবি, জাপানি, ইংরেজি, চীনা, ফরাসি")],["sit:edu","list",K("Step-by-step plan: stipends and scholarships","ধাপে ধাপে পরিকল্পনা: উপবৃত্তি ও বৃত্তি")],["#check","check",K("Check what you may be eligible for","কোন সুযোগ পেতে পারেন যাচাই করুন")],["#apps","payslip",K("Track your applications","আবেদন ট্র্যাক করুন")]].map(blTool).join("")}</div></section>
   ${srcList(["st_nctb","st_bouOS","st_bouAdm"])}`;
 }
 document.addEventListener("click",e=>{
@@ -6291,6 +6343,183 @@ document.addEventListener("click",e=>{
 });
 function studyBanner(){
   return `<a class="ps-banner ez-banner study-banner" href="#study" style="--gc:#5056e6">${pic("book","#5056e6")}<span><b>${tx("Textbooks, class 1 to 10","পাঠ্যবই, ১ম থেকে ১০ম শ্রেণি")}</b><span>${tx("Every NCTB book, free. Save once, read without internet.","এনসিটিবির সব বই, বিনামূল্যে। একবার রাখুন, ইন্টারনেট ছাড়াই পড়ুন।")}</span></span>${icon("chev","chev")}</a>`;
+}
+
+const LANG_UNITS=[{"id":"basics","en":"Getting started","bn":"শুরু করি","p":"hello","items":[["b1","Hello","শুভেচ্ছা (হ্যালো)"],["b2","Thank you","ধন্যবাদ"],["b3","Yes","হ্যাঁ"],["b4","No","না"],["b5","Please","দয়া করে"],["b6","Sorry","দুঃখিত"],["b7","I don't understand","আমি বুঝতে পারছি না"],["b8","Please speak slowly","দয়া করে আস্তে বলুন"],["b9","My name is Amina","আমার নাম আমিনা"],["b10","I am from Bangladesh","আমি বাংলাদেশ থেকে এসেছি"]]},{"id":"numbers","en":"Numbers and money","bn":"সংখ্যা ও টাকা","p":"coins","items":[["n1","1","১ (এক)"],["n2","2","২ (দুই)"],["n3","3","৩ (তিন)"],["n4","4","৪ (চার)"],["n5","5","৫ (পাঁচ)"],["n6","6","৬ (ছয়)"],["n7","7","৭ (সাত)"],["n8","8","৮ (আট)"],["n9","9","৯ (নয়)"],["n10","10","১০ (দশ)"],["n20","20","২০ (বিশ)"],["n50","50","৫০ (পঞ্চাশ)"],["n100","100","১০০ (একশো)"],["n1000","1000","১০০০ (এক হাজার)"]]},{"id":"work","en":"At work","bn":"কাজের সময়","p":"house","items":[["w1","What should I do?","আমি কী করব?"],["w2","I have finished","আমার কাজ শেষ"],["w3","Where is it?","এটা কোথায়?"],["w4","I will clean the room","আমি ঘর পরিষ্কার করব"],["w5","I will cook","আমি রান্না করব"],["w6","Please show me","দয়া করে আমাকে দেখান"],["w7","Please wait a moment","দয়া করে একটু অপেক্ষা করুন"],["w8","OK, I understand","ঠিক আছে, বুঝেছি"]]},{"id":"daily","en":"Daily needs","bn":"দৈনন্দিন প্রয়োজন","p":"glass","items":[["d1","Water","পানি"],["d2","Food","খাবার"],["d3","Where is the toilet?","টয়লেট কোথায়?"],["d4","I am hungry","আমার ক্ষুধা লেগেছে"],["d5","I am tired","আমি ক্লান্ত"],["d6","I need to rest","আমার বিশ্রাম দরকার"],["d7","How much is this?","এটার দাম কত?"]]},{"id":"health","en":"Health","bn":"স্বাস্থ্য","p":"clinic","items":[["h1","I am sick","আমি অসুস্থ"],["h2","It hurts here","এখানে ব্যথা করছে"],["h3","I have a fever","আমার জ্বর"],["h4","I need a doctor","আমার ডাক্তার দরকার"],["h5","Medicine","ওষুধ"],["h6","Hospital","হাসপাতাল"]]},{"id":"money","en":"Pay and rights","bn":"বেতন ও অধিকার","p":"wallet","items":[["m1","Salary","বেতন"],["m2","When is payday?","বেতন কবে দেবেন?"],["m3","I have not been paid","আমি বেতন পাইনি"],["m4","Day off","ছুটির দিন"],["m5","I want my day off","আমি আমার ছুটির দিন চাই"],["m6","Please give me my passport","দয়া করে আমার পাসপোর্ট আমাকে দিন"],["m7","Contract","চুক্তিপত্র"],["m8","This is not in my contract","এটা আমার চুক্তিপত্রে নেই"]]},{"id":"safety","en":"Safety","bn":"নিরাপত্তা","p":"shield","items":[["s1","Help!","বাঁচান!"],["s2","Please call the police","দয়া করে পুলিশ ডাকুন"],["s3","Don't touch me","আমাকে ছোঁবেন না"],["s4","Stop!","থামুন!"],["s5","I want to call my family","আমি আমার পরিবারকে ফোন করতে চাই"],["s6","Where is the Bangladesh Embassy?","বাংলাদেশ দূতাবাস কোথায়?"],["s7","I want to go home","আমি দেশে ফিরতে চাই"],["s8","I need help","আমার সাহায্য দরকার"]]}];
+const LANG_T={"ar":{"b1":["السَّلَامُ عَلَيْكُمْ","আস-সালামু আলাইকুম"],"b2":["شُكْرًا","শুকরান"],"b3":["نَعَمْ","নাআম"],"b4":["لَا","লা"],"b5":["مِنْ فَضْلِكَ","মিন ফাদ্‌লিক"],"b6":["آسِفَة","আসিফা"],"b7":["أَنَا لَا أَفْهَمُ","আনা লা আফহাম"],"b8":["تَكَلَّمْ بِبُطْءٍ مِنْ فَضْلِكَ","তাকাল্লাম বিবুত্‌ইন মিন ফাদ্‌লিক"],"b9":["اِسْمِي أَمِينَة","ইসমি আমিনা"],"b10":["أَنَا مِنْ بَنْغْلَادِيش","আনা মিন বাংলাদেশ"],"n1":["وَاحِد","ওয়াহিদ"],"n2":["اِثْنَان","ইসনান"],"n3":["ثَلَاثَة","সালাসা"],"n4":["أَرْبَعَة","আরবাআ"],"n5":["خَمْسَة","খামসা"],"n6":["سِتَّة","সিত্তা"],"n7":["سَبْعَة","সাবআ"],"n8":["ثَمَانِيَة","সামানিয়া"],"n9":["تِسْعَة","তিসআ"],"n10":["عَشَرَة","আশারা"],"n20":["عِشْرُون","ইশরুন"],"n50":["خَمْسُون","খামসুন"],"n100":["مِائَة","মিআ"],"n1000":["أَلْف","আল্‌ফ"],"w1":["مَاذَا أَفْعَلُ؟","মাযা আফআল?"],"w2":["اِنْتَهَيْتُ","ইনতাহাইতু"],"w3":["أَيْنَ هُوَ؟","আইনা হুয়া?"],"w4":["سَأُنَظِّفُ الْغُرْفَةَ","সাউনাজ্জিফুল গুরফা"],"w5":["سَأَطْبُخُ","সাআত্‌বুখ"],"w6":["أَرِنِي مِنْ فَضْلِكَ","আরিনি মিন ফাদ্‌লিক"],"w7":["لَحْظَةً مِنْ فَضْلِكَ","লাহজাতান মিন ফাদ্‌লিক"],"w8":["حَسَنًا، فَهِمْتُ","হাসানান, ফাহিমতু"],"d1":["مَاء","মা-আ"],"d2":["طَعَام","তাআম"],"d3":["أَيْنَ الْحَمَّامُ؟","আইনাল হাম্মাম?"],"d4":["أَنَا جَائِعَة","আনা জাইআ"],"d5":["أَنَا مُتْعَبَة","আনা মুতআবা"],"d6":["أَحْتَاجُ إِلَى الرَّاحَةِ","আহতাজু ইলার রাহা"],"d7":["بِكَمْ هَذَا؟","বিকাম হাযা?"],"h1":["أَنَا مَرِيضَة","আনা মারিদা"],"h2":["يُؤْلِمُنِي هُنَا","ইউলিমুনি হুনা"],"h3":["عِنْدِي حُمَّى","ইনদি হুম্মা"],"h4":["أَحْتَاجُ إِلَى طَبِيبٍ","আহতাজু ইলা তাবিব"],"h5":["دَوَاء","দাওয়া"],"h6":["مُسْتَشْفَى","মুসতাশফা"],"m1":["رَاتِب","রাতিব"],"m2":["مَتَى يَوْمُ الرَّاتِبِ؟","মাতা ইয়াওমুর রাতিব?"],"m3":["لَمْ أَسْتَلِمْ رَاتِبِي","লাম আসতালিম রাতিবি"],"m4":["يَوْمُ إِجَازَةٍ","ইয়াওমু ইজাযা"],"m5":["أُرِيدُ يَوْمَ إِجَازَتِي","উরিদু ইয়াওমা ইজাযাতি"],"m6":["أَعْطِنِي جَوَازَ سَفَرِي مِنْ فَضْلِكَ","আ'তিনি জাওয়াযা সাফারি মিন ফাদ্‌লিক"],"m7":["عَقْد","আক্‌দ"],"m8":["هَذَا لَيْسَ فِي عَقْدِي","হাযা লাইসা ফি আক্‌দি"],"s1":["سَاعِدُونِي!","সাইদুনি!"],"s2":["اُطْلُبُوا الشُّرْطَةَ مِنْ فَضْلِكُمْ","উতলুবুশ শুরতা মিন ফাদ্‌লিকুম"],"s3":["لَا تَلْمِسْنِي","লা তালমিসনি"],"s4":["تَوَقَّفْ!","তাওয়াক্কাফ!"],"s5":["أُرِيدُ أَنْ أَتَّصِلَ بِعَائِلَتِي","উরিদু আন আত্তাসিলা বিআইলাতি"],"s6":["أَيْنَ سِفَارَةُ بَنْغْلَادِيش؟","আইনা সিফারাতু বাংলাদেশ?"],"s7":["أُرِيدُ أَنْ أَعُودَ إِلَى بَلَدِي","উরিদু আন আউদা ইলা বালাদি"],"s8":["أَحْتَاجُ إِلَى مُسَاعَدَةٍ","আহতাজু ইলা মুসাআদা"]},"ja":{"b1":["こんにちは","কোন্নিচিওয়া","konnichiwa"],"b2":["ありがとうございます","আরিগাতো গোজাইমাস","arigatō gozaimasu"],"b3":["はい","হাই","hai"],"b4":["いいえ","ইইএ","iie"],"b5":["おねがいします","ওনেগাই শিমাস","onegai shimasu"],"b6":["すみません","সুমিমাসেন","sumimasen"],"b7":["わかりません","ওয়াকারিমাসেন","wakarimasen"],"b8":["ゆっくり話してください","ইউক্কুরি হানাশিতে কুদাসাই","yukkuri hanashite kudasai"],"b9":["わたしの名前はアミナです","ওয়াতাশি নো নামায়ে ওয়া আমিনা দেস","watashi no namae wa Amina desu"],"b10":["バングラデシュから来ました","বাংগুরাদেশু কারা কিমাশিতা","Banguradeshu kara kimashita"],"n1":["いち","ইচি","ichi"],"n2":["に","নি","ni"],"n3":["さん","সান","san"],"n4":["よん","ইয়োন","yon"],"n5":["ご","গো","go"],"n6":["ろく","রোকু","roku"],"n7":["なな","নানা","nana"],"n8":["はち","হাচি","hachi"],"n9":["きゅう","কিউ","kyū"],"n10":["じゅう","জু","jū"],"n20":["にじゅう","নিজু","nijū"],"n50":["ごじゅう","গোজু","gojū"],"n100":["ひゃく","হিয়াকু","hyaku"],"n1000":["せん","সেন","sen"],"w1":["何をしますか？","নানি ও শিমাস কা?","nani o shimasu ka?"],"w2":["終わりました","ওয়ারিমাশিতা","owarimashita"],"w3":["どこですか？","দোকো দেস কা?","doko desu ka?"],"w4":["部屋を掃除します","হেয়া ও সোজি শিমাস","heya o sōji shimasu"],"w5":["料理をします","রিওরি ও শিমাস","ryōri o shimasu"],"w6":["見せてください","মিসেতে কুদাসাই","misete kudasai"],"w7":["ちょっと待ってください","চোত্তো মাত্তে কুদাসাই","chotto matte kudasai"],"w8":["はい、わかりました","হাই, ওয়াকারিমাশিতা","hai, wakarimashita"],"d1":["水","মিজু","mizu"],"d2":["食べ物","তাবেমোনো","tabemono"],"d3":["トイレはどこですか？","তোইরে ওয়া দোকো দেস কা?","toire wa doko desu ka?"],"d4":["おなかがすきました","ওনাকা গা সুকিমাশিতা","onaka ga sukimashita"],"d5":["つかれました","ৎসুকারেমাশিতা","tsukaremashita"],"d6":["休みたいです","ইয়াসুমিতাই দেস","yasumitai desu"],"d7":["これはいくらですか？","কোরে ওয়া ইকুরা দেস কা?","kore wa ikura desu ka?"],"h1":["気分が悪いです","কিবুন গা ওয়ারুই দেস","kibun ga warui desu"],"h2":["ここが痛いです","কোকো গা ইতাই দেস","koko ga itai desu"],"h3":["熱があります","নেৎসু গা আরিমাস","netsu ga arimasu"],"h4":["医者が必要です","ইশা গা হিৎসুইয়ো দেস","isha ga hitsuyō desu"],"h5":["薬","কুসুরি","kusuri"],"h6":["病院","বিয়োইন","byōin"],"m1":["給料","কিউরিও","kyūryō"],"m2":["給料日はいつですか？","কিউরিওবি ওয়া ইৎসু দেস কা?","kyūryōbi wa itsu desu ka?"],"m3":["給料をもらっていません","কিউরিও ও মোরাত্তে ইমাসেন","kyūryō o moratte imasen"],"m4":["休みの日","ইয়াসুমি নো হি","yasumi no hi"],"m5":["休みの日がほしいです","ইয়াসুমি নো হি গা হোশিই দেস","yasumi no hi ga hoshii desu"],"m6":["パスポートを返してください","পাসুপোতো ও কায়েশিতে কুদাসাই","pasupōto o kaeshite kudasai"],"m7":["契約","কেইয়াকু","keiyaku"],"m8":["これは契約にありません","কোরে ওয়া কেইয়াকু নি আরিমাসেন","kore wa keiyaku ni arimasen"],"s1":["助けて！","তাসুকেতে!","tasukete!"],"s2":["警察を呼んでください","কেইসাৎসু ও ইয়োন্দে কুদাসাই","keisatsu o yonde kudasai"],"s3":["さわらないでください","সাওয়ারানাইদে কুদাসাই","sawaranaide kudasai"],"s4":["やめてください！","ইয়ামেতে কুদাসাই!","yamete kudasai!"],"s5":["家族に電話したいです","কাজোকু নি দেনওয়া শিতাই দেস","kazoku ni denwa shitai desu"],"s6":["バングラデシュ大使館はどこですか？","বাংগুরাদেশু তাইশিকান ওয়া দোকো দেস কা?","Banguradeshu taishikan wa doko desu ka?"],"s7":["国に帰りたいです","কুনি নি কায়েরিতাই দেস","kuni ni kaeritai desu"],"s8":["助けが必要です","তাসুকে গা হিৎসুইয়ো দেস","tasuke ga hitsuyō desu"]},"en":{"b1":["Hello","হ্যালো"],"b2":["Thank you","থ্যাংক ইউ"],"b3":["Yes","ইয়েস"],"b4":["No","নো"],"b5":["Please","প্লিজ"],"b6":["Sorry","সরি"],"b7":["I don't understand","আই ডোন্ট আন্ডারস্ট্যান্ড"],"b8":["Please speak slowly","প্লিজ স্পিক স্লোলি"],"b9":["My name is Amina","মাই নেম ইজ আমিনা"],"b10":["I am from Bangladesh","আই অ্যাম ফ্রম বাংলাদেশ"],"n1":["one","ওয়ান"],"n2":["two","টু"],"n3":["three","থ্রি"],"n4":["four","ফোর"],"n5":["five","ফাইভ"],"n6":["six","সিক্স"],"n7":["seven","সেভেন"],"n8":["eight","এইট"],"n9":["nine","নাইন"],"n10":["ten","টেন"],"n20":["twenty","টোয়েন্টি"],"n50":["fifty","ফিফটি"],"n100":["one hundred","ওয়ান হান্ড্রেড"],"n1000":["one thousand","ওয়ান থাউজ্যান্ড"],"w1":["What should I do?","হোয়াট শুড আই ডু?"],"w2":["I have finished","আই হ্যাভ ফিনিশড"],"w3":["Where is it?","হোয়্যার ইজ ইট?"],"w4":["I will clean the room","আই উইল ক্লিন দ্য রুম"],"w5":["I will cook","আই উইল কুক"],"w6":["Please show me","প্লিজ শো মি"],"w7":["Please wait a moment","প্লিজ ওয়েট আ মোমেন্ট"],"w8":["OK, I understand","ওকে, আই আন্ডারস্ট্যান্ড"],"d1":["Water","ওয়াটার"],"d2":["Food","ফুড"],"d3":["Where is the toilet?","হোয়্যার ইজ দ্য টয়লেট?"],"d4":["I am hungry","আই অ্যাম হাংরি"],"d5":["I am tired","আই অ্যাম টায়ার্ড"],"d6":["I need to rest","আই নিড টু রেস্ট"],"d7":["How much is this?","হাউ মাচ ইজ দিস?"],"h1":["I am sick","আই অ্যাম সিক"],"h2":["It hurts here","ইট হার্টস হিয়ার"],"h3":["I have a fever","আই হ্যাভ আ ফিভার"],"h4":["I need a doctor","আই নিড আ ডক্টর"],"h5":["Medicine","মেডিসিন"],"h6":["Hospital","হসপিটাল"],"m1":["Salary","স্যালারি"],"m2":["When is payday?","হোয়েন ইজ পে-ডে?"],"m3":["I have not been paid","আই হ্যাভ নট বিন পেইড"],"m4":["Day off","ডে অফ"],"m5":["I want my day off","আই ওয়ান্ট মাই ডে অফ"],"m6":["Please give me my passport","প্লিজ গিভ মি মাই পাসপোর্ট"],"m7":["Contract","কন্ট্র্যাক্ট"],"m8":["This is not in my contract","দিস ইজ নট ইন মাই কন্ট্র্যাক্ট"],"s1":["Help!","হেল্প!"],"s2":["Please call the police","প্লিজ কল দ্য পুলিশ"],"s3":["Don't touch me","ডোন্ট টাচ মি"],"s4":["Stop!","স্টপ!"],"s5":["I want to call my family","আই ওয়ান্ট টু কল মাই ফ্যামিলি"],"s6":["Where is the Bangladesh Embassy?","হোয়্যার ইজ দ্য বাংলাদেশ এমব্যাসি?"],"s7":["I want to go home","আই ওয়ান্ট টু গো হোম"],"s8":["I need help","আই নিড হেল্প"]},"zh":{"b1":["你好","নি হাও","nǐ hǎo"],"b2":["谢谢","শিয়েশিয়ে","xièxie"],"b3":["是的","শি দ্য","shì de"],"b4":["不是","বু শি","bú shì"],"b5":["请","ছিং","qǐng"],"b6":["对不起","দুইবুছি","duìbuqǐ"],"b7":["我听不懂","ওয়ো থিং বু দোং","wǒ tīng bu dǒng"],"b8":["请说慢一点","ছিং শুও মান ই-দিয়েন","qǐng shuō màn yìdiǎn"],"b9":["我叫阿米娜","ওয়ো জিয়াও আমিনা","wǒ jiào Āmǐnà"],"b10":["我来自孟加拉国","ওয়ো লাই-জ্‌ মংজিয়ালাগুও","wǒ láizì Mèngjiālāguó"],"n1":["一","ই","yī"],"n2":["二","আর","èr"],"n3":["三","সান","sān"],"n4":["四","স্‌","sì"],"n5":["五","উ","wǔ"],"n6":["六","লিউ","liù"],"n7":["七","ছি","qī"],"n8":["八","বা","bā"],"n9":["九","জিউ","jiǔ"],"n10":["十","শ্‌","shí"],"n20":["二十","আর-শ্‌","èrshí"],"n50":["五十","উ-শ্‌","wǔshí"],"n100":["一百","ই-বাই","yìbǎi"],"n1000":["一千","ই-ছিয়েন","yìqiān"],"w1":["我该做什么？","ওয়ো গাই জুও শেনমা?","wǒ gāi zuò shénme?"],"w2":["我做完了","ওয়ো জুও ওয়ান লা","wǒ zuò wán le"],"w3":["在哪里？","জাই না-লি?","zài nǎlǐ?"],"w4":["我来打扫房间","ওয়ো লাই দা-সাও ফাং-জিয়েন","wǒ lái dǎsǎo fángjiān"],"w5":["我来做饭","ওয়ো লাই জুও-ফান","wǒ lái zuòfàn"],"w6":["请给我看看","ছিং গেই ওয়ো খান-খান","qǐng gěi wǒ kànkan"],"w7":["请等一下","ছিং দং ই-শিয়া","qǐng děng yíxià"],"w8":["好的，我明白了","হাও দ্য, ওয়ো মিং-বাই লা","hǎo de, wǒ míngbai le"],"d1":["水","শুই","shuǐ"],"d2":["食物","শ্‌-উ","shíwù"],"d3":["厕所在哪里？","ছ্য-সুও জাই না-লি?","cèsuǒ zài nǎlǐ?"],"d4":["我饿了","ওয়ো এ লা","wǒ è le"],"d5":["我累了","ওয়ো লেই লা","wǒ lèi le"],"d6":["我需要休息","ওয়ো শু-ইয়াও শিউ-শি","wǒ xūyào xiūxi"],"d7":["这个多少钱？","জে-গা দুও-শাও ছিয়েন?","zhège duōshao qián?"],"h1":["我生病了","ওয়ো শং-বিং লা","wǒ shēngbìng le"],"h2":["这里疼","জে-লি থং","zhèlǐ téng"],"h3":["我发烧了","ওয়ো ফা-শাও লা","wǒ fāshāo le"],"h4":["我需要看医生","ওয়ো শু-ইয়াও খান ই-শং","wǒ xūyào kàn yīshēng"],"h5":["药","ইয়াও","yào"],"h6":["医院","ই-ইউয়েন","yīyuàn"],"m1":["工资","গোং-জ্‌","gōngzī"],"m2":["什么时候发工资？","শেনমা শ্‌-হৌ ফা গোং-জ্‌?","shénme shíhou fā gōngzī?"],"m3":["我没有拿到工资","ওয়ো মেই-ইয়ৌ না-দাও গোং-জ্‌","wǒ méiyǒu nádào gōngzī"],"m4":["休息日","শিউ-শি-র্‌","xiūxirì"],"m5":["我想要我的休息日","ওয়ো শিয়াং ইয়াও ওয়ো দ্য শিউ-শি-র্‌","wǒ xiǎng yào wǒ de xiūxirì"],"m6":["请把护照还给我","ছিং বা হু-জাও হুয়ান গেই ওয়ো","qǐng bǎ hùzhào huán gěi wǒ"],"m7":["合同","হ্য-থোং","hétong"],"m8":["这不在我的合同里","জে বু জাই ওয়ো দ্য হ্য-থোং লি","zhè bú zài wǒ de hétong lǐ"],"s1":["救命！","জিউ-মিং!","jiùmìng!"],"s2":["请叫警察","ছিং জিয়াও জিং-ছা","qǐng jiào jǐngchá"],"s3":["别碰我","বিয়ে ফং ওয়ো","bié pèng wǒ"],"s4":["住手！","জু-শৌ!","zhùshǒu!"],"s5":["我想给家人打电话","ওয়ো শিয়াং গেই জিয়া-রেন দা দিয়েন-হুয়া","wǒ xiǎng gěi jiārén dǎ diànhuà"],"s6":["孟加拉国大使馆在哪里？","মংজিয়ালাগুও দা-শ্‌-গুয়ান জাই না-লি?","Mèngjiālāguó dàshǐguǎn zài nǎlǐ?"],"s7":["我想回国","ওয়ো শিয়াং হুই-গুও","wǒ xiǎng huíguó"],"s8":["我需要帮助","ওয়ো শু-ইয়াও বাং-জু","wǒ xūyào bāngzhù"]},"fr":{"b1":["Bonjour","বোঁজুর"],"b2":["Merci","মেরসি"],"b3":["Oui","উই"],"b4":["Non","নোঁ"],"b5":["S'il vous plaît","সিল ভু প্লে"],"b6":["Désolée","দেজোলে"],"b7":["Je ne comprends pas","ঝ্য ন্য কোঁপ্রঁ পা"],"b8":["Parlez lentement, s'il vous plaît","পারলে লঁতমঁ, সিল ভু প্লে"],"b9":["Je m'appelle Amina","ঝ্য মাপেল আমিনা"],"b10":["Je viens du Bangladesh","ঝ্য ভিয়াঁ দ্যু বাংলাদেশ"],"n1":["un","আঁ"],"n2":["deux","দ্যো"],"n3":["trois","ত্রোয়া"],"n4":["quatre","কাত্র"],"n5":["cinq","সাঁক"],"n6":["six","সিস"],"n7":["sept","সেত"],"n8":["huit","উইত"],"n9":["neuf","ন্যফ"],"n10":["dix","দিস"],"n20":["vingt","ভাঁ"],"n50":["cinquante","সাঁকঁত"],"n100":["cent","সঁ"],"n1000":["mille","মিল"],"w1":["Qu'est-ce que je dois faire ?","কেস্‌ক্য ঝ্য দোয়া ফের?"],"w2":["J'ai fini","ঝে ফিনি"],"w3":["C'est où ?","সে উ?"],"w4":["Je vais nettoyer la chambre","ঝ্য ভে নেতোয়াইয়ে লা শাঁব্‌র"],"w5":["Je vais cuisiner","ঝ্য ভে কুইজিনে"],"w6":["Montrez-moi, s'il vous plaît","মোঁত্রে-মোয়া, সিল ভু প্লে"],"w7":["Un moment, s'il vous plaît","আঁ মোমঁ, সিল ভু প্লে"],"w8":["D'accord, je comprends","দাকর, ঝ্য কোঁপ্রঁ"],"d1":["De l'eau","দ্য লো"],"d2":["De la nourriture","দ্য লা নুরিত্যুর"],"d3":["Où sont les toilettes ?","উ সোঁ লে তোয়ালেত?"],"d4":["J'ai faim","ঝে ফাঁ"],"d5":["Je suis fatiguée","ঝ্য সুই ফাতিগে"],"d6":["J'ai besoin de me reposer","ঝে বেজোয়াঁ দ্য ম্য রপোজে"],"d7":["C'est combien ?","সে কোঁবিয়াঁ?"],"h1":["Je suis malade","ঝ্য সুই মালাদ"],"h2":["J'ai mal ici","ঝে মাল ইসি"],"h3":["J'ai de la fièvre","ঝে দ্য লা ফিয়েভ্‌র"],"h4":["J'ai besoin d'un médecin","ঝে বেজোয়াঁ দাঁ মেদসাঁ"],"h5":["Un médicament","আঁ মেদিকামঁ"],"h6":["L'hôpital","লোপিতাল"],"m1":["Le salaire","ল্য সালের"],"m2":["Quand est le jour de paie ?","কঁ এ ল্য ঝুর দ্য পে?"],"m3":["Je n'ai pas été payée","ঝ্য নে পা এতে পেইয়ে"],"m4":["Un jour de congé","আঁ ঝুর দ্য কোঁঝে"],"m5":["Je veux mon jour de congé","ঝ্য ভ্যো মোঁ ঝুর দ্য কোঁঝে"],"m6":["Rendez-moi mon passeport, s'il vous plaît","রঁদে-মোয়া মোঁ পাসপর, সিল ভু প্লে"],"m7":["Le contrat","ল্য কোঁত্রা"],"m8":["Ce n'est pas dans mon contrat","স্য নে পা দঁ মোঁ কোঁত্রা"],"s1":["Au secours !","ও স্যকুর!"],"s2":["Appelez la police, s'il vous plaît","আপলে লা পোলিস, সিল ভু প্লে"],"s3":["Ne me touchez pas","ন্য ম্য তুশে পা"],"s4":["Arrêtez !","আরেতে!"],"s5":["Je veux appeler ma famille","ঝ্য ভ্যো আপলে মা ফামিই"],"s6":["Où est l'ambassade du Bangladesh ?","উ এ লাঁবাসাদ দ্যু বাংলাদেশ?"],"s7":["Je veux rentrer chez moi","ঝ্য ভ্যো রঁত্রে শে মোয়া"],"s8":["J'ai besoin d'aide","ঝে বেজোয়াঁ দেদ"]}};
+const LANG_AUDIO={"ar":{"b1":"c6c08f76f917.ogg","b2":"7b1c8e522b12.ogg","b3":"96ab7322f4ad.ogg","b4":"90e245a5dcb7.ogg","b5":"18a147766270.ogg","b6":"fca68dce0c9a.ogg","b7":"ed31b6662be0.ogg","b8":"33de1e9a6396.ogg","b9":"596a2c75661b.ogg","b10":"af6bb3c8e0a2.ogg","n1":"5efd0ed93005.ogg","n2":"f66a19e60e34.ogg","n3":"b4b4e6a86f6a.ogg","n4":"217bb79243d9.ogg","n5":"c8fd5d6d4cce.ogg","n6":"d39edf21a551.ogg","n7":"0f3aa56537c8.ogg","n8":"ac6ed031f910.ogg","n9":"0f018a04761e.ogg","n10":"ca7b2260eedf.ogg","n20":"6b0972906e90.ogg","n50":"49cd15a425f8.ogg","n100":"9bb6f6874bfd.ogg","n1000":"32c1c71c86b8.ogg","w1":"35c95aece879.ogg","w2":"a84b4ab8ea54.ogg","w3":"d3205ac57a7f.ogg","w4":"665295463230.ogg","w5":"5bca709ad514.ogg","w6":"c9e6bfabe445.ogg","w7":"2e55d6a5c84b.ogg","w8":"b13ef8b7ae2a.ogg","d1":"c3daec4c69c0.ogg","d2":"5e3d5a2db9c8.ogg","d3":"3c000c7c4900.ogg","d4":"bc606a8e511c.ogg","d5":"7becfbb73201.ogg","d6":"b90d2e9c1ebe.ogg","d7":"dcbbb462be1a.ogg","h1":"10b5f9d6b456.ogg","h2":"5215d40a5ed9.ogg","h3":"096bd148203f.ogg","h4":"3065e4f9fc14.ogg","h5":"c70c2cbf7327.ogg","h6":"d0c95d36bbd1.ogg","m1":"fdf493c79997.ogg","m2":"310bdf4dd2c9.ogg","m3":"0ca8fce8fa90.ogg","m4":"8b09a76345b4.ogg","m5":"8d9bef25ccb0.ogg","m6":"8198eb48a514.ogg","m7":"cdcb46ce2ca0.ogg","m8":"94756cad643f.ogg","s1":"db52ef62a857.ogg","s2":"14624f3c59b2.ogg","s3":"20c41cc83f9b.ogg","s4":"30b03237cc20.ogg","s5":"dcbb90ee796d.ogg","s6":"8ed611ff84f7.ogg","s7":"497437073880.ogg","s8":"bd583ddac5fd.ogg"},"ja":{"b1":"763ee1912e78.ogg","b2":"44eeeb520448.ogg","b3":"3ee19911431c.ogg","b4":"3213996e0616.ogg","b5":"296cbcdfde9d.ogg","b6":"6964b25d9f86.ogg","b7":"21d6534794ab.ogg","b8":"90c3e36e6cb6.ogg","b9":"0046b71b6def.ogg","b10":"1f347db69016.ogg","n1":"79cc18da7c60.ogg","n2":"fdfbd0dbc6a9.ogg","n3":"f38c7efdbaeb.ogg","n4":"f2e437c044aa.ogg","n5":"03eff242d227.ogg","n6":"9eaf8eb3b327.ogg","n7":"d75d02161a3d.ogg","n8":"5f658917903c.ogg","n9":"8d63fd8ff068.ogg","n10":"2e7deb644519.ogg","n20":"8e96cfc9b87b.ogg","n50":"7357bd21c784.ogg","n100":"8a351b25bc6e.ogg","n1000":"f82f11fb3d93.ogg","w1":"a9ff341192e9.ogg","w2":"eb4b6e906d47.ogg","w3":"6960a6d48deb.ogg","w4":"670ffe135fd2.ogg","w5":"e89fb672fb5d.ogg","w6":"83d8bb2e03dc.ogg","w7":"b248324d047b.ogg","w8":"9d7618aab4aa.ogg","d1":"6b4f985651fa.ogg","d2":"b6bbcebd19c3.ogg","d3":"54eedaac214c.ogg","d4":"1b9b3fd63904.ogg","d5":"42d00070b6fa.ogg","d6":"547abb9442ea.ogg","d7":"0fec3413e3ff.ogg","h1":"bacbc68c2d57.ogg","h2":"74247db22a7e.ogg","h3":"cb2f2581be3f.ogg","h4":"ff7c385f7654.ogg","h5":"b560c05a1cc7.ogg","h6":"da9587ac5ccb.ogg","m1":"c27c1cbf00b8.ogg","m2":"478840e71ce3.ogg","m3":"129dfffae4ee.ogg","m4":"afcee4856dcd.ogg","m5":"a8be37d9a363.ogg","m6":"6f0873475f26.ogg","m7":"08491ed95ddf.ogg","m8":"02b79070d9c2.ogg","s1":"8d573ad0961a.ogg","s2":"e5ad767844c0.ogg","s3":"78ec7340c875.ogg","s4":"01444168ff9f.ogg","s5":"c79e3536025e.ogg","s6":"508355bfcee5.ogg","s7":"11ee1086aa1e.ogg","s8":"80f16226f567.ogg"},"en":{"b1":"22032c38d281.ogg","b2":"db330267899d.ogg","b3":"6d22f9364d14.ogg","b4":"ee7724c0d745.ogg","b5":"a44d8d9a2da7.ogg","b6":"1d24b5168945.ogg","b7":"0ecbbc462f03.ogg","b8":"6ce8d0227c78.ogg","b9":"300b4f2ad4a1.ogg","b10":"2e4445c342fc.ogg","n1":"2c61a3ba8801.ogg","n2":"fae2c765c35e.ogg","n3":"af56e89de90d.ogg","n4":"c32cac2b7623.ogg","n5":"b4608cf38b73.ogg","n6":"a426614563ce.ogg","n7":"2d47edff38ee.ogg","n8":"8746921c5f1d.ogg","n9":"2c14de06cdef.ogg","n10":"543d67143ee7.ogg","n20":"67b2047665d4.ogg","n50":"e1d1bb42660f.ogg","n100":"4f8a81916b61.ogg","n1000":"f096c07c9e5f.ogg","w1":"87acfe0606aa.ogg","w2":"4ac50b60e903.ogg","w3":"876506ac66ab.ogg","w4":"835945c3baae.ogg","w5":"815b20468a13.ogg","w6":"9f0252a3c3d7.ogg","w7":"c8b4943d1c50.ogg","w8":"6718b82d8288.ogg","d1":"7482ee876714.ogg","d2":"3d30e71b2a48.ogg","d3":"b4536d145eff.ogg","d4":"6edc904d5708.ogg","d5":"0564824205a5.ogg","d6":"cd43ed1d6062.ogg","d7":"275ade9e92fa.ogg","h1":"5ac00b4c7655.ogg","h2":"a74e3660dcd3.ogg","h3":"ae71fe31fb94.ogg","h4":"5f682cc13c6c.ogg","h5":"8addb61cbfd6.ogg","h6":"56dc252fb3de.ogg","m1":"62325ea1368f.ogg","m2":"fb4ea012980d.ogg","m3":"75cb01543287.ogg","m4":"50fb7d0cb4af.ogg","m5":"d29eeef1f936.ogg","m6":"e14e363b19da.ogg","m7":"afe831170110.ogg","m8":"497805885f03.ogg","s1":"3e16d44042f7.ogg","s2":"081f1c583741.ogg","s3":"81348d6a584a.ogg","s4":"dcdfe134d078.ogg","s5":"ba1b58ac1789.ogg","s6":"5b641e416aaf.ogg","s7":"d3c4c79222e0.ogg","s8":"0c6b9cb46dbd.ogg"},"zh":{"b1":"27c171cf43a6.ogg","b2":"cc0a95ef3e50.ogg","b3":"bb1647597679.ogg","b4":"366fab9868fb.ogg","b5":"2feee9e8fcdc.ogg","b6":"5922fb1f1fec.ogg","b7":"fd9b9226262d.ogg","b8":"b9d4a0bb450b.ogg","b9":"da9caad8549c.ogg","b10":"08a2be8da1a2.ogg","n1":"ad6f456f0dc9.ogg","n2":"932e4ef16ef0.ogg","n3":"c1b191ee5c89.ogg","n4":"c62076c9f3fa.ogg","n5":"e4e8353356aa.ogg","n6":"e91cfbd38e46.ogg","n7":"2b4cde4741d3.ogg","n8":"eed1b2b21960.ogg","n9":"28bb22049ed4.ogg","n10":"3718efce90e7.ogg","n20":"e0bdd244eece.ogg","n50":"7e088d1055a8.ogg","n100":"2b77f21be9cc.ogg","n1000":"9839da0b4916.ogg","w1":"da4a77b19d06.ogg","w2":"6c48a07241b2.ogg","w3":"d82990aeeed8.ogg","w4":"ea08fe4f377e.ogg","w5":"937885a4dee3.ogg","w6":"f9a0aedb9a81.ogg","w7":"e5610468524c.ogg","w8":"afddada3fb49.ogg","d1":"2ea1a2c69a2b.ogg","d2":"ac2916bf00a7.ogg","d3":"86250d768128.ogg","d4":"a0a627f97f19.ogg","d5":"d7eb46c5cdd1.ogg","d6":"f670323ddd87.ogg","d7":"fecdc27ccc80.ogg","h1":"d934242a713e.ogg","h2":"ab63b2ab0dc3.ogg","h3":"9979d0f83969.ogg","h4":"ab2428a9f72c.ogg","h5":"cc98eab724ba.ogg","h6":"fe1ec8cfb374.ogg","m1":"5cf0785b79c5.ogg","m2":"7aba59ffabad.ogg","m3":"ada205328227.ogg","m4":"46aa8064b67d.ogg","m5":"95bdaa0413cf.ogg","m6":"8191aed8f735.ogg","m7":"5be24a087578.ogg","m8":"ff529c5d66fc.ogg","s1":"fa5843c75a0a.ogg","s2":"008a1f3777dc.ogg","s3":"068fc17b3b71.ogg","s4":"f6af605f034c.ogg","s5":"3039baef6a80.ogg","s6":"fe9a2d3bb086.ogg","s7":"65025554a232.ogg","s8":"40c8ec152627.ogg"},"fr":{"b1":"60aa932ebe99.ogg","b2":"2c375a0ea0c8.ogg","b3":"d26aa12d3b7e.ogg","b4":"55492eef4e1c.ogg","b5":"78705fb2f95e.ogg","b6":"a3e28d042786.ogg","b7":"ff4ef69ac60a.ogg","b8":"f88a8aea4b4a.ogg","b9":"6300b2dcea35.ogg","b10":"24acd41eabdc.ogg","n1":"74617ba6561a.ogg","n2":"299dc20acd56.ogg","n3":"560ad843c826.ogg","n4":"029706a165b1.ogg","n5":"4dd98785c192.ogg","n6":"7fb1239ee198.ogg","n7":"ade87e1ae7d3.ogg","n8":"7ff0b464d297.ogg","n9":"34f07a3bdb53.ogg","n10":"53cad93bde10.ogg","n20":"fa91f72af56f.ogg","n50":"8b36cdde2820.ogg","n100":"a42b32906c9a.ogg","n1000":"5cac278a2f12.ogg","w1":"1d5816360590.ogg","w2":"0fb8fafb423a.ogg","w3":"94bb3a5e0bb2.ogg","w4":"7b8adeabe023.ogg","w5":"6f89c1e81b19.ogg","w6":"293114cd3322.ogg","w7":"83d625e88da6.ogg","w8":"c7032fce5935.ogg","d1":"623c2450761f.ogg","d2":"d96da60e50dc.ogg","d3":"1cd32b6efddd.ogg","d4":"c435d833b7eb.ogg","d5":"554cd92157fc.ogg","d6":"1a0c22373466.ogg","d7":"10ad2a3c8c0b.ogg","h1":"63bdf764baa4.ogg","h2":"49f6e0eee9f5.ogg","h3":"100836405eb5.ogg","h4":"4bcc26818132.ogg","h5":"30f382d9589f.ogg","h6":"0ae21249f633.ogg","m1":"a9100a45029e.ogg","m2":"3cb51d9e884b.ogg","m3":"8bf4af5f96c1.ogg","m4":"077ac1810213.ogg","m5":"9b120c532882.ogg","m6":"0a317bb55bb5.ogg","m7":"89a8a9462c95.ogg","m8":"0e31169e290d.ogg","s1":"16fe93e2c654.ogg","s2":"726f15ec9ce9.ogg","s3":"78dec15f539f.ogg","s4":"8858f40ba924.ogg","s5":"b942448ce1f5.ogg","s6":"0d5da0e87170.ogg","s7":"88fcc286347a.ogg","s8":"00a9cdf0e73b.ogg"}};
+/* =====================================================================
+   ভাষা শিখুন · Learn a language
+   A beginner course in Arabic, Japanese, English, Chinese and French for
+   women going abroad to work: 7 short units of everyday, work, health,
+   pay and safety phrases. Every phrase is written in its own script, in
+   Bangla letters, with its Bangla meaning and a recorded voice (normal
+   and slow). A short practice after each unit; progress stays on the
+   phone. A language can be saved for use without internet.
+   ===================================================================== */
+PIC.phone='<rect x="14" y="4" width="20" height="40" rx="4" fill="currentColor" fill-opacity=".14"/><path d="M21 38h6M19 9h10"/>';
+PIC.speaker='<path d="M8 19h8l10-8v26l-10-8H8z" fill="currentColor" fill-opacity=".16"/><path d="M32 17a9 9 0 0 1 0 14M37 12a16 16 0 0 1 0 24"/>';
+PIC.hello='<path d="M17 40c-5-3-8-9-8-15V15a3 3 0 0 1 6 0v8M15 23V9a3 3 0 0 1 6 0v13M21 21V7a3 3 0 0 1 6 0v15M27 22V11a3 3 0 0 1 6 0v17c0 7-4 12-10 12z" fill="currentColor" fill-opacity=".14"/><path d="M38 8c3 2 4 5 4 8M41 4c3 2 5 6 5 10" stroke-width="2.2"/>';
+const LANGS=[
+  {code:"ar",name:K("Arabic","আরবি"),native:"العربية",dir:"rtl",tts:"ar-SA",c:"#0b8a6a",
+   where:K("Saudi Arabia, UAE, Qatar, Oman, Kuwait, Jordan, Lebanon","সৌদি আরব, আমিরাত, কাতার, ওমান, কুয়েত, জর্ডান, লেবানন"),
+   note:K("Standard Arabic, understood across the Gulf. People there also speak local dialects, so listen and copy what you hear.","প্রমিত আরবি, পুরো উপসাগরীয় অঞ্চলে বোঝে। সেখানে মানুষ স্থানীয় ভাষাও বলে, তাই যা শুনবেন তা অনুকরণ করুন।")},
+  {code:"ja",name:K("Japanese","জাপানি"),native:"日本語",dir:"ltr",tts:"ja-JP",c:"#c41f63",
+   where:K("Japan","জাপান"),note:K("Polite Japanese, right for work. Japan's work visas usually need a Japanese test: start here, then take a full course.","কাজের উপযোগী ভদ্র জাপানি। জাপানের কাজের ভিসায় সাধারণত জাপানি ভাষার পরীক্ষা লাগে: এখান থেকে শুরু করুন, তারপর পূর্ণ কোর্স করুন।")},
+  {code:"en",name:K("English","ইংরেজি"),native:"English",dir:"ltr",tts:"en-US",c:"#5056e6",
+   where:K("Singapore, Malaysia, Hong Kong, the UK, and offices everywhere","সিঙ্গাপুর, মালয়েশিয়া, হংকং, যুক্তরাজ্য, আর সব জায়গার অফিসে"),note:K("Useful in almost every country, even where it is not the main language.","প্রায় সব দেশেই কাজে লাগে, যেখানে এটি প্রধান ভাষা নয় সেখানেও।")},
+  {code:"zh",name:K("Chinese","চীনা"),native:"中文",dir:"ltr",tts:"zh-CN",c:"#c2410c",
+   where:K("China, Hong Kong, Singapore, Malaysia","চীন, হংকং, সিঙ্গাপুর, মালয়েশিয়া"),note:K("Mandarin Chinese. The tone (how the voice rises or falls) changes the meaning, so listen carefully. In Hong Kong many people speak Cantonese.","ম্যান্ডারিন চীনা। স্বর ওঠানামায় অর্থ বদলে যায়, তাই মন দিয়ে শুনুন। হংকংয়ে অনেকে ক্যান্টনিজ বলে।")},
+  {code:"fr",name:K("French","ফরাসি"),native:"Français",dir:"ltr",tts:"fr-FR",c:"#6d3fc0",
+   where:K("France, Canada (Quebec), Mauritius","ফ্রান্স, কানাডা (কুইবেক), মরিশাস"),note:K("Phrases are in the form a woman uses, for example fatiguée (tired).","বাক্যগুলো নারীরা যেভাবে বলেন সেভাবে লেখা, যেমন fatiguée (ক্লান্ত)।")}
+];
+Object.assign(GSRC,{
+  lg_bmet:{en:"The Daily Star: BMET training centres offering Japanese and Korean courses",bn:"দ্য ডেইলি স্টার: বিএমইটির যেসব প্রশিক্ষণ কেন্দ্রে জাপানি ও কোরিয়ান কোর্স হয়",url:"https://www.thedailystar.net/nrb/migration/skilled-migration-more/news/lack-language-skills-leaves-migrants-vulnerable-3584446"},
+  lg_ilo:{en:"ILO: language skills a key factor for migrant workers' empowerment",bn:"আইএলও: অভিবাসী কর্মীর ক্ষমতায়নে ভাষাজ্ঞান গুরুত্বপূর্ণ",url:"https://www.ilo.org/meetings-and-events/language-skills-key-factor-migrant-workers-empowerment"}
+});
+const langBy=c=>LANGS.find(l=>l.code===c);
+S.langProg=store.get("langProg",{}); S.langOff=store.get("langOff",{}); S.lq=null;
+const langDone=(c,u)=>((S.langProg[c]||{})[u]||0)>=80;
+const langCount=c=>LANG_UNITS.filter(u=>langDone(c,u.id)).length;
+const ITEM=id=>{ for(const u of LANG_UNITS) for(const it of u.items) if(it[0]===id) return it; return null; };
+const itemBn=id=>{ const it=ITEM(id); return it?(S.lang==="bn"?it[2]:it[1]):""; };
+
+/* ---- Playing a phrase: the recording first, the phone's own voice if it can't play ---- */
+let langAudio=null;
+function langPlay(code,id,slow,btn){
+  try{ stopSpeech(); }catch(e){}
+  if(langAudio){ langAudio.pause(); langAudio=null; }
+  document.querySelectorAll(".lg-playing").forEach(b=>b.classList.remove("lg-playing"));
+  const a=new Audio(`audio/lang/${code}/${LANG_AUDIO[code][id]}`); langAudio=a;
+  a.playbackRate=slow?0.7:1; try{ a.preservesPitch=true; }catch(e){}
+  if(btn){ btn.classList.add("lg-playing"); a.onended=a.onpause=()=>btn.classList.remove("lg-playing"); }
+  a.play().catch(()=>{ try{ const u=new SpeechSynthesisUtterance(LANG_T[code][id][0]); u.lang=langBy(code).tts; u.rate=slow?0.6:0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){} if(btn) btn.classList.remove("lg-playing"); });
+}
+async function langSaveOffline(code){
+  const urls=Object.values(LANG_AUDIO[code]).map(f=>`audio/lang/${code}/${f}`);
+  try{
+    const c=await caches.open("naripath-voice"); let done=0;
+    for(const u of urls){ if(!(await c.match(u))){ const r=await fetch(u); if(r.ok) await c.put(u,r); } done++; }
+    S.langOff[code]=true; store.set("langOff",S.langOff); render();
+    toast(tx("Saved. This language now works without internet.","রাখা হয়েছে। এই ভাষা এখন ইন্টারনেট ছাড়াই চলবে।"));
+  }catch(e){ toast(tx("Couldn't save now. Connect to the internet and try again.","এখন রাখা গেল না। ইন্টারনেটে যুক্ত হয়ে আবার চেষ্টা করুন।")); }
+}
+
+/* ---- Pages ---- */
+function langCard(l){
+  const n=langCount(l.code), pct=Math.round(n/LANG_UNITS.length*100);
+  return `<a class="lg-card" href="#lang-${l.code}" style="--gc:${l.c}">
+    <span class="lg-native" lang="${l.code}" dir="${l.dir}" data-noread>${l.native}</span>
+    <span class="lg-body"><b>${L(l.name)}</b><span class="small">${L(l.where)}</span>
+      <span class="lg-bar" role="img" aria-label="${tx(`${n} of ${LANG_UNITS.length} units done`,`${num(LANG_UNITS.length)}টির মধ্যে ${num(n)}টি পাঠ শেষ`)}"><i style="width:${pct}%"></i></span></span>${icon("chev","chev")}</a>`;
+}
+function viewLangHub(){
+  EZ.say=[];
+  return `${backLink("#migrate",tx("Work abroad","বিদেশে কাজ"))}
+  ${ezHero("talk","#0b8a6a",K("Learn a language","ভাষা শিখুন"),K("The words you need first abroad: at work, for health, for your pay and to stay safe. Listen, repeat, practise. No teacher needed.","বিদেশে প্রথমেই যে কথাগুলো দরকার: কাজে, অসুখে, বেতনের জন্য আর নিরাপদ থাকতে। শুনুন, বলুন, অনুশীলন করুন। শিক্ষক লাগবে না।"))}
+  <div class="lg-cards">${LANGS.map(langCard).join("")}</div>
+  <section class="section"><h2 class="ez-h2">${tx("How to learn","যেভাবে শিখবেন")}</h2>${ezCards(LANG_HOW,"#0b8a6a",true)}</section>
+  <section class="section"><h2 class="ez-h2">${tx("Going further","আরও শিখতে চাইলে")}</h2>${ezCards(LANG_MORE,"#5056e6")}</section>
+  ${srcList(["lg_bmet","lg_ilo"])}`;
+}
+const LANG_HOW=[
+  {p:"speaker",t:K("Listen first","আগে শুনুন"),b:K("Tap a phrase to hear it. Tap Slow to hear it slowly.","বাক্যে চাপ দিয়ে শুনুন। ধীরে চাপলে আস্তে শুনবেন।")},
+  {p:"talk",t:K("Say it out loud","জোরে বলুন"),b:K("Repeat each phrase 3 times. The Bangla letters help you remember the sound.","প্রতিটি বাক্য ৩ বার বলুন। বাংলা অক্ষরে লেখা উচ্চারণ মনে রাখতে সাহায্য করে।")},
+  {p:"check",t:K("Practise","অনুশীলন করুন"),b:K("Each unit ends with 5 quick questions. Get 4 right to finish the unit.","প্রতিটি পাঠের শেষে ৫টি ছোট প্রশ্ন। ৪টি ঠিক হলে পাঠ শেষ।")},
+  {p:"clock",t:K("A little every day","প্রতিদিন একটু"),b:K("Ten minutes a day is better than one long day a week.","সপ্তাহে একদিন অনেকক্ষণের চেয়ে প্রতিদিন দশ মিনিট ভালো।")}
+];
+const LANG_MORE=[
+  {p:"cert",t:K("Government language courses","সরকারি ভাষা কোর্স"),b:K("Many BMET Technical Training Centres teach Japanese and Korean. Ask at the TTC in your district, or call Probash Bondhu.","বিএমইটির অনেক কারিগরি প্রশিক্ষণ কেন্দ্রে (টিটিসি) জাপানি ও কোরিয়ান শেখানো হয়। আপনার জেলার টিটিসিতে খোঁজ নিন, বা প্রবাস বন্ধুতে কল করুন।"),call:["16135",K("Probash Bondhu","প্রবাস বন্ধু")]},
+  {p:"stop",t:K("A course is not a visa","কোর্স মানেই ভিসা নয়"),b:K("Never pay a broker for a \"language plus job\" package. Check every job offer with BMET first.","\"ভাষা কোর্স আর চাকরি\" প্যাকেজের জন্য দালালকে কখনো টাকা দেবেন না। প্রতিটি চাকরির প্রস্তাব আগে বিএমইটিতে যাচাই করুন।"),link:["#migrate",K("Safe migration guide","নিরাপদ অভিবাসন নির্দেশিকা")]}
+];
+function viewLangCourse(code){
+  const l=langBy(code); if(!l) return viewLangHub();
+  EZ.say=[]; const n=langCount(code);
+  return `${backLink("#lang",tx("All languages","সব ভাষা"))}
+  <section class="ez-hero lg-hero" style="--gc:${l.c}"><span class="lg-native big" lang="${code}" dir="${l.dir}" data-noread>${l.native}</span><div><h1>${L(l.name)}</h1><p>${L(l.note)}</p></div></section>
+  <p class="small muted">${tx(`${n} of ${LANG_UNITS.length} units done`,`${num(LANG_UNITS.length)}টির মধ্যে ${num(n)}টি পাঠ শেষ`)}</p>
+  <ol class="lg-units">${LANG_UNITS.map((u,i)=>{ const best=(S.langProg[code]||{})[u.id]||0, done=best>=80;
+    return `<li><a class="lg-unit ${done?"done":""}" href="#lang-${code}-${i+1}" style="--gc:${l.c}">
+      <span class="lg-num" aria-hidden="true">${done?"✓":num(i+1)}</span>${pic(u.p,l.c)}
+      <span><b>${tx(u.en,u.bn)}</b><span class="small muted">${tx(`${u.items.length} phrases`,`${num(u.items.length)}টি বাক্য`)}${best?` · ${tx("best","সেরা")} ${num(best)}%`:""}</span></span>${icon("chev","chev")}</a></li>`; }).join("")}</ol>
+  <section class="section card lg-off">${S.langOff[code]
+    ?`<p>✓ ${tx(`${L(l.name)} is saved on this phone. Lessons and voices work without internet.`,`${L(l.name)} এই ফোনে রাখা আছে। পাঠ ও কণ্ঠ ইন্টারনেট ছাড়াই চলবে।`)}</p>`
+    :`<p class="small">${tx("Save all the voices of this language (about 300 KB) so lessons work without internet.","এই ভাষার সব কণ্ঠ রেখে দিন (প্রায় ৩০০ কেবি), যাতে ইন্টারনেট ছাড়াও পাঠ চলে।")}</p><button type="button" class="btn primary" data-langoff="${code}">${icon("phone")} ${tx("Save for offline","অফলাইনের জন্য রাখুন")}</button>`}</section>`;
+}
+function phraseCard(code,it){
+  const l=langBy(code), t=LANG_T[code][it[0]];
+  return `<li class="lg-ph" style="--gc:${l.c}">
+    <div data-noread><div class="lg-tx" lang="${code}" dir="${l.dir}">${esc(t[0])}</div>
+    <div class="lg-pr">${esc(t[1])}</div>
+    ${t[2]?`<div class="lg-ro small muted" lang="${code}-Latn">${esc(t[2])}</div>`:""}</div>
+    <div class="lg-mean">${esc(S.lang==="bn"?it[2]:it[1])}</div>
+    <div class="lg-act"><button type="button" class="ez-say" data-lgplay="${code}:${it[0]}" aria-label="${tx("Listen","শুনুন")}: ${esc(S.lang==="bn"?it[2]:it[1])}">${icon("speaker")}<span>${tx("Listen","শুনুন")}</span></button>
+      <button type="button" class="ez-say" data-lgplay="${code}:${it[0]}:slow" aria-label="${tx("Listen slowly","ধীরে শুনুন")}: ${esc(S.lang==="bn"?it[2]:it[1])}">${icon("speaker")}<span>${tx("Slow","ধীরে")}</span></button></div></li>`;
+}
+function viewLangUnit(code,ui){
+  const l=langBy(code), u=LANG_UNITS[ui-1]; if(!l||!u) return viewLangCourse(code);
+  EZ.say=[]; const q=S.lq&&S.lq.code===code&&S.lq.u===ui?S.lq:null;
+  return `${backLink("#lang-"+code,L(l.name))}
+  <section class="section"><p class="small muted">${L(l.name)} · ${tx(`Unit ${ui} of ${LANG_UNITS.length}`,`পাঠ ${num(ui)} / ${num(LANG_UNITS.length)}`)}</p><h1>${tx(u.en,u.bn)}</h1></section>
+  ${q?langQuiz(code,ui,q):`
+  <ul class="lg-list">${u.items.map(it=>phraseCard(code,it)).join("")}</ul>
+  <button type="button" class="ez-all lg-start" data-lgquiz="${code}:${ui}">${icon("check")}<span>${tx("Practise: 5 questions","অনুশীলন: ৫টি প্রশ্ন")}</span></button>`}
+  ${ui<LANG_UNITS.length&&!q?`<a class="continue" href="#lang-${code}-${ui+1}"><span class="small muted">${tx("Next unit","পরের পাঠ")}</span><b>${tx(LANG_UNITS[ui].en,LANG_UNITS[ui].bn)}</b></a>`:""}`;
+}
+
+/* ---- Practice: listen and pick the meaning, or read the meaning and pick the phrase ---- */
+const shuffle=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function langQuizStart(code,ui){
+  const u=LANG_UNITS[ui-1], pool=u.items.map(i=>i[0]), all=LANG_UNITS.flatMap(x=>x.items.map(i=>i[0]));
+  const qs=shuffle(pool).slice(0,5).map((id,k)=>{ const others=shuffle(pool.filter(x=>x!==id)).slice(0,2); while(others.length<2){ const r=all[Math.floor(Math.random()*all.length)]; if(r!==id&&!others.includes(r)) others.push(r); }
+    return {id,kind:k%2?"read":"listen",opts:shuffle([id,...others])}; });
+  S.lq={code,u:ui,qs,i:0,score:0,picked:null};
+}
+function langQuiz(code,ui,q){
+  const l=langBy(code);
+  if(q.i>=q.qs.length){
+    const pct=Math.round(q.score/q.qs.length*100), pass=pct>=80;
+    return `<section class="section card lg-result ${pass?"pass":""}" aria-live="polite">${pic(pass?"check":"talk",pass?"#0b8a6a":l.c)}
+      <h2 tabindex="-1" id="lg-res">${pass?tx("Unit done!","পাঠ শেষ!"):tx("Good try!","ভালো চেষ্টা!")}</h2>
+      <p>${tx(`You got ${q.score} of ${q.qs.length} right.`,`${num(q.qs.length)}টির মধ্যে ${num(q.score)}টি ঠিক হয়েছে।`)} ${pass?"":tx("Listen to the phrases once more, then try again.","বাক্যগুলো আরেকবার শুনুন, তারপর আবার চেষ্টা করুন।")}</p>
+      <div class="lg-act"><button type="button" class="btn ghost" data-lgquiz="${code}:${ui}">${tx("Practise again","আবার অনুশীলন")}</button>
+      <button type="button" class="btn ghost" data-lgback="1">${tx("See the phrases","বাক্যগুলো দেখুন")}</button>
+      ${ui<LANG_UNITS.length?`<a class="btn primary" href="#lang-${code}-${ui+1}">${tx("Next unit","পরের পাঠ")} →</a>`:`<a class="btn primary" href="#lang-${code}">${tx("All units","সব পাঠ")}</a>`}</div></section>`;
+  }
+  const cur=q.qs[q.i], picked=q.picked, ok=picked===cur.id, t=LANG_T[code][cur.id];
+  const prompt=cur.kind==="listen"
+    ?`<p class="lg-qp">${tx("Listen. What does it mean?","শুনুন। এর মানে কী?")}</p><button type="button" class="lg-bigplay" data-lgplay="${code}:${cur.id}" aria-label="${tx("Play the phrase","বাক্যটি শুনুন")}">${icon("speaker")}</button>`
+    :`<p class="lg-qp">${tx(`How do you say this in ${L(l.name)}?`,`${L(l.name)}তে এটি কীভাবে বলবেন?`)}</p><p class="lg-qmean">${esc(itemBn(cur.id))}</p>`;
+  return `<section class="section card lg-quiz" style="--gc:${l.c}" aria-labelledby="lg-qh">
+    <p class="small muted" id="lg-qh">${tx(`Question ${q.i+1} of ${q.qs.length}`,`প্রশ্ন ${num(q.i+1)} / ${num(q.qs.length)}`)}</p>
+    ${prompt}
+    <div class="lg-opts" role="group" aria-label="${tx("Choices","উত্তরগুলো")}">${cur.opts.map(o=>{ const st=picked?(o===cur.id?"right":(o===picked?"wrong":"")):"";
+      const lab=cur.kind==="listen"?esc(itemBn(o)):`<span lang="${code}" dir="${l.dir}" data-noread>${esc(LANG_T[code][o][0])}</span><small data-noread>${esc(LANG_T[code][o][1])}</small>`;
+      return `<button type="button" class="lg-opt ${st}" data-lgans="${o}" ${picked?"disabled":""} aria-pressed="${picked===o}">${lab}${st==="right"?" ✓":st==="wrong"?" ✗":""}</button>`; }).join("")}</div>
+    ${picked?`<div class="lg-fb ${ok?"ok":"no"}" role="status">${ok?tx("Correct!","ঠিক!"):tx("Not quite. The answer is:","হয়নি। সঠিক উত্তর:")} <bdi data-noread><b lang="${code}" dir="${l.dir}">${esc(t[0])}</b> (${esc(t[1])})</bdi> = ${esc(itemBn(cur.id))}</div>
+      <button type="button" class="btn primary lg-next" data-lgnext="1">${q.i+1<q.qs.length?tx("Next question","পরের প্রশ্ন"):tx("See my score","ফলাফল দেখুন")} →</button>`:""}
+  </section>`;
+}
+document.addEventListener("click",e=>{
+  const p=e.target.closest("[data-lgplay]"); if(p){ const [c,id,slow]=p.dataset.lgplay.split(":"); langPlay(c,id,!!slow,p); return; }
+  const off=e.target.closest("[data-langoff]"); if(off){ off.disabled=true; langSaveOffline(off.dataset.langoff); return; }
+  const qz=e.target.closest("[data-lgquiz]"); if(qz){ const [c,u]=qz.dataset.lgquiz.split(":"); langQuizStart(c,+u); render(); window.scrollTo(0,0); const cur=S.lq.qs[0]; if(cur.kind==="listen") setTimeout(()=>langPlay(c,cur.id,false,document.querySelector(".lg-bigplay")),300); const h=document.getElementById("lg-qh"); if(h) h.focus(); return; }
+  const an=e.target.closest("[data-lgans]"); if(an&&S.lq&&!S.lq.picked){ const q=S.lq, cur=q.qs[q.i]; q.picked=an.dataset.lgans; if(q.picked===cur.id){ q.score++; } render();
+    const r=document.querySelector(".lg-opt.right"); if(q.picked===cur.id&&r) celebrate(r); else if(r) langPlay(q.code,cur.id,false); const nx=document.querySelector("[data-lgnext]"); if(nx) nx.focus(); return; }
+  const nx=e.target.closest("[data-lgnext]"); if(nx&&S.lq){ const q=S.lq; q.i++; q.picked=null;
+    if(q.i>=q.qs.length){ const pct=Math.round(q.score/q.qs.length*100), u=LANG_UNITS[q.u-1].id; S.langProg[q.code]=S.langProg[q.code]||{}; if(pct>(S.langProg[q.code][u]||0)){ S.langProg[q.code][u]=pct; store.set("langProg",S.langProg); } }
+    render(); if(q.i<q.qs.length){ const cur=q.qs[q.i]; if(cur.kind==="listen") setTimeout(()=>langPlay(q.code,cur.id,false,document.querySelector(".lg-bigplay")),250); const h=document.getElementById("lg-qh"); if(h) h.focus(); } else { const r=document.getElementById("lg-res"); if(r){ r.focus(); if(q.score/q.qs.length>=0.8) celebrate(r); } } return; }
+  if(e.target.closest("[data-lgback]")){ S.lq=null; render(); window.scrollTo(0,0); return; }
+});
+window.addEventListener("hashchange",()=>{ if(!route().startsWith("lang")) S.lq=null; if(langAudio){ langAudio.pause(); langAudio=null; } });
+function viewLang(r){
+  const m=r.match(/^lang-([a-z]{2})(?:-(\d+))?$/);
+  if(!m) return viewLangHub();
+  if(S.lq&&(S.lq.code!==m[1]||S.lq.u!==+m[2])) S.lq=null;
+  return m[2]?viewLangUnit(m[1],+m[2]):viewLangCourse(m[1]);
+}
+function langBanner(){
+  return `<a class="ps-banner ez-banner" href="#lang" style="--gc:#0b8a6a">${pic("talk","#0b8a6a")}<span><b>${tx("Learn a language","ভাষা শিখুন")}</b><span>${tx("Arabic, Japanese, English, Chinese, French: phrases for work, health, pay and safety","আরবি, জাপানি, ইংরেজি, চীনা, ফরাসি: কাজ, স্বাস্থ্য, বেতন ও নিরাপত্তার কথা")}</span></span>${icon("chev","chev")}</a>`;
 }
 
 /* ---------- Map ---------- */
@@ -6490,6 +6719,7 @@ function render(){
   else if(r==="words") html=viewWords();
   else if(r==="health") html=viewHealth();
   else if(r==="study") html=viewStudy();
+  else if(r==="lang"||r.startsWith("lang-")) html=viewLang(r);
   else if(r==="sick") html=viewSick();
   else if(r==="dengue") html=viewDengue();
   else if(r==="measles") html=viewMeasles();
@@ -6536,7 +6766,7 @@ document.addEventListener("click",e=>{
     location.hash="path";setTimeout(()=>{const a=document.getElementById("path-"+id);if(a)a.scrollIntoView({block:"start"});},30);return;}
   if(el.dataset.rmpath){delete S.paths[el.dataset.rmpath];persist();render();return;}
   if(el.id==="clear-btn"){ if(!S.clearArmed){S.clearArmed=true;render();return;}
-    S.cls=0;S.booksSaved=[];S.saved=[];S.paths={};S.plans={};S.reminders=[];S.apps=[];S.mig={before:[],abroad:[],home:[]};S.dis={before:[],during:[],after:[]};S.ps={done:[],card:0,check:null};S.pss=[];S.pcal={days:[],pin:null};S.pcalOpen=false;S.a11y=Object.assign({},A11Y_DEFAULT);applyA11y();S.reports=[];S.hide=false;S.revealed=false;S.clearArmed=false;store.clear();store.set("saved",[]);store.set("paths",{});S.flash=t("cleared");render();return;}
+    S.cls=0;S.booksSaved=[];S.langProg={};S.langOff={};S.saved=[];S.paths={};S.plans={};S.reminders=[];S.apps=[];S.mig={before:[],abroad:[],home:[]};S.dis={before:[],during:[],after:[]};S.ps={done:[],card:0,check:null};S.pss=[];S.pcal={days:[],pin:null};S.pcalOpen=false;S.a11y=Object.assign({},A11Y_DEFAULT);applyA11y();S.reports=[];S.hide=false;S.revealed=false;S.clearArmed=false;store.clear();store.set("saved",[]);store.set("paths",{});S.flash=t("cleared");render();return;}
   if(el.id==="nav-go"){S.nav.district=document.getElementById("nav-district").value;S.nav.freeFirst=document.getElementById("nav-free").checked;S.nav.done=true;render();window.scrollTo(0,0);return;}
   if(el.id==="nav-restart"){location.hash="home";return;}
 });
