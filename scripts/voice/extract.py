@@ -14,7 +14,7 @@ async def main():
         gds=await pg.evaluate("GUIDES.map(g=>'g-'+g.id)")
         les=await pg.evaluate("PS_LESSONS.map(l=>'period-'+l.id)")
         routes=["home","explore","learn","path","settings","about","gaps","navigator","check","allowances","apps","migrate","mother","disaster","map","district",
-                "period","period-check","period-group","period-cal","daily","online","money","scam","wages","calm","iron","digital","ask","bolo","people","words","health","sick","dengue","measles","study","lang","lang-ar"]+[f"lang-ar-{i}" for i in range(1,8)]+les+gds+res
+                "period","period-check","period-group","period-cal","daily","online","money","scam","wages","calm","iron","digital","ask","bolo","people","words","health","sick","dengue","measles","study","lang","lang-ar"]+[f"lang-ar-{i}" for i in range(1,8)]+["tutor","tutor-math","tutor-eng","tutor-sci","tutor-ban","tutor-bgs"]+les+gds+res
         out=[]
         async def grab(name):
             ch=await pg.evaluate("speechChunks(readableText(document.getElementById('view')))")
@@ -43,6 +43,8 @@ async def main():
             if r=="disaster":
                 for k in ["during","after"]:
                     await pg.click(f"[data-distab='{k}']"); await pg.wait_for_timeout(80); await grab(r)
+            if r.startswith("tutor"):  # tutor pages for a middle class
+                await pg.evaluate("(()=>{S.cls=6; render();})()"); await pg.wait_for_timeout(40); await grab(r)
             if r=="study":  # every class's book list, optional subjects open
                 for c in range(1,10):
                     await pg.evaluate(f"(()=>{{S.cls={c}; render(); document.querySelectorAll('.bk-more').forEach(d=>d.open=true);}})()"); await pg.wait_for_timeout(40); await grab(r)
@@ -75,6 +77,7 @@ async def main():
           o.push(...speechChunks('আমি নারীপথের কণ্ঠ। আমি আপনাকে প্রতিটি পাতা পড়ে শোনাতে পারি।'),'শ্বাস নিন','শ্বাস ছাড়ুন','খুব ভালো।');
           return o; }""")
         out.append(["_extra",extra])
+        out.append(["tutor-bank",await pg.evaluate("[...SCI_BANK,...BAN_BANK,...BGS_BANK].flatMap(b=>speechChunks(raw(b.q)))")])
         months=await pg.evaluate("[...Array(12)].map((_,m)=>new Date(2026,m,18).toLocaleDateString('bn-BD',{day:'numeric',month:'short',year:'numeric'}))")
         keys=await pg.evaluate("(arr)=>Object.fromEntries(arr.map(c=>[c,nvKey(c)]))",list(set(c for _,ch in out for c in ch)))
         json.dump({"pages":out,"keys":keys,"months":months},open(os.environ.get("NV_CHUNKS","chunks.json"),"w"),ensure_ascii=False)

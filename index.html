@@ -1414,6 +1414,17 @@ html[data-motion="reduce"] .bars i{animation:none;height:70%}
 .lg-start{margin-top:4px}
 @media (min-width:640px){ .lg-list{grid-template-columns:1fr 1fr} .lg-cards{grid-template-columns:1fr 1fr} }
 :root[data-theme="dark"] .lg-native,:root[data-theme="dark"] .lg-tx,:root[data-theme="dark"] .lg-num{color:color-mix(in srgb,var(--gc) 45%,#fff)}
+/* ---------- Tutor ---------- */
+.tt-off{opacity:.55}
+.tt-top{display:flex;justify-content:space-between;align-items:center}
+.tt-score{font-weight:800;color:var(--ok)}
+.tt-bar{height:6px;border-radius:6px;background:color-mix(in srgb,var(--gc) 14%,var(--line));overflow:hidden}
+.tt-bar i{display:block;height:100%;background:var(--gc)}
+.tt-q{font-size:1.35rem;font-weight:800;line-height:1.5;margin:4px 0}
+.tt-hint{margin:0;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,#f5b301 16%,var(--surface))}
+.tt-hintbtn{justify-self:start}
+.tt-steps{margin:8px 0 0;padding-left:22px;line-height:1.7}
+.tutor-banner{margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -2363,7 +2374,7 @@ const A11Y_DEFAULT={qx:"on",gloss:"on",text:"normal",contrast:"normal",simple:"o
 const store = {
   get(k,d){try{const v=localStorage.getItem("naripath:"+k);return v?JSON.parse(v):d}catch(e){return d}},
   set(k,v){try{localStorage.setItem("naripath:"+k,JSON.stringify(v))}catch(e){}},
-  clear(){try{["lang","saved","paths","plans","reminders","a11y","reports","hide","apps","mig","dis","ps","pss","pcal","voiceSaved","cls","booksSaved","langProg","langOff",/* legacy keys from the removed safety demo: */"circle","lastTest"].forEach(k=>localStorage.removeItem("naripath:"+k))}catch(e){}}
+  clear(){try{["lang","saved","paths","plans","reminders","a11y","reports","hide","apps","mig","dis","ps","pss","pcal","voiceSaved","cls","booksSaved","langProg","langOff","tutorProg",/* legacy keys from the removed safety demo: */"circle","lastTest"].forEach(k=>localStorage.removeItem("naripath:"+k))}catch(e){}}
 };
 const S = {
   lang: store.get("lang","bn"),
@@ -2993,6 +3004,7 @@ function viewLearn(){
     ${periodBanner()}
     <a class="ps-banner ez-banner" href="#daily" style="--gc:#5056e6">${pic("hands","#5056e6")}<span><b>${tx("Everyday help","প্রতিদিনের সাহায্য")}</b><span>${tx("Online safety, money, wages, feeling better, food and more","অনলাইন নিরাপত্তা, টাকা, মজুরি, মন ভালো রাখা, খাবার ও আরও")}</span></span>${icon("chev","chev")}</a>
     ${studyBanner()}
+    ${tutorCard()}
     <a class="ps-banner ez-banner" href="#words" style="--gc:#5a3fd1">${pic("ask","#5a3fd1")}<span><b>${tx("Hard words, explained","কঠিন শব্দের সহজ মানে")}</b><span>${tx("Legal aid, denmohor, affidavit and more, in plain words","আইনি সহায়তা, দেনমোহর, হলফনামা ও আরও শব্দ, সহজ ভাষায়")}</span></span>${icon("chev","chev")}</a>
     <h2>${t("docsTitle")}</h2><p class="small muted">${t("docsSub")}</p>
     <div class="list">${GUIDES.filter(g=>g.kind==="doc").map(g=>`<a class="res guide-card" href="#g-${g.id}" ${pc(g.p)}>
@@ -5522,13 +5534,13 @@ const BOLO=[
  {id:"study",p:"book",c:"#5056e6",
   t:K("Continuing education","পড়াশোনা চালিয়ে যাওয়া"),
   sure:K("Scholarships and stipends exist for girls and women at many levels.","মেয়ে ও নারীদের জন্য বিভিন্ন পর্যায়ে বৃত্তি ও উপবৃত্তি আছে।"),
-  kw:["পড়াশোনা:4","লেখাপড়া:4","পাঠ্যবই:5","পাঠ্য বই:5","বই পড়তে:3","বইয়ের পিডিএফ:5","এনসিটিবি:5","পড়তে চাই:4","বৃত্তি:4","উপবৃত্তি:4","স্কলারশিপ:4","ভর্তি:3","কলেজ:2","বিশ্ববিদ্যালয়:3","পরীক্ষা:1","স্কুল:1","study:4","studies:3","textbook:5","textbooks:5","nctb:5","book pdf:5","boi:2","boi pdf:5","scholarship:4","stipend:4","admission:3","college:2","university:3","school:1","porashona:4","lekhapora:4","britti:4","vorti:3"],
+  kw:["পড়াশোনা:4","লেখাপড়া:4","পাঠ্যবই:5","পাঠ্য বই:5","অংক:3","গণিত:3","টিউটর:5","প্রাইভেট:3","অনুশীলন:2","বই পড়তে:3","বইয়ের পিডিএফ:5","এনসিটিবি:5","পড়তে চাই:4","বৃত্তি:4","উপবৃত্তি:4","স্কলারশিপ:4","ভর্তি:3","কলেজ:2","বিশ্ববিদ্যালয়:3","পরীক্ষা:1","স্কুল:1","study:4","studies:3","textbook:5","textbooks:5","tutor:5","maths:3","math:3","homework:4","practice:2","nctb:5","book pdf:5","boi:2","boi pdf:5","scholarship:4","stipend:4","admission:3","college:2","university:3","school:1","porashona:4","lekhapora:4","britti:4","vorti:3"],
   calls:[],
   steps:[
    {p:"list",t:K("Shortlist 2 or 3 options","২–৩টি সুযোগ বেছে নিন"),b:K("Match your level and check each deadline on the original notice.","আপনার পর্যায়ের সাথে মেলান, প্রতিটির শেষ তারিখ মূল নোটিশে দেখুন।")},
    {p:"idcard",t:K("Gather documents early","আগেভাগে কাগজপত্র গুছিয়ে নিন"),b:K("Certificates, marksheets, birth certificate or NID, photos.","সনদ, মার্কশিট, জন্মনিবন্ধন বা এনআইডি, ছবি।")},
    {p:"payslip",t:K("Track your application","আবেদন ট্র্যাক করুন"),b:K("NariPath can remind you to follow up.","নারীপথ আপনাকে ফলো-আপের কথা মনে করিয়ে দেবে।")}],
-  tools:[["#study","book",K("Free textbooks, class 1 to 10","বিনামূল্যে পাঠ্যবই, ১ম থেকে ১০ম শ্রেণি")],["sit:edu","list",K("Step-by-step plan for study","পড়াশোনার ধাপে ধাপে পরিকল্পনা")],["#apps","payslip",K("My applications","আমার আবেদন")]],
+  tools:[["#study","book",K("Free textbooks, class 1 to 10","বিনামূল্যে পাঠ্যবই, ১ম থেকে ১০ম শ্রেণি")],["#tutor","ask",K("Tutor: practise every subject","শিক্ষক: প্রতিটি বিষয়ে অনুশীলন")],["sit:edu","list",K("Step-by-step plan for study","পড়াশোনার ধাপে ধাপে পরিকল্পনা")],["#apps","payslip",K("My applications","আমার আবেদন")]],
   res:["ugc1"],off:[]},
 
  {id:"abroad",p:"plane",c:"#08736f",
@@ -6325,6 +6337,7 @@ function viewStudy(){
   const list=cls?NCTB_BOOKS[cls]||[]:[];
   return `${backLink("#learn",t("learnTitle"))}
   ${ezHero("book",c,K("Study","পড়াশোনা"),K("Every NCTB textbook from class 1 to 10, free. Save a book to your phone once and read it without internet.","১ম থেকে ১০ম শ্রেণির এনসিটিবির সব পাঠ্যবই, বিনামূল্যে। একবার ফোনে রেখে দিন, তারপর ইন্টারনেট ছাড়াই পড়ুন।"))}
+  ${tutorCard()}
   <section class="section" aria-labelledby="cls-h"><h2 class="ez-h2" id="cls-h">${tx("Choose your class","আপনার শ্রেণি বেছে নিন")}</h2>
     <div class="cls-row" role="group" aria-labelledby="cls-h">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" class="cls-btn" data-cls="${n}" aria-pressed="${n===cls}">${n===9?num(9)+"–"+num(10):num(n)}</button>`).join("")}</div></section>
   ${cls?`<section class="section" aria-labelledby="bk-h"><div class="section-head"><h2 class="ez-h2" id="bk-h">${clsName(cls)}: ${tx(`${list.length} books`,`${num(list.length)}টি বই`)}</h2></div>
@@ -6522,6 +6535,405 @@ function langBanner(){
   return `<a class="ps-banner ez-banner" href="#lang" style="--gc:#0b8a6a">${pic("talk","#0b8a6a")}<span><b>${tx("Learn a language","ভাষা শিখুন")}</b><span>${tx("Arabic, Japanese, English, Chinese, French: phrases for work, health, pay and safety","আরবি, জাপানি, ইংরেজি, চীনা, ফরাসি: কাজ, স্বাস্থ্য, বেতন ও নিরাপত্তার কথা")}</span></span>${icon("chev","chev")}</a>`;
 }
 
+/* ---- শিক্ষক · Maths practice: questions are generated, answers and working are computed ---- */
+const RI=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const PICK=a=>a[Math.floor(Math.random()*a.length)];
+const GCD=(a,b)=>{ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; };
+const LCM=(a,b)=>a/GCD(a,b)*b;
+const FR=(n,d)=>{ const g=GCD(n,d); n/=g; d/=g; return d===1?String(n):`${n}/${d}`; };
+/* Build 4 different choices: the answer plus likely mistakes, topped up with nearby values. */
+function choices(ans,wrong,near){
+  const out=[String(ans)];
+  for(const w of wrong){ const s=String(w); if(!out.includes(s)&&s!=="NaN"&&s!=="") out.push(s); if(out.length===4) break; }
+  let k=1; while(out.length<4&&k<60){ const c=near?near(k):String(Number(ans)+(k%2?k:-k)); if(!out.includes(String(c))&&!(Number(c)<0&&Number(ans)>=0)) out.push(String(c)); k++; }
+  return shuffle(out);
+}
+/* tdig(): a math line in the reader's digits. Q(en,bn) builds a bilingual line. */
+const tdig=s=>S.lang==="bn"?bnNum(String(s)):String(s);
+const Q=(en,bn)=>K(en,bn);
+const PL=v=>v>0?K(`${v}% profit`,`${v}% লাভ`)[S.lang]:K(`${-v}% loss`,`${-v}% ক্ষতি`)[S.lang];
+const MATH_TOPICS=[
+ {id:"add20",min:1,max:2,t:K("Adding up to 20","২০ পর্যন্ত যোগ"),gen(){ const a=RI(1,9),b=RI(1,10); return {q:Q(`${a} + ${b} = ?`,`${a} + ${b} = ?`),a:a+b,opts:choices(a+b,[a+b+1,a+b-1,a+b+2]),
+   hint:Q(`Start at ${a} and count on ${b}.`,`${a} থেকে শুরু করে আরও ${b} গুনুন।`),steps:[Q(`Start at ${a}. Count on ${b}: ${a+b}.`,`${a} থেকে শুরু করুন। আরও ${b} গুনুন: ${a+b}।`)]}; }},
+ {id:"sub20",min:1,max:2,t:K("Taking away within 20","২০-এর মধ্যে বিয়োগ"),gen(){ const a=RI(6,20),b=RI(1,a-1); return {q:Q(`${a} − ${b} = ?`,`${a} − ${b} = ?`),a:a-b,opts:choices(a-b,[a+b,a-b+1,a-b-1]),
+   hint:Q(`Start at ${a} and count back ${b}.`,`${a} থেকে ${b} পিছনে গুনুন।`),steps:[Q(`Start at ${a}. Count back ${b}: ${a-b}.`,`${a} থেকে শুরু করে ${b} পিছনে গুনুন: ${a-b}।`),Q(`Check: ${a-b} + ${b} = ${a}.`,`যাচাই: ${a-b} + ${b} = ${a}।`)]}; }},
+ {id:"biggest",min:1,max:3,t:K("Which number is biggest?","কোন সংখ্যাটি সবচেয়ে বড়?"),gen(){ const top=RI(20,99); const nums=new Set([top]); while(nums.size<4){ const x=RI(10,top-1); nums.add(x); } const arr=shuffle([...nums]);
+   return {q:Q(`Which is the biggest: ${arr.join(", ")}?`,`কোনটি সবচেয়ে বড়: ${arr.join(", ")}?`),a:top,opts:arr.map(String),
+   hint:Q("Compare the tens digit first.","আগে দশকের অঙ্ক তুলনা করুন।"),steps:[Q(`Compare tens first, then ones. ${top} is the biggest.`,`আগে দশক, তারপর একক তুলনা করুন। ${top} সবচেয়ে বড়।`)]}; }},
+ {id:"add100",min:2,max:3,t:K("Adding with carrying","হাতে রেখে যোগ"),gen(){ let a,b; do{ a=RI(15,79); b=RI(12,99-a); }while((a%10)+(b%10)<10); const u=(a%10)+(b%10), t=Math.floor(a/10)+Math.floor(b/10)+1;
+   return {q:Q(`${a} + ${b} = ?`,`${a} + ${b} = ?`),a:a+b,opts:choices(a+b,[a+b-10,a+b+10,a+b-1]),
+   hint:Q("Add the ones first. If you get 10 or more, carry 1 to the tens.","আগে একক যোগ করুন। ১০ বা বেশি হলে দশকে ১ হাতে রাখুন।"),
+   steps:[Q(`Ones: ${a%10} + ${b%10} = ${u}. Write ${u%10}, carry 1.`,`একক: ${a%10} + ${b%10} = ${u}। ${u%10} লিখুন, ১ হাতে রাখুন।`),Q(`Tens: ${Math.floor(a/10)} + ${Math.floor(b/10)} + 1 = ${t}.`,`দশক: ${Math.floor(a/10)} + ${Math.floor(b/10)} + ১ = ${t}।`),Q(`Answer: ${a+b}.`,`উত্তর: ${a+b}।`)]}; }},
+ {id:"sub100",min:2,max:3,t:K("Taking away with borrowing","হাতে নিয়ে বিয়োগ"),gen(){ let a,b; do{ a=RI(30,99); b=RI(11,a-5); }while((a%10)>=(b%10)); const r=a-b;
+   return {q:Q(`${a} − ${b} = ?`,`${a} − ${b} = ?`),a:r,opts:choices(r,[r+10,r-10,Math.abs((a%10)-(b%10))+10*(Math.floor(a/10)-Math.floor(b/10))]),
+   hint:Q("If the top ones digit is smaller, borrow 1 ten.","উপরের এককের অঙ্ক ছোট হলে দশক থেকে ১ ধার নিন।"),
+   steps:[Q(`Ones: ${a%10} is smaller than ${b%10}, so borrow 1 ten: ${a%10+10} − ${b%10} = ${a%10+10-b%10}.`,`একক: ${a%10} ছোট ${b%10}-এর চেয়ে, তাই ১ দশক ধার: ${a%10+10} − ${b%10} = ${a%10+10-b%10}।`),Q(`Tens: ${Math.floor(a/10)-1} − ${Math.floor(b/10)} = ${Math.floor(a/10)-1-Math.floor(b/10)}.`,`দশক: ${Math.floor(a/10)-1} − ${Math.floor(b/10)} = ${Math.floor(a/10)-1-Math.floor(b/10)}।`),Q(`Answer: ${r}.`,`উত্তর: ${r}।`)]}; }},
+ {id:"tables",min:2,max:4,t:K("Multiplication tables","নামতা (গুণ)"),gen(){ const a=RI(2,10),b=RI(2,10); return {q:Q(`${a} × ${b} = ?`,`${a} × ${b} = ?`),a:a*b,opts:choices(a*b,[a*(b+1),a*(b-1),a+b]),
+   hint:Q(`${a} × ${b} means ${b} groups of ${a}.`,`${a} × ${b} মানে ${a} করে ${b}টি দল।`),steps:[Q(`${Array(b).fill(a).join(" + ")} = ${a*b}.`,`${Array(b).fill(a).join(" + ")} = ${a*b}।`)]}; }},
+ {id:"divide",min:3,max:4,t:K("Sharing equally (division)","সমান ভাগ (ভাগ)"),gen(){ const b=RI(2,10),q=RI(2,12),a=b*q; return {q:Q(`${a} ÷ ${b} = ?`,`${a} ÷ ${b} = ?`),a:q,opts:choices(q,[q+1,q-1,b]),
+   hint:Q(`Which number times ${b} makes ${a}?`,`${b}-কে কত দিয়ে গুণ করলে ${a} হয়?`),steps:[Q(`${b} × ${q} = ${a}, so ${a} ÷ ${b} = ${q}.`,`${b} × ${q} = ${a}, তাই ${a} ÷ ${b} = ${q}।`)]}; }},
+ {id:"fracof",min:3,max:5,t:K("Part of a number","সংখ্যার ভগ্নাংশ"),gen(){ const d=PICK([2,3,4,5,6]),n=d*RI(2,12),k=RI(1,d-1),r=n/d*k; return {q:Q(`What is ${k}/${d} of ${n}?`,`${n}-এর ${k}/${d} কত?`),a:r,opts:choices(r,[n/d,n-r,r+d]),
+   hint:Q(`First find 1/${d} of ${n}.`,`আগে ${n}-এর ১/${d} বের করুন।`),steps:[Q(`1/${d} of ${n} = ${n} ÷ ${d} = ${n/d}.`,`${n}-এর ১/${d} = ${n} ÷ ${d} = ${n/d}।`),Q(`${k}/${d} = ${n/d} × ${k} = ${r}.`,`${k}/${d} = ${n/d} × ${k} = ${r}।`)]}; }},
+ {id:"mul2",min:4,max:5,t:K("Bigger multiplication","বড় গুণ"),gen(){ const a=RI(12,99),b=RI(12,29),p1=a*(b%10),p2=a*(b-b%10); return {q:Q(`${a} × ${b} = ?`,`${a} × ${b} = ?`),a:a*b,opts:choices(a*b,[p1+a*Math.floor(b/10),a*b+a,a*b-10]),
+   hint:Q(`Split ${b} into ${b-b%10} + ${b%10}.`,`${b}-কে ভাঙুন: ${b-b%10} + ${b%10}।`),steps:[Q(`${a} × ${b%10} = ${p1}.`,`${a} × ${b%10} = ${p1}।`),Q(`${a} × ${b-b%10} = ${p2}.`,`${a} × ${b-b%10} = ${p2}।`),Q(`${p1} + ${p2} = ${a*b}.`,`${p1} + ${p2} = ${a*b}।`)]}; }},
+ {id:"remainder",min:4,max:5,t:K("Division with remainder","ভাগশেষসহ ভাগ"),gen(){ const b=RI(3,9),q=RI(5,30),r=RI(1,b-1),a=b*q+r, ans=`${q}, ${r}`; return {q:Q(`${a} ÷ ${b}: quotient and remainder?`,`${a} ÷ ${b}: ভাগফল ও ভাগশেষ কত?`),a:ans,
+   opts:shuffle([ans,`${q+1}, ${r}`,`${q}, ${r+1}`,`${q-1}, ${r+b}`].filter((v,i,s)=>s.indexOf(v)===i)),hint:Q(`Find the biggest multiple of ${b} that is not more than ${a}.`,`${a}-এর বেশি নয় এমন ${b}-এর সবচেয়ে বড় গুণিতক খুঁজুন।`),
+   steps:[Q(`${b} × ${q} = ${b*q}.`,`${b} × ${q} = ${b*q}।`),Q(`${a} − ${b*q} = ${r}. Quotient ${q}, remainder ${r}.`,`${a} − ${b*q} = ${r}। ভাগফল ${q}, ভাগশেষ ${r}।`)]}; }},
+ {id:"fracsame",min:4,max:5,t:K("Adding fractions (same bottom)","ভগ্নাংশ যোগ (একই হর)"),gen(){ const d=RI(4,12),x=RI(1,d-2),y=RI(1,d-1-x),ans=FR(x+y,d); return {q:Q(`${x}/${d} + ${y}/${d} = ?`,`${x}/${d} + ${y}/${d} = ?`),a:ans,
+   opts:choices(ans,[`${x+y}/${d+d}`,FR(x*y,d),`${x+y+1}/${d}`],k=>`${x+y}/${d+k}`),hint:Q("When the bottom numbers are the same, add only the top numbers.","হর একই হলে শুধু লব যোগ করুন।"),
+   steps:[Q(`${x} + ${y} = ${x+y}, the bottom stays ${d}: ${x+y}/${d}.`,`${x} + ${y} = ${x+y}, হর থাকে ${d}: ${x+y}/${d}।`)].concat(ans!==`${x+y}/${d}`?[Q(`Simplify: ${x+y}/${d} = ${ans}.`,`লঘিষ্ঠ আকারে: ${x+y}/${d} = ${ans}।`)]:[])}; }},
+ {id:"lcmhcf",min:4,max:6,t:K("LCM and HCF","লসাগু ও গসাগু"),gen(){ const g=RI(2,6),a=g*RI(2,6),b=g*RI(2,7); if(a===b) return this.gen(); const ask=PICK(["l","h"]), L2=LCM(a,b), H=GCD(a,b);
+   return ask==="h"?{q:Q(`HCF of ${a} and ${b}?`,`${a} ও ${b}-এর গসাগু কত?`),a:H,opts:choices(H,[L2,a*b,H*2,1]),hint:Q("The biggest number that divides both exactly.","যে বড় সংখ্যা দিয়ে দুটিকেই নিঃশেষে ভাগ করা যায়।"),
+     steps:[Q(`Factors that divide both ${a} and ${b}: the biggest is ${H}.`,`${a} ও ${b} দুটিকেই ভাগ করে এমন সবচেয়ে বড় সংখ্যা ${H}।`)]}
+   :{q:Q(`LCM of ${a} and ${b}?`,`${a} ও ${b}-এর লসাগু কত?`),a:L2,opts:choices(L2,[a*b,H,L2*2]),hint:Q("The smallest number both divide into exactly.","যে ছোট সংখ্যাকে দুটি দিয়েই নিঃশেষে ভাগ করা যায়।"),
+     steps:[Q(`HCF = ${H}. LCM = ${a} × ${b} ÷ ${H} = ${L2}.`,`গসাগু = ${H}। লসাগু = ${a} × ${b} ÷ ${H} = ${L2}।`)]}; }},
+ {id:"fracdiff",min:5,max:6,t:K("Adding fractions (different bottoms)","ভগ্নাংশ যোগ (ভিন্ন হর)"),gen(){ const d1=RI(2,6),d2=RI(2,8); if(d1===d2) return this.gen(); const n1=RI(1,d1-1),n2=RI(1,d2-1),L2=LCM(d1,d2),t=n1*(L2/d1)+n2*(L2/d2),ans=FR(t,L2);
+   return {q:Q(`${n1}/${d1} + ${n2}/${d2} = ?`,`${n1}/${d1} + ${n2}/${d2} = ?`),a:ans,opts:choices(ans,[`${n1+n2}/${d1+d2}`,FR(n1*n2,d1*d2),FR(t+1,L2)],k=>FR(t+k,L2)),
+   hint:Q("Make the bottom numbers the same first (use the LCM).","আগে হর একই করুন (লসাগু ব্যবহার করুন)।"),
+   steps:[Q(`LCM of ${d1} and ${d2} = ${L2}.`,`${d1} ও ${d2}-এর লসাগু = ${L2}।`),Q(`${n1}/${d1} = ${n1*(L2/d1)}/${L2}, ${n2}/${d2} = ${n2*(L2/d2)}/${L2}.`,`${n1}/${d1} = ${n1*(L2/d1)}/${L2}, ${n2}/${d2} = ${n2*(L2/d2)}/${L2}।`),Q(`${n1*(L2/d1)} + ${n2*(L2/d2)} = ${t}: ${t}/${L2}${ans!==`${t}/${L2}`?` = ${ans}`:""}.`,`${n1*(L2/d1)} + ${n2*(L2/d2)} = ${t}: ${t}/${L2}${ans!==`${t}/${L2}`?` = ${ans}`:""}।`)]}; }},
+ {id:"decimal",min:5,max:6,t:K("Decimals","দশমিক"),gen(){ const a=RI(11,99)/10,b=RI(11,99)/10,s=Math.round((a+b)*10)/10; return {q:Q(`${a.toFixed(1)} + ${b.toFixed(1)} = ?`,`${a.toFixed(1)} + ${b.toFixed(1)} = ?`),a:s.toFixed(1),
+   opts:choices(s.toFixed(1),[(s+1).toFixed(1),(s-0.1).toFixed(1),(Math.floor(a)+Math.floor(b)).toFixed(1)],k=>(s+k/10).toFixed(1)),hint:Q("Line up the decimal points, then add.","দশমিক বিন্দু এক লাইনে রেখে যোগ করুন।"),
+   steps:[Q(`Line up the points: ${a.toFixed(1)} + ${b.toFixed(1)}.`,`বিন্দু মিলিয়ে লিখুন: ${a.toFixed(1)} + ${b.toFixed(1)}।`),Q(`Add as whole numbers (${Math.round(a*10)} + ${Math.round(b*10)} = ${Math.round(s*10)}), then put the point back: ${s.toFixed(1)}.`,`পূর্ণসংখ্যার মতো যোগ করুন (${Math.round(a*10)} + ${Math.round(b*10)} = ${Math.round(s*10)}), তারপর বিন্দু বসান: ${s.toFixed(1)}।`)]}; }},
+ {id:"percent",min:5,max:7,t:K("Percentage of a number","সংখ্যার শতকরা"),gen(){ const p=PICK([10,20,25,50,75,5,15]),n=PICK([20,40,60,80,100,120,200,400,500]),r=p*n/100; if(r!==Math.round(r)) return this.gen();
+   return {q:Q(`${p}% of ${n} = ?`,`${n}-এর ${p}% = ?`),a:r,opts:choices(r,[n/p,r*10,n-r]),hint:Q(`${p}% means ${p} out of every 100.`,`${p}% মানে প্রতি ১০০-তে ${p}।`),
+   steps:[Q(`${n} × ${p} ÷ 100 = ${r}.`,`${n} × ${p} ÷ ১০০ = ${r}।`)]}; }},
+ {id:"average",min:5,max:8,t:K("Average","গড়"),gen(){ const k=RI(3,5),avg=RI(5,60); const xs=[]; let s=0; for(let i=0;i<k-1;i++){ const x=avg+RI(-5,5); xs.push(x); s+=x; } xs.push(avg*k-s); if(xs.some(x=>x<=0)) return this.gen();
+   return {q:Q(`Average of ${xs.join(", ")}?`,`${xs.join(", ")}-এর গড় কত?`),a:avg,opts:choices(avg,[avg*k,avg+1,avg-1]),hint:Q("Add them all, then divide by how many there are.","সবগুলো যোগ করে মোট সংখ্যা দিয়ে ভাগ করুন।"),
+   steps:[Q(`Sum = ${xs.join(" + ")} = ${avg*k}.`,`যোগফল = ${xs.join(" + ")} = ${avg*k}।`),Q(`${avg*k} ÷ ${k} = ${avg}.`,`${avg*k} ÷ ${k} = ${avg}।`)]}; }},
+ {id:"area",min:5,max:7,t:K("Area and perimeter of a rectangle","আয়তক্ষেত্রের ক্ষেত্রফল ও পরিসীমা"),gen(){ const l=RI(4,20),w=RI(2,l-1),ask=PICK(["a","p"]),A=l*w,P=2*(l+w);
+   return ask==="a"?{q:Q(`A rectangle is ${l} cm long and ${w} cm wide. Area?`,`একটি আয়তক্ষেত্র ${l} সেমি লম্বা, ${w} সেমি চওড়া। ক্ষেত্রফল কত?`),a:A,opts:choices(A,[P,l+w,A+l]),hint:Q("Area = length × width.","ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।"),
+     steps:[Q(`${l} × ${w} = ${A} square cm.`,`${l} × ${w} = ${A} বর্গ সেমি।`)]}
+   :{q:Q(`A rectangle is ${l} cm long and ${w} cm wide. Perimeter?`,`একটি আয়তক্ষেত্র ${l} সেমি লম্বা, ${w} সেমি চওড়া। পরিসীমা কত?`),a:P,opts:choices(P,[A,l+w,P+2]),hint:Q("Perimeter = 2 × (length + width).","পরিসীমা = ২ × (দৈর্ঘ্য + প্রস্থ)।"),
+     steps:[Q(`2 × (${l} + ${w}) = 2 × ${l+w} = ${P} cm.`,`২ × (${l} + ${w}) = ২ × ${l+w} = ${P} সেমি।`)]}; }},
+ {id:"unitary",min:5,max:7,t:K("Unitary method","ঐকিক নিয়ম"),gen(){ const a=RI(2,9),u=RI(3,25),b=RI(2,12); if(a===b) return this.gen(); const c=a*u,r=b*u;
+   return {q:Q(`${a} pens cost ${c} taka. How much do ${b} pens cost?`,`${a}টি কলমের দাম ${c} টাকা। ${b}টি কলমের দাম কত?`),a:r,opts:choices(r,[c*b,c+b,r+u]),hint:Q("First find the price of 1 pen.","আগে ১টি কলমের দাম বের করুন।"),
+   steps:[Q(`1 pen = ${c} ÷ ${a} = ${u} taka.`,`১টি কলম = ${c} ÷ ${a} = ${u} টাকা।`),Q(`${b} pens = ${u} × ${b} = ${r} taka.`,`${b}টি কলম = ${u} × ${b} = ${r} টাকা।`)]}; }},
+ {id:"ratio",min:6,max:8,t:K("Simplifying ratios","অনুপাত সরল করা"),gen(){ const g=RI(2,9),x=RI(1,9),y=RI(1,9); if(GCD(x,y)!==1||x===y) return this.gen(); const a=g*x,b=g*y,ans=`${x}:${y}`;
+   return {q:Q(`Simplify ${a} : ${b}`,`${a} : ${b}-কে সরল করুন`),a:ans,opts:shuffle([ans,`${y}:${x}`,`${a}:${b}`,`${x+1}:${y}`,`${x}:${y+1}`].filter((v,i,s2)=>s2.indexOf(v)===i).slice(0,4)),
+   hint:Q("Divide both sides by their HCF.","দুই পাশকে তাদের গসাগু দিয়ে ভাগ করুন।"),steps:[Q(`HCF of ${a} and ${b} = ${g}.`,`${a} ও ${b}-এর গসাগু = ${g}।`),Q(`${a}÷${g} : ${b}÷${g} = ${ans}.`,`${a}÷${g} : ${b}÷${g} = ${ans}।`)]}; }},
+ {id:"integers",min:6,max:7,t:K("Positive and negative numbers","ধনাত্মক ও ঋণাত্মক সংখ্যা"),gen(){ const a=RI(-15,15),b=RI(-15,15),r=a+b,bs=b<0?`(${b})`:String(b);
+   return {q:Q(`${a} + ${bs} = ?`,`${a} + ${bs} = ?`),a:r,opts:choices(r,[a-b,-r,r+2],k=>String(r+(k%2?k:-k))),hint:Q("Adding a negative number is the same as taking away.","ঋণাত্মক সংখ্যা যোগ করা মানে বিয়োগ করা।"),
+   steps:[Q(`Start at ${a} on the number line and move ${Math.abs(b)} to the ${b<0?"left":"right"}: ${r}.`,`সংখ্যারেখায় ${a} থেকে ${b<0?"বাঁয়ে":"ডানে"} ${Math.abs(b)} ঘর যান: ${r}।`)]}; }},
+ {id:"eq1",min:6,max:8,t:K("Simple equations","সরল সমীকরণ"),gen(){ const x=RI(2,15),a=RI(2,9),b=RI(1,20),c=a*x+b;
+   return {q:Q(`${a}x + ${b} = ${c}. x = ?`,`${a}x + ${b} = ${c} হলে x = ?`),a:x,opts:choices(x,[(c+b)/a,c-b,x+1].map(v=>Number.isInteger(v)?v:Math.round(v))),hint:Q(`Take ${b} away from both sides first.`,`আগে দুই পাশ থেকে ${b} বিয়োগ করুন।`),
+   steps:[Q(`${a}x = ${c} − ${b} = ${c-b}.`,`${a}x = ${c} − ${b} = ${c-b}।`),Q(`x = ${c-b} ÷ ${a} = ${x}.`,`x = ${c-b} ÷ ${a} = ${x}।`)]}; }},
+ {id:"profit",min:7,max:8,t:K("Profit and loss","লাভ ও ক্ষতি"),gen(){ const cost=PICK([100,200,250,400,500,800,1000]),p=PICK([5,10,20,25,-10,-20]),sell=cost*(100+p)/100;
+   return {q:Q(`Bought for ${cost} taka, sold for ${sell} taka. Profit or loss %?`,`${cost} টাকায় কিনে ${sell} টাকায় বিক্রি। শতকরা কত লাভ বা ক্ষতি?`),a:PL(p),opts:shuffle([PL(p),PL(-p),PL(p>0?p+5:p-5),PL(Math.sign(p)*Math.abs(sell-cost)),PL(p>0?p+10:p-10)].filter((v,i,s2)=>s2.indexOf(v)===i).slice(0,4)),
+   hint:Q("Profit or loss ÷ cost price × 100.","লাভ বা ক্ষতি ÷ ক্রয়মূল্য × ১০০।"),steps:[Q(`${p>0?"Profit":"Loss"} = ${Math.abs(sell-cost)} taka.`,`${p>0?"লাভ":"ক্ষতি"} = ${Math.abs(sell-cost)} টাকা।`),Q(`${Math.abs(sell-cost)} ÷ ${cost} × 100 = ${Math.abs(p)}%.`,`${Math.abs(sell-cost)} ÷ ${cost} × ১০০ = ${Math.abs(p)}%।`)]}; }},
+ {id:"powers",min:7,max:8,t:K("Powers","সূচক"),gen(){ const a=RI(2,9),n=a<5?RI(2,4):2,r=a**n; return {q:Q(`${a}^${n} = ?`,`${a}^${n} = ?`),a:r,opts:choices(r,[a*n,a**(n-1),r+a]),hint:Q(`${a}^${n} means ${a} multiplied by itself ${n} times.`,`${a}^${n} মানে ${a}-কে ${n} বার নিজের সাথে গুণ।`),
+   steps:[Q(`${Array(n).fill(a).join(" × ")} = ${r}.`,`${Array(n).fill(a).join(" × ")} = ${r}।`)]}; }},
+ {id:"interest",min:8,max:10,t:K("Simple interest","সরল মুনাফা"),gen(){ const P=PICK([1000,2000,5000,10000,500]),R=PICK([5,6,8,10,12]),T=RI(1,5),I=P*R*T/100;
+   return {q:Q(`${P} taka at ${R}% a year for ${T} year${T>1?"s":""}. Simple interest?`,`${P} টাকার ${R}% হারে ${T} বছরের সরল মুনাফা কত?`),a:I,opts:choices(I,[P*R/100,P+I,I*2].filter(v=>v!==I)),hint:Q("Interest = principal × rate × time ÷ 100.","মুনাফা = আসল × হার × সময় ÷ ১০০।"),
+   steps:[Q(`${P} × ${R} × ${T} ÷ 100 = ${I} taka.`,`${P} × ${R} × ${T} ÷ ১০০ = ${I} টাকা।`)]}; }},
+ {id:"sqrt",min:8,max:9,t:K("Square roots","বর্গমূল"),gen(){ const r=RI(4,25),n=r*r; return {q:Q(`√${n} = ?`,`√${n} = ?`),a:r,opts:choices(r,[n/2,r+1,r-1].map(v=>Math.round(v))),hint:Q(`Which number times itself makes ${n}?`,`কোন সংখ্যাকে নিজের সাথে গুণ করলে ${n} হয়?`),
+   steps:[Q(`${r} × ${r} = ${n}, so √${n} = ${r}.`,`${r} × ${r} = ${n}, তাই √${n} = ${r}।`)]}; }},
+ {id:"identity",min:8,max:10,t:K("Using (a + b)²","(a + b)² সূত্রের ব্যবহার"),gen(){ const a=RI(1,9),b=RI(1,9),s=a+b,p=a*b,r=s*s-2*p;
+   return {q:Q(`If a + b = ${s} and ab = ${p}, then a² + b² = ?`,`a + b = ${s} এবং ab = ${p} হলে a² + b² = ?`),a:r,opts:choices(r,[s*s,s*s+2*p,s*s-p]),hint:Q("a² + b² = (a + b)² − 2ab.","a² + b² = (a + b)² − 2ab।"),
+   steps:[Q(`(a + b)² = ${s}² = ${s*s}.`,`(a + b)² = ${s}² = ${s*s}।`),Q(`a² + b² = ${s*s} − 2 × ${p} = ${r}.`,`a² + b² = ${s*s} − ২ × ${p} = ${r}।`)]}; }},
+ {id:"simul",min:9,max:10,t:K("Two equations together","সহসমীকরণ"),gen(){ const x=RI(1,15),y=RI(1,15); if(x===y) return this.gen(); const s=x+y,d=x-y,ans=`x = ${x}, y = ${y}`;
+   return {q:Q(`x + y = ${s}, x − y = ${d}. Find x and y.`,`x + y = ${s}, x − y = ${d}। x ও y কত?`),a:ans,opts:shuffle([ans,`x = ${y}, y = ${x}`,`x = ${x+1}, y = ${y-1}`,`x = ${s}, y = ${d}`].filter((v,i,a)=>a.indexOf(v)===i)),
+   hint:Q("Add the two equations: the y's cancel.","দুটি সমীকরণ যোগ করুন: y বাদ যাবে।"),steps:[Q(`Adding: 2x = ${s} + (${d}) = ${2*x}, so x = ${x}.`,`যোগ করে: 2x = ${s} + (${d}) = ${2*x}, তাই x = ${x}।`),Q(`y = ${s} − ${x} = ${y}.`,`y = ${s} − ${x} = ${y}।`)]}; }},
+ {id:"quad",min:9,max:10,t:K("Quadratic equations (factorising)","দ্বিঘাত সমীকরণ (উৎপাদকে বিশ্লেষণ)"),gen(){ const r1=RI(-9,9),r2=RI(-9,9); if(!r1||!r2||r1===r2) return this.gen(); const s=r1+r2,p=r1*r2,[lo,hi]=[Math.min(r1,r2),Math.max(r1,r2)];
+   const term=(c,x)=>c===0?"":(c>0?` + ${c===1&&x?"":c}${x}`:` − ${c===-1&&x?"":-c}${x}`); const eq=`x²${term(-s,"x")}${term(p,"")} = 0`, ans=`x = ${lo}, ${hi}`;
+   return {q:Q(`Solve: ${eq}`,`সমাধান করুন: ${eq}`),a:ans,opts:shuffle([ans,`x = ${-hi}, ${-lo}`,`x = ${lo+1}, ${hi}`,`x = ${s}, ${p}`].filter((v,i,a)=>a.indexOf(v)===i)),
+   hint:Q(`Find two numbers that multiply to ${p} and add to ${s}.`,`এমন দুটি সংখ্যা খুঁজুন যাদের গুণফল ${p} এবং যোগফল ${s}।`),
+   steps:[Q(`${r1} × ${r2} = ${p} and ${r1} + ${r2} = ${s}.`,`${r1} × ${r2} = ${p} এবং ${r1} + ${r2} = ${s}।`),Q(`So (x ${r1<0?"+ "+(-r1):"− "+r1})(x ${r2<0?"+ "+(-r2):"− "+r2}) = 0: ${ans}.`,`তাই (x ${r1<0?"+ "+(-r1):"− "+r1})(x ${r2<0?"+ "+(-r2):"− "+r2}) = 0: ${ans}।`)]}; }},
+ {id:"pyth",min:9,max:10,t:K("Pythagoras' theorem","পিথাগোরাসের উপপাদ্য"),gen(){ const [a,b,c]=PICK([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),k=RI(1,4),A=a*k,B=b*k,C=c*k;
+   return {q:Q(`A right triangle has sides ${A} cm and ${B} cm around the right angle. Longest side (hypotenuse)?`,`সমকোণী ত্রিভুজের সমকোণ সংলগ্ন বাহু ${A} সেমি ও ${B} সেমি। অতিভুজ কত?`),a:C,opts:choices(C,[A+B,C+k,B+1]),
+   hint:Q("Hypotenuse² = a² + b².","অতিভুজ² = a² + b²।"),steps:[Q(`${A}² + ${B}² = ${A*A} + ${B*B} = ${C*C}.`,`${A}² + ${B}² = ${A*A} + ${B*B} = ${C*C}।`),Q(`√${C*C} = ${C} cm.`,`√${C*C} = ${C} সেমি।`)]}; }},
+ {id:"circle",min:9,max:10,t:K("Area of a circle","বৃত্তের ক্ষেত্রফল"),gen(){ const r=7*RI(1,4),A=22*r*r/7;
+   return {q:Q(`Area of a circle with radius ${r} cm? (π = 22/7)`,`${r} সেমি ব্যাসার্ধের বৃত্তের ক্ষেত্রফল কত? (π = ২২/৭)`),a:A,opts:choices(A,[2*22*r/7,22*r/7*2*r,A/2]),hint:Q("Area = π × r².","ক্ষেত্রফল = π × r²।"),
+   steps:[Q(`22/7 × ${r} × ${r} = ${A} square cm.`,`২২/৭ × ${r} × ${r} = ${A} বর্গ সেমি।`)]}; }},
+ {id:"median",min:9,max:10,t:K("Median","মধ্যক"),gen(){ const n=PICK([5,7]); const xs=[]; while(xs.length<n){ const x=RI(1,50); if(!xs.includes(x)) xs.push(x); } const so=[...xs].sort((a,b)=>a-b), md=so[(n-1)/2];
+   return {q:Q(`Median of ${xs.join(", ")}?`,`${xs.join(", ")}-এর মধ্যক কত?`),a:md,opts:choices(md,[xs[(n-1)/2],Math.round(xs.reduce((a,b)=>a+b)/n),so[(n-1)/2+1]]),hint:Q("Put the numbers in order. The middle one is the median.","সংখ্যাগুলো ছোট থেকে বড় সাজান। মাঝেরটি মধ্যক।"),
+   steps:[Q(`In order: ${so.join(", ")}.`,`সাজিয়ে: ${so.join(", ")}।`),Q(`The middle (number ${(n+1)/2}) is ${md}.`,`মাঝেরটি (${(n+1)/2} নম্বর) হলো ${md}।`)]}; }}
+];
+/* ---- শিক্ষক · English, Science, Bangla, Bangladesh & World ---- */
+/* English words with Bangla meanings, by the class they suit. [word, meaning, from class] */
+const EN_WORDS=[["cat","বিড়াল",1],["dog","কুকুর",1],["cow","গরু",1],["bird","পাখি",1],["fish","মাছ",1],["tree","গাছ",1],["water","পানি",1],["rice","ভাত",1],["milk","দুধ",1],["egg","ডিম",1],["book","বই",1],["pen","কলম",1],["house","ঘর",1],["mother","মা",1],["father","বাবা",1],["sun","সূর্য",1],["moon","চাঁদ",1],["hand","হাত",1],["eye","চোখ",1],["red","লাল",1],
+["school","বিদ্যালয়",2],["teacher","শিক্ষক",2],["river","নদী",2],["flower","ফুল",2],["friend","বন্ধু",2],["rain","বৃষ্টি",2],["sky","আকাশ",2],["happy","খুশি",2],["small","ছোট",2],["big","বড়",2],["morning","সকাল",2],["night","রাত",2],["village","গ্রাম",2],["boat","নৌকা",2],["green","সবুজ",2],
+["family","পরিবার",3],["kitchen","রান্নাঘর",3],["market","বাজার",3],["doctor","ডাক্তার",3],["clean","পরিষ্কার",3],["early","তাড়াতাড়ি / আগে",3],["late","দেরি",3],["strong","শক্তিশালী",3],["weak","দুর্বল",3],["season","ঋতু",3],["country","দেশ",3],["farmer","কৃষক",3],
+["healthy","সুস্থ",4],["honest","সৎ",4],["brave","সাহসী",4],["journey","ভ্রমণ",4],["knowledge","জ্ঞান",4],["country","দেশ",4],["weather","আবহাওয়া",4],["festival","উৎসব",4],["environment","পরিবেশ",5],["pollution","দূষণ",5],["population","জনসংখ্যা",5],["important","গুরুত্বপূর্ণ",5],["difficult","কঠিন",5],["easy","সহজ",4],
+["opportunity","সুযোগ",6],["responsibility","দায়িত্ব",6],["necessary","প্রয়োজনীয়",6],["courage","সাহস",6],["freedom","স্বাধীনতা",6],["equal","সমান",6],["respect","সম্মান",6],["patient","ধৈর্যশীল / রোগী",6],["decision","সিদ্ধান্ত",7],["improve","উন্নতি করা",7],["protect","রক্ষা করা",7],["develop","উন্নয়ন করা",7],["achieve","অর্জন করা",7],
+["independent","স্বাধীন / স্বনির্ভর",8],["society","সমাজ",8],["citizen","নাগরিক",8],["rights","অধিকার",8],["education","শিক্ষা",8],["employment","কর্মসংস্থান",9],["economy","অর্থনীতি",9],["climate","জলবায়ু",9],["disaster","দুর্যোগ",9],["empower","ক্ষমতায়ন করা",9],["confident","আত্মবিশ্বাসী",9],["determined","দৃঢ়প্রতিজ্ঞ",9],["essential","অপরিহার্য",9],["inspire","অনুপ্রাণিত করা",9]];
+/* a or an: decided by the first sound, not the first letter. */
+const EN_AN=[["apple","an"],["egg","an"],["umbrella","an"],["orange","an"],["ink pot","an"],["elephant","an"],["hour","an"],["honest man","an"],["owl","an"],["idea","an"],["ant","an"],["old man","an"],
+ ["boy","a"],["cat","a"],["book","a"],["university","a"],["uniform","a"],["one-taka coin","a"],["house","a"],["European","a"],["girl","a"],["mango","a"],["table","a"],["useful book","a"]];
+const EN_AN_NOTE={hour:["\"Hour\" starts with an 'au' sound (h is silent).","\"Hour\"-এর h উচ্চারিত হয় না, শুরু 'আ' ধ্বনি দিয়ে।"],"honest man":["\"Honest\" starts with an 'o' sound (h is silent).","\"Honest\"-এর h উচ্চারিত হয় না।"],university:["\"University\" starts with a 'you' sound.","\"University\" শুরু হয় 'ইউ' ধ্বনি দিয়ে, যা ব্যঞ্জনধ্বনি।"],uniform:["\"Uniform\" starts with a 'you' sound.","\"Uniform\" শুরু হয় 'ইউ' ধ্বনি দিয়ে।"],"one-taka coin":["\"One\" starts with a 'w' sound.","\"One\" শুরু হয় 'ও' (w) ধ্বনি দিয়ে।"],European:["\"European\" starts with a 'you' sound.","\"European\" শুরু হয় 'ইউ' ধ্বনি দিয়ে।"],"useful book":["\"Useful\" starts with a 'you' sound.","\"Useful\" শুরু হয় 'ইউ' ধ্বনি দিয়ে।"]};
+/* Question banks: [from class, to class, question en, question bn, options en, options bn, right index, explanation en, explanation bn]
+   For the Bangla subject the question and options are the same in both languages. */
+const B=(lo,hi,qe,qb,oe,ob,a,ee,eb)=>({lo,hi,q:K(qe,qb),o:oe.map((x,i)=>K(x,(ob||oe)[i])),a,e:K(ee,eb)});
+const BB=(lo,hi,q,o,a,e)=>B(lo,hi,q,q,o,o,a,e,e);
+const EN_BANK={
+ plural:[
+  BB(2,6,"Plural of 'child'?",["childs","children","childes","childrens"],1,"'Child' → 'children' (irregular)."),
+  BB(2,6,"Plural of 'man'?",["mans","men","mens","manes"],1,"'Man' → 'men'."),
+  BB(2,6,"Plural of 'woman'?",["womans","women","womens","womanes"],1,"'Woman' → 'women'."),
+  BB(2,6,"Plural of 'tooth'?",["tooths","teeth","toothes","teeths"],1,"'Tooth' → 'teeth'."),
+  BB(2,6,"Plural of 'foot'?",["foots","feet","footes","feets"],1,"'Foot' → 'feet'."),
+  BB(2,6,"Plural of 'box'?",["boxs","boxes","boxies","box"],1,"Words ending in x, s, ch, sh add -es: boxes."),
+  BB(2,6,"Plural of 'baby'?",["babys","babies","babyes","babis"],1,"Consonant + y: change y to i and add -es: babies."),
+  BB(2,6,"Plural of 'day'?",["daies","days","dayes","dais"],1,"Vowel + y: just add -s: days."),
+  BB(2,6,"Plural of 'leaf'?",["leafs","leaves","leafes","leavs"],1,"'Leaf' → 'leaves' (f becomes v)."),
+  BB(2,6,"Plural of 'knife'?",["knifes","knives","knifs","knivs"],1,"'Knife' → 'knives' (f becomes v)."),
+  BB(2,6,"Plural of 'city'?",["citys","cities","cityes","citis"],1,"Consonant + y: cities."),
+  BB(2,6,"Plural of 'sheep'?",["sheeps","sheep","sheepes","shoop"],1,"'Sheep' stays the same in the plural."),
+  BB(2,6,"Plural of 'mouse'?",["mouses","mice","mices","mouse"],1,"'Mouse' → 'mice'."),
+  BB(2,6,"Plural of 'bus'?",["buss","buses","busies","bus"],1,"Ends in s: add -es: buses."),
+  BB(2,6,"Plural of 'potato'?",["potatos","potatoes","potaties","potato"],1,"'Potato' → 'potatoes'.")],
+ opposite:[
+  BB(1,6,"Opposite of 'big'?",["large","small","tall","wide"],1,"Big ↔ small."),BB(1,6,"Opposite of 'hot'?",["warm","cold","wet","dry"],1,"Hot ↔ cold."),
+  BB(1,6,"Opposite of 'happy'?",["glad","sad","angry","tired"],1,"Happy ↔ sad."),BB(1,6,"Opposite of 'up'?",["over","down","top","high"],1,"Up ↔ down."),
+  BB(1,6,"Opposite of 'open'?",["close","enter","push","start"],0,"Open ↔ close."),BB(2,6,"Opposite of 'early'?",["soon","late","fast","first"],1,"Early ↔ late."),
+  BB(2,6,"Opposite of 'strong'?",["weak","thin","soft","short"],0,"Strong ↔ weak."),BB(2,6,"Opposite of 'rich'?",["poor","cheap","sad","low"],0,"Rich ↔ poor."),
+  BB(2,6,"Opposite of 'true'?",["right","false","real","sure"],1,"True ↔ false."),BB(2,6,"Opposite of 'buy'?",["pay","sell","get","take"],1,"Buy ↔ sell."),
+  BB(2,6,"Opposite of 'clean'?",["dirty","wet","new","empty"],0,"Clean ↔ dirty."),BB(2,6,"Opposite of 'fast'?",["quick","slow","late","still"],1,"Fast ↔ slow."),
+  BB(2,6,"Opposite of 'young'?",["new","old","small","weak"],1,"Young ↔ old."),BB(3,10,"Opposite of 'begin'?",["start","end","open","go"],1,"Begin ↔ end."),
+  BB(3,10,"Opposite of 'give'?",["send","take","bring","keep"],1,"Give ↔ take."),BB(3,10,"Opposite of 'wide'?",["long","narrow","thin","short"],1,"Wide ↔ narrow.")],
+ tense:[
+  BB(3,10,"She ___ to school every day.",["go","goes","went","going"],1,"Every day = present simple; with she/he/it add -s: goes."),
+  BB(3,10,"They ___ football yesterday.",["play","plays","played","playing"],2,"Yesterday = past simple: played."),
+  BB(3,10,"I ___ my homework now.",["do","am doing","did","does"],1,"Now = present continuous: am doing."),
+  BB(4,10,"He ___ a letter tomorrow.",["writes","wrote","will write","written"],2,"Tomorrow = future: will write."),
+  BB(4,10,"We ___ rice every day.",["eat","eats","ate","eating"],0,"Present simple with 'we': eat."),
+  BB(4,10,"The baby ___ now.",["sleep","sleeps","is sleeping","slept"],2,"Now = present continuous: is sleeping."),
+  BB(5,10,"I have ___ my lunch.",["eat","ate","eaten","eating"],2,"Present perfect: have + past participle: eaten."),
+  BB(5,10,"She ___ in Dhaka since 2020.",["lives","has lived","is live","live"],1,"'Since' + a time = present perfect: has lived."),
+  BB(5,10,"When I arrived, they ___ dinner.",["eat","were eating","eats","have eaten"],1,"An action in progress in the past: were eating."),
+  BB(6,10,"If it rains, we ___ at home.",["stay","will stay","stayed","staying"],1,"First conditional: if + present, will + verb."),
+  BB(6,10,"The letter ___ by Rina.",["wrote","was written","writing","writes"],1,"Passive voice: was + past participle."),
+  BB(4,10,"He ___ not like tea.",["do","does","is","are"],1,"With he/she/it: does not."),
+  BB(3,10,"There ___ many birds in the tree.",["is","are","am","be"],1,"'Many birds' is plural: are."),
+  BB(3,10,"My mother ___ a teacher.",["am","is","are","be"],1,"'My mother' is she: is.")],
+ prep:[
+  BB(3,10,"The book is ___ the table.",["on","at","since","by"],0,"On = touching the top surface."),
+  BB(3,10,"I was born ___ 2012.",["on","in","at","to"],1,"In + year."),
+  BB(3,10,"The class starts ___ 9 o'clock.",["in","on","at","by"],2,"At + clock time."),
+  BB(3,10,"We go to school ___ Sunday.",["in","on","at","to"],1,"On + day."),
+  BB(3,10,"The cat is ___ the box.",["in","on","at","since"],0,"In = inside."),
+  BB(4,10,"She has lived here ___ five years.",["since","for","from","at"],1,"For + a length of time."),
+  BB(4,10,"He has been ill ___ Monday.",["for","since","at","in"],1,"Since + a starting point."),
+  BB(4,10,"Rahim sits ___ Karim and Rina.",["among","between","in","on"],1,"Between two people or things."),
+  BB(4,10,"The mango was divided ___ the four children.",["between","among","in","with"],1,"Among three or more."),
+  BB(3,10,"She goes to school ___ bus.",["in","by","on","with"],1,"By + transport.")]
+};
+const SCI_BANK=[
+ B(3,5,"Where do plants make their food?","উদ্ভিদ কোথায় খাদ্য তৈরি করে?",["Roots","Leaves","Flowers","Seeds"],["মূলে","পাতায়","ফুলে","বীজে"],1,"Green leaves make food using sunlight, water and air (photosynthesis).","সবুজ পাতা সূর্যের আলো, পানি ও বাতাস দিয়ে খাদ্য তৈরি করে (সালোকসংশ্লেষণ)।"),
+ B(3,5,"Which gas do we need to breathe in to live?","বেঁচে থাকতে আমরা কোন গ্যাস গ্রহণ করি?",["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],["অক্সিজেন","কার্বন ডাই-অক্সাইড","নাইট্রোজেন","হাইড্রোজেন"],0,"We breathe in oxygen and breathe out carbon dioxide.","আমরা অক্সিজেন গ্রহণ করি, কার্বন ডাই-অক্সাইড ত্যাগ করি।"),
+ B(3,5,"At what temperature does water boil (at sea level)?","সমুদ্রপৃষ্ঠে পানি কত ডিগ্রি তাপমাত্রায় ফোটে?",["0°C","50°C","100°C","200°C"],["০°সে","৫০°সে","১০০°সে","২০০°সে"],2,"Water boils at 100°C and freezes at 0°C.","পানি ১০০°সে-এ ফোটে, ০°সে-এ বরফ হয়।"),
+ B(3,5,"Which of these is a gas?","কোনটি গ্যাসীয় পদার্থ?",["Ice","Water","Water vapour","Stone"],["বরফ","পানি","জলীয় বাষ্প","পাথর"],2,"Matter has three states: solid (ice), liquid (water) and gas (vapour).","পদার্থের তিন অবস্থা: কঠিন (বরফ), তরল (পানি), বায়বীয় (জলীয় বাষ্প)।"),
+ B(3,5,"How long does the Earth take to go once around the Sun?","পৃথিবী সূর্যকে একবার ঘুরে আসতে কত সময় নেয়?",["1 day","1 month","About 365 days","10 years"],["১ দিন","১ মাস","প্রায় ৩৬৫ দিন","১০ বছর"],2,"One trip around the Sun is one year, about 365 days. One turn on its own axis is one day.","সূর্যের চারদিকে একবার ঘুরতে এক বছর (প্রায় ৩৬৫ দিন) লাগে। নিজ অক্ষে একবার ঘুরতে লাগে এক দিন।"),
+ B(3,5,"Why does the Moon shine?","চাঁদ আলো দেয় কেন?",["It has its own light","It reflects sunlight","It is on fire","Because of the stars"],["নিজের আলো আছে","সূর্যের আলো প্রতিফলিত করে","এতে আগুন জ্বলে","তারার কারণে"],1,"The Moon has no light of its own. It reflects the Sun's light.","চাঁদের নিজের আলো নেই। এটি সূর্যের আলো প্রতিফলিত করে।"),
+ B(3,5,"Which animal is a mammal?","কোন প্রাণীটি স্তন্যপায়ী?",["Hen","Cow","Frog","Hilsa"],["মুরগি","গরু","ব্যাঙ","ইলিশ"],1,"Mammals feed their babies milk. A cow is a mammal.","স্তন্যপায়ী প্রাণী বাচ্চাকে দুধ খাওয়ায়। গরু স্তন্যপায়ী।"),
+ B(3,5,"Which food helps the body grow and repair (protein)?","কোন খাবার শরীর গঠন ও ক্ষয়পূরণে সাহায্য করে (আমিষ)?",["Rice","Lentils and eggs","Sugar","Oil"],["ভাত","ডাল ও ডিম","চিনি","তেল"],1,"Lentils, eggs, fish and meat are rich in protein.","ডাল, ডিম, মাছ ও মাংসে প্রচুর আমিষ আছে।"),
+ B(3,5,"Which fruit is rich in vitamin C?","কোন ফলে প্রচুর ভিটামিন সি আছে?",["Guava","Banana","Rice","Potato"],["পেয়ারা","কলা","ভাত","আলু"],0,"Guava and lemon are rich in vitamin C, which protects against illness.","পেয়ারা ও লেবুতে প্রচুর ভিটামিন সি, যা রোগ প্রতিরোধে সাহায্য করে।"),
+ B(3,5,"What does a magnet pull?","চুম্বক কোনটিকে আকর্ষণ করে?",["Wood","Paper","An iron nail","Plastic"],["কাঠ","কাগজ","লোহার পেরেক","প্লাস্টিক"],2,"Magnets attract iron and some other metals.","চুম্বক লোহা ও কিছু ধাতুকে আকর্ষণ করে।"),
+ B(3,5,"How many colours are in a rainbow?","রংধনুতে কয়টি রং থাকে?",["3","5","7","10"],["৩","৫","৭","১০"],2,"A rainbow has 7 colours: violet, indigo, blue, green, yellow, orange, red.","রংধনুতে ৭টি রং: বেগুনি, নীল, আসমানি, সবুজ, হলুদ, কমলা, লাল।"),
+ B(3,5,"How many legs does an insect have?","কীটপতঙ্গের কয়টি পা থাকে?",["4","6","8","10"],["৪","৬","৮","১০"],1,"Insects have 6 legs. Spiders have 8, so they are not insects.","কীটপতঙ্গের ৬টি পা। মাকড়সার ৮টি পা, তাই এটি কীটপতঙ্গ নয়।"),
+ B(3,5,"Which organ pumps blood around the body?","কোন অঙ্গ সারা শরীরে রক্ত পাম্প করে?",["Lungs","Heart","Stomach","Brain"],["ফুসফুস","হৃৎপিণ্ড","পাকস্থলী","মস্তিষ্ক"],1,"The heart pumps blood through the body.","হৃৎপিণ্ড সারা শরীরে রক্ত পাম্প করে।"),
+ B(3,5,"How do we stop germs spreading?","জীবাণু ছড়ানো কীভাবে ঠেকাব?",["Wash hands with soap","Eat quickly","Sleep less","Drink less water"],["সাবান দিয়ে হাত ধুয়ে","তাড়াতাড়ি খেয়ে","কম ঘুমিয়ে","কম পানি পান করে"],0,"Washing hands with soap removes germs.","সাবান দিয়ে হাত ধুলে জীবাণু দূর হয়।"),
+ B(6,8,"What is the basic unit of life?","জীবের গঠন ও কাজের একক কী?",["Atom","Cell","Tissue","Organ"],["পরমাণু","কোষ","টিস্যু","অঙ্গ"],1,"All living things are made of cells.","সব জীব কোষ দিয়ে গঠিত।"),
+ B(6,8,"Which part do plant cells have but animal cells do not?","কোনটি উদ্ভিদ কোষে আছে কিন্তু প্রাণী কোষে নেই?",["Nucleus","Cell membrane","Cell wall","Cytoplasm"],["নিউক্লিয়াস","কোষঝিল্লি","কোষপ্রাচীর","সাইটোপ্লাজম"],2,"Plant cells have a cell wall and chloroplasts; animal cells do not.","উদ্ভিদ কোষে কোষপ্রাচীর ও ক্লোরোপ্লাস্ট থাকে; প্রাণী কোষে থাকে না।"),
+ B(6,8,"Which gas do plants give out in photosynthesis?","সালোকসংশ্লেষণে উদ্ভিদ কোন গ্যাস ছাড়ে?",["Oxygen","Carbon dioxide","Nitrogen","Methane"],["অক্সিজেন","কার্বন ডাই-অক্সাইড","নাইট্রোজেন","মিথেন"],0,"Plants take in carbon dioxide and give out oxygen.","উদ্ভিদ কার্বন ডাই-অক্সাইড নেয় ও অক্সিজেন ছাড়ে।"),
+ B(6,8,"What is the chemical formula of water?","পানির রাসায়নিক সংকেত কী?",["CO₂","H₂O","O₂","NaCl"],["CO₂","H₂O","O₂","NaCl"],1,"Water: 2 hydrogen atoms and 1 oxygen atom.","পানি: ২টি হাইড্রোজেন ও ১টি অক্সিজেন পরমাণু।"),
+ B(6,8,"Pure water's pH is…","বিশুদ্ধ পানির pH কত?",["1","7","10","14"],["১","৭","১০","১৪"],1,"pH 7 is neutral. Below 7 is acid, above 7 is base.","pH ৭ নিরপেক্ষ। ৭-এর কম অম্লীয়, বেশি ক্ষারীয়।"),
+ B(6,8,"Unit of force?","বলের একক কী?",["Joule","Newton","Watt","Metre"],["জুল","নিউটন","ওয়াট","মিটার"],1,"Force is measured in newtons (N).","বল মাপা হয় নিউটনে (N)।"),
+ B(6,8,"Speed = ?","বেগ = ?",["Distance × time","Distance ÷ time","Time ÷ distance","Mass × distance"],["দূরত্ব × সময়","দূরত্ব ÷ সময়","সময় ÷ দূরত্ব","ভর × দূরত্ব"],1,"Speed is distance travelled divided by time taken.","বেগ = অতিক্রান্ত দূরত্ব ÷ সময়।"),
+ B(6,8,"Which planet is closest to the Sun?","কোন গ্রহ সূর্যের সবচেয়ে কাছে?",["Venus","Earth","Mercury","Mars"],["শুক্র","পৃথিবী","বুধ","মঙ্গল"],2,"Mercury is the closest planet to the Sun.","বুধ সূর্যের সবচেয়ে কাছের গ্রহ।"),
+ B(6,8,"Which is the largest planet?","সবচেয়ে বড় গ্রহ কোনটি?",["Saturn","Jupiter","Earth","Neptune"],["শনি","বৃহস্পতি","পৃথিবী","নেপচুন"],1,"Jupiter is the largest planet in our solar system.","বৃহস্পতি সৌরজগতের সবচেয়ে বড় গ্রহ।"),
+ B(6,8,"Which blood cells fight germs?","কোন রক্তকণিকা জীবাণুর সাথে লড়ে?",["Red blood cells","White blood cells","Platelets","Plasma"],["লোহিত কণিকা","শ্বেত কণিকা","অণুচক্রিকা","প্লাজমা"],1,"White blood cells fight infection. Red blood cells carry oxygen. Platelets help blood clot.","শ্বেত কণিকা জীবাণুর সাথে লড়ে। লোহিত কণিকা অক্সিজেন বহন করে। অণুচক্রিকা রক্ত জমাট বাঁধায়।"),
+ B(6,8,"Which organ cleans the blood and makes urine?","কোন অঙ্গ রক্ত পরিশোধন করে মূত্র তৈরি করে?",["Liver","Kidney","Lungs","Heart"],["যকৃৎ","বৃক্ক (কিডনি)","ফুসফুস","হৃৎপিণ্ড"],1,"The kidneys filter waste from the blood.","বৃক্ক রক্ত থেকে বর্জ্য ছেঁকে বের করে।"),
+ B(6,8,"Lack of iodine can cause…","আয়োডিনের অভাবে কী হয়?",["Goitre","Night blindness","Scurvy","Rickets"],["গলগণ্ড","রাতকানা","স্কার্ভি","রিকেটস"],0,"Iodine deficiency causes goitre. Use iodised salt.","আয়োডিনের অভাবে গলগণ্ড হয়। আয়োডিনযুক্ত লবণ খান।"),
+ B(6,8,"Which is a good conductor of electricity?","কোনটি বিদ্যুৎ সুপরিবাহী?",["Copper","Rubber","Wood","Plastic"],["তামা","রাবার","কাঠ","প্লাস্টিক"],0,"Metals like copper conduct electricity. Rubber and plastic are insulators.","তামার মতো ধাতু বিদ্যুৎ পরিবহন করে। রাবার ও প্লাস্টিক অপরিবাহী।"),
+ B(6,8,"Lack of vitamin A can cause…","ভিটামিন এ-এর অভাবে কী হয়?",["Night blindness","Goitre","Anaemia","Scurvy"],["রাতকানা","গলগণ্ড","রক্তস্বল্পতা","স্কার্ভি"],0,"Vitamin A deficiency causes night blindness.","ভিটামিন এ-এর অভাবে রাতকানা রোগ হয়।"),
+ B(9,10,"Atomic number equals the number of…","পারমাণবিক সংখ্যা সমান…",["Neutrons","Protons","Electrons and neutrons","Molecules"],["নিউট্রন","প্রোটন","ইলেকট্রন ও নিউট্রন","অণু"],1,"Atomic number = number of protons in the nucleus.","পারমাণবিক সংখ্যা = নিউক্লিয়াসে প্রোটনের সংখ্যা।"),
+ B(9,10,"Which gas makes up most of the air?","বাতাসে সবচেয়ে বেশি কোন গ্যাস?",["Oxygen","Nitrogen","Carbon dioxide","Argon"],["অক্সিজেন","নাইট্রোজেন","কার্বন ডাই-অক্সাইড","আর্গন"],1,"Air is about 78% nitrogen and 21% oxygen.","বাতাসে প্রায় ৭৮% নাইট্রোজেন ও ২১% অক্সিজেন।"),
+ B(9,10,"Ohm's law: V = ?","ওহমের সূত্র: V = ?",["I ÷ R","I × R","R ÷ I","I + R"],["I ÷ R","I × R","R ÷ I","I + R"],1,"Voltage = current × resistance.","বিভব পার্থক্য = তড়িৎ প্রবাহ × রোধ।"),
+ B(9,10,"Unit of electrical resistance?","রোধের একক কী?",["Volt","Ampere","Ohm","Watt"],["ভোল্ট","অ্যাম্পিয়ার","ওহম","ওয়াট"],2,"Resistance is measured in ohms (Ω).","রোধ মাপা হয় ওহমে (Ω)।"),
+ B(9,10,"Acceleration due to gravity on Earth is about…","পৃথিবীতে অভিকর্ষজ ত্বরণ প্রায়…",["9.8 m/s²","98 m/s²","1 m/s²","3 × 10⁸ m/s²"],["৯.৮ মি/সে²","৯৮ মি/সে²","১ মি/সে²","৩ × ১০⁸ মি/সে²"],0,"g ≈ 9.8 m/s². 3 × 10⁸ m/s is the speed of light.","g ≈ ৯.৮ মি/সে²। ৩ × ১০⁸ মি/সে হলো আলোর বেগ।"),
+ B(9,10,"Kinetic energy = ?","গতিশক্তি = ?",["mgh","½mv²","mv","ma"],["mgh","½mv²","mv","ma"],1,"Kinetic energy = ½ × mass × velocity². mgh is potential energy.","গতিশক্তি = ½ × ভর × বেগ²। mgh হলো বিভবশক্তি।"),
+ B(9,10,"Which part of the cell releases energy?","কোষের কোন অংশ শক্তি উৎপন্ন করে?",["Nucleus","Mitochondria","Cell wall","Vacuole"],["নিউক্লিয়াস","মাইটোকন্ড্রিয়া","কোষপ্রাচীর","কোষগহ্বর"],1,"Mitochondria are called the powerhouse of the cell.","মাইটোকন্ড্রিয়াকে কোষের শক্তিঘর বলা হয়।"),
+ B(9,10,"Insulin is made in the…","ইনসুলিন তৈরি হয়…",["Liver","Pancreas","Kidney","Stomach"],["যকৃতে","অগ্ন্যাশয়ে","বৃক্কে","পাকস্থলীতে"],1,"The pancreas makes insulin, which controls blood sugar.","অগ্ন্যাশয় ইনসুলিন তৈরি করে, যা রক্তে শর্করা নিয়ন্ত্রণ করে।"),
+ B(9,10,"Chemical symbol of sodium?","সোডিয়ামের প্রতীক কী?",["S","So","Na","Sd"],["S","So","Na","Sd"],2,"Sodium's symbol Na comes from its Latin name, natrium.","সোডিয়ামের প্রতীক Na, এসেছে লাতিন নাম ন্যাট্রিয়াম থেকে।"),
+ B(9,10,"Iron rusts when it meets…","লোহায় মরিচা পড়ে যখন এটি পায়…",["Water and oxygen","Only sunlight","Only nitrogen","Only heat"],["পানি ও অক্সিজেন","শুধু সূর্যালোক","শুধু নাইট্রোজেন","শুধু তাপ"],0,"Rusting needs both water and oxygen. Paint stops it.","মরিচা পড়তে পানি ও অক্সিজেন দুটোই লাগে। রং করলে মরিচা পড়ে না।"),
+ B(9,10,"Which lens corrects short sight (myopia)?","ক্ষীণদৃষ্টি (মায়োপিয়া) সংশোধনে কোন লেন্স লাগে?",["Convex","Concave","Plane glass","Prism"],["উত্তল","অবতল","সমতল কাচ","প্রিজম"],1,"A concave lens corrects short sight; a convex lens corrects long sight.","অবতল লেন্স ক্ষীণদৃষ্টি, উত্তল লেন্স দূরদৃষ্টি সংশোধন করে।"),
+ B(9,10,"In a covalent bond, atoms…","সমযোজী বন্ধনে পরমাণুগুলো…",["Share electrons","Give away all protons","Share neutrons","Repel"],["ইলেকট্রন শেয়ার করে","সব প্রোটন দিয়ে দেয়","নিউট্রন শেয়ার করে","বিকর্ষণ করে"],0,"Covalent bonds form when atoms share electrons.","পরমাণুগুলো ইলেকট্রন শেয়ার করলে সমযোজী বন্ধন হয়।")
+];
+const BAN_BANK=[
+ BB(3,10,"'সূর্য'-এর সমার্থক শব্দ কোনটি?",["রবি","শশী","বারি","তরু"],0,"সূর্যের সমার্থক: রবি, ভানু, দিবাকর।"),
+ BB(3,10,"'চাঁদ'-এর সমার্থক শব্দ কোনটি?",["অম্বর","শশী","পুষ্প","ধরা"],1,"চাঁদের সমার্থক: শশী, চন্দ্র, সুধাংশু।"),
+ BB(3,10,"'পানি'-এর সমার্থক শব্দ কোনটি?",["বারি","গগন","তরু","নিশি"],0,"পানির সমার্থক: জল, বারি, সলিল।"),
+ BB(3,10,"'গাছ'-এর সমার্থক শব্দ কোনটি?",["বৃক্ষ","কুসুম","মিত্র","জননী"],0,"গাছের সমার্থক: বৃক্ষ, তরু, বিটপী।"),
+ BB(3,10,"'ফুল'-এর সমার্থক শব্দ কোনটি?",["পুষ্প","নিশি","বারি","শশী"],0,"ফুলের সমার্থক: পুষ্প, কুসুম।"),
+ BB(3,10,"'আকাশ'-এর সমার্থক শব্দ কোনটি?",["গগন","ধরা","তরু","বারি"],0,"আকাশের সমার্থক: গগন, অম্বর, নভ।"),
+ BB(3,10,"'পৃথিবী'-এর সমার্থক শব্দ কোনটি?",["ধরা","শশী","রবি","নিশি"],0,"পৃথিবীর সমার্থক: ধরা, বসুধা, ধরণী।"),
+ BB(3,10,"'রাত'-এর সমার্থক শব্দ কোনটি?",["নিশি","দিবা","প্রভাত","গগন"],0,"রাতের সমার্থক: নিশি, রাত্রি, যামিনী।"),
+ BB(3,10,"'মা'-এর সমার্থক শব্দ কোনটি?",["জননী","ভগিনী","সখী","কন্যা"],0,"মায়ের সমার্থক: জননী, মাতা, প্রসূতি।"),
+ BB(3,10,"'বন্ধু'-এর সমার্থক শব্দ কোনটি?",["মিত্র","শত্রু","অরি","পর"],0,"বন্ধুর সমার্থক: মিত্র, সখা, সুহৃদ।"),
+ BB(2,10,"'আলো'-এর বিপরীত শব্দ কোনটি?",["অন্ধকার","দিন","রোদ","সকাল"],0,"আলো ↔ অন্ধকার।"),
+ BB(2,10,"'সুখ'-এর বিপরীত শব্দ কোনটি?",["দুঃখ","আনন্দ","হাসি","শান্তি"],0,"সুখ ↔ দুঃখ।"),
+ BB(2,10,"'ধনী'-এর বিপরীত শব্দ কোনটি?",["দরিদ্র","বড়","সুন্দর","শিক্ষিত"],0,"ধনী ↔ দরিদ্র।"),
+ BB(2,10,"'উঁচু'-এর বিপরীত শব্দ কোনটি?",["নিচু","বড়","দূর","লম্বা"],0,"উঁচু ↔ নিচু।"),
+ BB(3,10,"'জয়'-এর বিপরীত শব্দ কোনটি?",["পরাজয়","বিজয়","সাহস","খুশি"],0,"জয় ↔ পরাজয়।"),
+ BB(3,10,"'সত্য'-এর বিপরীত শব্দ কোনটি?",["মিথ্যা","সঠিক","ভালো","সৎ"],0,"সত্য ↔ মিথ্যা।"),
+ BB(4,10,"'স্বাধীন'-এর বিপরীত শব্দ কোনটি?",["পরাধীন","স্বদেশ","মুক্ত","বিদেশ"],0,"স্বাধীন ↔ পরাধীন।"),
+ BB(5,10,"'উন্নতি'-এর বিপরীত শব্দ কোনটি?",["অবনতি","প্রগতি","বৃদ্ধি","সাফল্য"],0,"উন্নতি ↔ অবনতি।"),
+ BB(5,10,"'আকর্ষণ'-এর বিপরীত শব্দ কোনটি?",["বিকর্ষণ","টান","প্রকর্ষণ","আগমন"],0,"আকর্ষণ ↔ বিকর্ষণ।"),
+ BB(4,10,"শুদ্ধ বানান কোনটি?",["পরীক্ষা","পরিক্ষা","পরীখ্যা","পরিক্খা"],0,"শুদ্ধ বানান: পরীক্ষা (রী ও ক্ষ)।"),
+ BB(5,10,"শুদ্ধ বানান কোনটি?",["উজ্জ্বল","উজ্জল","উজ্বল","উজজল"],0,"শুদ্ধ বানান: উজ্জ্বল।"),
+ BB(5,10,"শুদ্ধ বানান কোনটি?",["মুহূর্ত","মুহুর্ত","মূহুর্ত","মুহুর্থ"],0,"শুদ্ধ বানান: মুহূর্ত (হু-তে দীর্ঘ ঊ-কার)।"),
+ BB(4,10,"শুদ্ধ বানান কোনটি?",["পুরস্কার","পুরষ্কার","পুরস্কর","পুরশকার"],0,"শুদ্ধ বানান: পুরস্কার।"),
+ BB(5,10,"শুদ্ধ বানান কোনটি?",["শ্রদ্ধা","শ্রধ্যা","স্রদ্ধা","শ্রদ্দা"],0,"শুদ্ধ বানান: শ্রদ্ধা।"),
+ BB(6,10,"শুদ্ধ বানান কোনটি?",["দারিদ্র্য","দারিদ্রতা","দারিদ্র","দারীদ্র্য"],0,"শুদ্ধ বানান: দারিদ্র্য। 'দারিদ্রতা' ভুল।"),
+ BB(4,10,"শুদ্ধ বানান কোনটি?",["স্বাস্থ্য","সাস্থ্য","স্বাস্থ","স্বাস্থ্যো"],0,"শুদ্ধ বানান: স্বাস্থ্য।"),
+ BB(6,10,"শুদ্ধ বানান কোনটি?",["ভৌগোলিক","ভৌগলিক","ভোগোলিক","ভৌগলীক"],0,"শুদ্ধ বানান: ভৌগোলিক।"),
+ BB(2,8,"'শিক্ষক'-এর স্ত্রীবাচক শব্দ কোনটি?",["শিক্ষিকা","শিক্ষাত্রী","শিক্ষকী","শিক্ষানী"],0,"শিক্ষক → শিক্ষিকা।"),
+ BB(2,8,"'রাজা'-এর স্ত্রীবাচক শব্দ কোনটি?",["রানি","রাজী","রাজিকা","রাজনী"],0,"রাজা → রানি।"),
+ BB(2,8,"'বাঘ'-এর স্ত্রীবাচক শব্দ কোনটি?",["বাঘিনী","বাঘী","বাঘা","বাঘিকা"],0,"বাঘ → বাঘিনী।"),
+ BB(2,8,"'ছাত্র'-এর স্ত্রীবাচক শব্দ কোনটি?",["ছাত্রী","ছাত্রা","ছাত্রিকা","ছাত্রিনী"],0,"ছাত্র → ছাত্রী।"),
+ BB(3,8,"'দেব'-এর স্ত্রীবাচক শব্দ কোনটি?",["দেবী","দেবা","দেবিকা","দেবনী"],0,"দেব → দেবী।")
+];
+const BGS_BANK=[
+ B(1,10,"What is the capital of Bangladesh?","বাংলাদেশের রাজধানীর নাম কী?",["Chattogram","Dhaka","Khulna","Rajshahi"],["চট্টগ্রাম","ঢাকা","খুলনা","রাজশাহী"],1,"Dhaka is the capital of Bangladesh.","ঢাকা বাংলাদেশের রাজধানী।"),
+ B(3,10,"How many divisions does Bangladesh have?","বাংলাদেশে কয়টি বিভাগ?",["6","7","8","10"],["৬","৭","৮","১০"],2,"Bangladesh has 8 divisions and 64 districts.","বাংলাদেশে ৮টি বিভাগ ও ৬৪টি জেলা।"),
+ B(3,10,"How many districts does Bangladesh have?","বাংলাদেশে কয়টি জেলা?",["54","64","68","74"],["৫৪","৬৪","৬৮","৭৪"],1,"Bangladesh has 64 districts.","বাংলাদেশে ৬৪টি জেলা।"),
+ B(2,10,"What is the national language of Bangladesh?","বাংলাদেশের রাষ্ট্রভাষা কী?",["English","Bangla","Urdu","Hindi"],["ইংরেজি","বাংলা","উর্দু","হিন্দি"],1,"Bangla is the state language.","বাংলা রাষ্ট্রভাষা।"),
+ B(2,10,"International Mother Language Day is on…","আন্তর্জাতিক মাতৃভাষা দিবস কবে?",["21 February","26 March","16 December","1 May"],["২১ ফেব্রুয়ারি","২৬ মার্চ","১৬ ডিসেম্বর","১ মে"],0,"21 February remembers the Language Movement of 1952.","২১ ফেব্রুয়ারি ১৯৫২ সালের ভাষা আন্দোলনের স্মরণে।"),
+ B(3,10,"In which year was the Language Movement?","ভাষা আন্দোলন কোন সালে হয়েছিল?",["1947","1952","1966","1971"],["১৯৪৭","১৯৫২","১৯৬৬","১৯৭১"],1,"The Language Movement was in 1952.","ভাষা আন্দোলন হয়েছিল ১৯৫২ সালে।"),
+ B(2,10,"Independence Day of Bangladesh is…","বাংলাদেশের স্বাধীনতা দিবস কবে?",["21 February","26 March","16 December","14 April"],["২১ ফেব্রুয়ারি","২৬ মার্চ","১৬ ডিসেম্বর","১৪ এপ্রিল"],1,"Independence Day is 26 March.","স্বাধীনতা দিবস ২৬ মার্চ।"),
+ B(2,10,"Victory Day of Bangladesh is…","বাংলাদেশের বিজয় দিবস কবে?",["26 March","16 December","21 February","15 August"],["২৬ মার্চ","১৬ ডিসেম্বর","২১ ফেব্রুয়ারি","১৫ আগস্ট"],1,"Victory Day is 16 December 1971.","বিজয় দিবস ১৬ ডিসেম্বর ১৯৭১।"),
+ B(3,10,"In which year did Bangladesh become independent?","বাংলাদেশ কোন সালে স্বাধীন হয়?",["1952","1969","1971","1975"],["১৯৫২","১৯৬৯","১৯৭১","১৯৭৫"],2,"The Liberation War ended in victory in 1971.","১৯৭১ সালে মুক্তিযুদ্ধে বিজয়ের মাধ্যমে।"),
+ B(1,10,"The national flower of Bangladesh is…","বাংলাদেশের জাতীয় ফুল কী?",["Rose","Water lily (shapla)","Lotus","Jasmine"],["গোলাপ","শাপলা","পদ্ম","জুঁই"],1,"The water lily (shapla) is the national flower.","শাপলা জাতীয় ফুল।"),
+ B(1,10,"The national fruit of Bangladesh is…","বাংলাদেশের জাতীয় ফল কী?",["Mango","Jackfruit","Banana","Lychee"],["আম","কাঁঠাল","কলা","লিচু"],1,"Jackfruit is the national fruit.","কাঁঠাল জাতীয় ফল।"),
+ B(1,10,"The national animal of Bangladesh is…","বাংলাদেশের জাতীয় পশু কী?",["Elephant","Royal Bengal tiger","Deer","Cow"],["হাতি","রয়েল বেঙ্গল টাইগার","হরিণ","গরু"],1,"The Royal Bengal tiger, which lives in the Sundarbans.","রয়েল বেঙ্গল টাইগার, যা সুন্দরবনে থাকে।"),
+ B(1,10,"The national bird of Bangladesh is…","বাংলাদেশের জাতীয় পাখি কী?",["Crow","Magpie robin (doyel)","Parrot","Kingfisher"],["কাক","দোয়েল","টিয়া","মাছরাঙা"],1,"The magpie robin (doyel) is the national bird.","দোয়েল জাতীয় পাখি।"),
+ B(1,10,"The national fish of Bangladesh is…","বাংলাদেশের জাতীয় মাছ কী?",["Rui","Hilsa","Koi","Pangas"],["রুই","ইলিশ","কই","পাঙাস"],1,"Hilsa (ilish) is the national fish.","ইলিশ জাতীয় মাছ।"),
+ B(3,10,"The largest mangrove forest in the world is…","পৃথিবীর বৃহত্তম ম্যানগ্রোভ বন কোনটি?",["Lawachara","Sundarbans","Bhawal","Madhupur"],["লাউয়াছড়া","সুন্দরবন","ভাওয়াল","মধুপুর"],1,"The Sundarbans, shared by Bangladesh and India.","সুন্দরবন, যা বাংলাদেশ ও ভারতে বিস্তৃত।"),
+ B(3,10,"Which bay lies south of Bangladesh?","বাংলাদেশের দক্ষিণে কোন উপসাগর?",["Bay of Bengal","Persian Gulf","Red Sea","Arabian Sea"],["বঙ্গোপসাগর","পারস্য উপসাগর","লোহিত সাগর","আরব সাগর"],0,"The Bay of Bengal lies to the south.","দক্ষিণে বঙ্গোপসাগর।"),
+ B(3,10,"Which two countries border Bangladesh?","কোন দুটি দেশের সাথে বাংলাদেশের সীমান্ত?",["India and Myanmar","India and Nepal","Bhutan and China","Myanmar and Thailand"],["ভারত ও মিয়ানমার","ভারত ও নেপাল","ভুটান ও চীন","মিয়ানমার ও থাইল্যান্ড"],0,"Bangladesh borders India and Myanmar.","বাংলাদেশের সীমান্ত ভারত ও মিয়ানমারের সাথে।"),
+ B(1,10,"The currency of Bangladesh is…","বাংলাদেশের মুদ্রার নাম কী?",["Rupee","Taka","Dollar","Riyal"],["রুপি","টাকা","ডলার","রিয়াল"],1,"Bangladesh's currency is the taka.","বাংলাদেশের মুদ্রা টাকা।"),
+ B(2,10,"How many seasons does Bangladesh have?","বাংলাদেশে কয়টি ঋতু?",["4","5","6","8"],["৪","৫","৬","৮"],2,"Bangladesh has six seasons.","বাংলাদেশে ছয়টি ঋতু।"),
+ B(3,10,"Who wrote the national anthem 'Amar Sonar Bangla'?","জাতীয় সংগীত 'আমার সোনার বাংলা'-এর রচয়িতা কে?",["Kazi Nazrul Islam","Rabindranath Tagore","Jasimuddin","Lalon"],["কাজী নজরুল ইসলাম","রবীন্দ্রনাথ ঠাকুর","জসীমউদ্দীন","লালন"],1,"Rabindranath Tagore wrote 'Amar Sonar Bangla'.","'আমার সোনার বাংলা' লিখেছেন রবীন্দ্রনাথ ঠাকুর।"),
+ B(3,10,"Who is the national poet of Bangladesh?","বাংলাদেশের জাতীয় কবি কে?",["Rabindranath Tagore","Kazi Nazrul Islam","Jibanananda Das","Sukanta"],["রবীন্দ্রনাথ ঠাকুর","কাজী নজরুল ইসলাম","জীবনানন্দ দাশ","সুকান্ত"],1,"Kazi Nazrul Islam is the national poet.","কাজী নজরুল ইসলাম জাতীয় কবি।"),
+ B(4,10,"Cox's Bazar is known for…","কক্সবাজার কেন বিখ্যাত?",["The world's longest natural sea beach","The highest mountain","The largest lake","Tea gardens"],["পৃথিবীর দীর্ঘতম প্রাকৃতিক সমুদ্রসৈকত","সবচেয়ে উঁচু পাহাড়","সবচেয়ে বড় হ্রদ","চা-বাগান"],0,"Cox's Bazar has the longest natural sea beach in the world.","কক্সবাজারে পৃথিবীর দীর্ঘতম প্রাকৃতিক সমুদ্রসৈকত।"),
+ B(5,10,"In which year did Bangladesh join the United Nations?","বাংলাদেশ কোন সালে জাতিসংঘের সদস্য হয়?",["1971","1972","1974","1980"],["১৯৭১","১৯৭২","১৯৭৪","১৯৮০"],2,"Bangladesh joined the UN on 17 September 1974.","বাংলাদেশ ১৭ সেপ্টেম্বর ১৯৭৪ সালে জাতিসংঘের সদস্য হয়।"),
+ B(4,10,"How many continents are there?","পৃথিবীতে কয়টি মহাদেশ?",["5","6","7","9"],["৫","৬","৭","৯"],2,"There are 7 continents. Asia is the largest.","মহাদেশ ৭টি। এশিয়া সবচেয়ে বড়।"),
+ B(4,10,"Which is the largest ocean?","সবচেয়ে বড় মহাসাগর কোনটি?",["Atlantic","Indian","Pacific","Arctic"],["আটলান্টিক","ভারত","প্রশান্ত","উত্তর মহাসাগর"],2,"The Pacific Ocean is the largest.","প্রশান্ত মহাসাগর সবচেয়ে বড়।"),
+ B(4,10,"Bangladesh is in which continent?","বাংলাদেশ কোন মহাদেশে?",["Africa","Asia","Europe","Australia"],["আফ্রিকা","এশিয়া","ইউরোপ","অস্ট্রেলিয়া"],1,"Bangladesh is in South Asia.","বাংলাদেশ দক্ষিণ এশিয়ায়।"),
+ B(6,10,"Where is the headquarters of the United Nations?","জাতিসংঘের সদর দপ্তর কোথায়?",["Geneva","New York","London","Paris"],["জেনেভা","নিউ ইয়র্ক","লন্ডন","প্যারিস"],1,"The UN headquarters is in New York.","জাতিসংঘের সদর দপ্তর নিউ ইয়র্কে।")
+];
+/* =====================================================================
+   শিক্ষক · Tutor: practise every subject, class 1 to 10
+   Maths questions are generated, so practice never runs out, and every
+   answer and every step of working is calculated by the app. English
+   words and a/an are generated from word lists; other questions come
+   from written sets with an explanation for each. 10 questions a round,
+   a hint before answering, the working after. Scores stay on the phone.
+   Content is marked for review by a teacher.
+   ===================================================================== */
+const VOCAB_GEN={id:"vocab",min:1,max:10,t:K("Word meanings","শব্দের অর্থ"),gen(){ const cls=S.cls||1; const pool=EN_WORDS.filter(w=>w[2]<=cls&&w[2]>=Math.max(1,cls-3)); const w=PICK(pool);
+  const others=shuffle(EN_WORDS.filter(x=>x[1]!==w[1]).map(x=>x[1]).filter((v,i,a)=>a.indexOf(v)===i)).slice(0,3);
+  return {q:K(`What does "${w[0]}" mean?`,`"${w[0]}" শব্দের অর্থ কী?`),a:w[1],opts:shuffle([w[1],...others]),steps:[K(`${w[0]} = ${w[1]}`,`${w[0]} = ${w[1]}`)],hint:null,say:w[0]}; }};
+const AN_GEN={id:"article",min:1,max:6,t:K("a or an?","a না an?"),gen(){ const [w,ans]=PICK(EN_AN), note=EN_AN_NOTE[w];
+  return {q:K(`___ ${w}`,`___ ${w}`),a:ans,opts:["a","an"],hint:K("Listen to the first sound, not the first letter.","প্রথম অক্ষর নয়, প্রথম ধ্বনি শুনুন।"),
+   steps:[note?K(note[0],note[1]):(ans==="an"?K(`"${w}" starts with a vowel sound (a, e, i, o, u), so: an ${w}.`,`"${w}" স্বরধ্বনি দিয়ে শুরু, তাই: an ${w}।`):K(`"${w}" starts with a consonant sound, so: a ${w}.`,`"${w}" ব্যঞ্জনধ্বনি দিয়ে শুরু, তাই: a ${w}।`))]}; }};
+const BANK_T=(id,t,bank,filter)=>({id,t,bank:filter?bank.filter(filter):bank});
+const TUTOR_SUBJECTS=[
+ {id:"math",p:"coins",c:"#5056e6",t:K("Maths","গণিত"),digits:true,topics:MATH_TOPICS},
+ {id:"eng",p:"talk",c:"#0b8a6a",t:K("English","ইংরেজি"),digits:false,topics:[VOCAB_GEN,AN_GEN,
+   BANK_T("plural",K("Plurals","বহুবচন (Plural)"),EN_BANK.plural),BANK_T("opposite",K("Opposite words","বিপরীত শব্দ (Opposite)"),EN_BANK.opposite),
+   BANK_T("tense",K("Verbs and tenses","ক্রিয়া ও কাল (Tense)"),EN_BANK.tense),BANK_T("prep",K("Prepositions","প্রিপোজিশন"),EN_BANK.prep)]},
+ {id:"sci",p:"greens",c:"#1d7a45",t:K("Science","বিজ্ঞান"),digits:true,topics:[
+   BANK_T("sci",K("Science quiz","বিজ্ঞান কুইজ"),SCI_BANK)]},
+ {id:"ban",p:"book",c:"#c41f63",t:K("Bangla","বাংলা"),digits:true,topics:[
+   BANK_T("syn",K("Words with the same meaning","সমার্থক শব্দ"),BAN_BANK,x=>/সমার্থক/.test(x.q.bn)),BANK_T("ant",K("Opposite words","বিপরীত শব্দ"),BAN_BANK,x=>/বিপরীত/.test(x.q.bn)),
+   BANK_T("spell",K("Correct spelling","শুদ্ধ বানান"),BAN_BANK,x=>/বানান/.test(x.q.bn)),BANK_T("gender",K("Feminine words","স্ত্রীবাচক শব্দ"),BAN_BANK,x=>/স্ত্রীবাচক/.test(x.q.bn))]},
+ {id:"bgs",p:"map",c:"#c2410c",t:K("Bangladesh & the World","বাংলাদেশ ও বিশ্বপরিচয়"),digits:true,topics:[
+   BANK_T("bgs",K("Bangladesh and the world quiz","বাংলাদেশ ও বিশ্ব কুইজ"),BGS_BANK)]}
+];
+const tSubj=id=>TUTOR_SUBJECTS.find(s=>s.id===id);
+/* Topics shown for a class: generated topics by class range; written sets when they have at least 4 questions for this class. */
+function tTopics(s,cls){ return s.topics.filter(t=>t.gen?(cls>=t.min&&cls<=t.max):t.bank.filter(b=>cls>=b.lo&&cls<=b.hi).length>=4); }
+S.tutorProg=store.get("tutorProg",{}); S.tt=null;
+const tKey=(s,t)=>`${s}-${t}-${S.cls}`;
+const tx2=(s,k)=>s.digits?tdig(L(k)):L(k);
+function tMake(s,t){
+  const cls=S.cls||1, N=10;
+  if(t.gen) return Array.from({length:N},()=>{ const g=t.gen(); const opts=g.opts.map(String); return {q:g.q,opts:opts.map(o=>K(o,o)),a:opts.indexOf(String(g.a)),steps:g.steps,hint:g.hint,say:g.say}; });
+  const pool=shuffle(t.bank.filter(b=>cls>=b.lo&&cls<=b.hi)).slice(0,N);
+  return pool.map(b=>{ const order=shuffle(b.o.map((_,i)=>i)); return {q:b.q,opts:order.map(i=>b.o[i]),a:order.indexOf(b.a),steps:[b.e],hint:null}; });
+}
+function tStart(sid,tid){ const s=tSubj(sid), t=s&&s.topics.find(x=>x.id===tid); if(!t) return; S.tt={sid,tid,qs:tMake(s,t),i:0,score:0,picked:null,hint:false}; }
+
+function viewTutorHub(){
+  EZ.say=[]; const cls=S.cls;
+  return `${backLink("#study",tx("Study","পড়াশোনা"))}
+  ${ezHero("ask","#5056e6",K("Tutor: practise every subject","শিক্ষক: প্রতিটি বিষয়ে অনুশীলন"),K("Pick your class and a subject. Answer 10 questions; after each one, see how to work it out. Works without internet.","শ্রেণি ও বিষয় বেছে নিন। ১০টি প্রশ্নের উত্তর দিন; প্রতিটির পরে দেখুন কীভাবে সমাধান করতে হয়। ইন্টারনেট ছাড়াই চলে।"))}
+  <section class="section" aria-labelledby="cls-h"><h2 class="ez-h2" id="cls-h">${tx("Your class","আপনার শ্রেণি")}</h2>
+    <div class="cls-row" role="group" aria-labelledby="cls-h">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" class="cls-btn" data-tcls="${n}" aria-pressed="${n===cls}">${n===9?num(9)+"–"+num(10):num(n)}</button>`).join("")}</div></section>
+  ${cls?`<section class="section"><h2 class="ez-h2">${tx("Choose a subject","বিষয় বেছে নিন")}</h2><div class="ez-hub">${TUTOR_SUBJECTS.map(s=>{ const n=tTopics(s,cls).length;
+      return n?`<a class="ez-tile" href="#tutor-${s.id}" style="--gc:${s.c}">${pic(s.p,s.c)}<b>${L(s.t)}</b><span>${tx(`${n} topic${n>1?"s":""}`,`${num(n)}টি বিষয়বস্তু`)}</span></a>`
+      :`<div class="ez-tile tt-off" style="--gc:${s.c}" aria-disabled="true">${pic(s.p,s.c)}<b>${L(s.t)}</b><span>${tx("From a higher class","উপরের শ্রেণি থেকে")}</span></div>`; }).join("")}</div></section>`
+    :`<p class="small muted">${tx("Pick your class to see the subjects.","বিষয় দেখতে শ্রেণি বেছে নিন।")}</p>`}
+  <p class="ez-note small">${tx("Practice questions written to match the NCTB books. A teacher has not reviewed them yet: if you find a mistake, please tell your teacher and the NariPath team.","এনসিটিবির বইয়ের সাথে মিলিয়ে লেখা অনুশীলনের প্রশ্ন। এখনো কোনো শিক্ষক পর্যালোচনা করেননি: ভুল পেলে আপনার শিক্ষক ও নারীপথ টিমকে জানান।")}</p>`;
+}
+function viewTutorSubject(sid){
+  const s=tSubj(sid); if(!s) return viewTutorHub(); const cls=S.cls||1;
+  EZ.say=[]; const list=tTopics(s,cls);
+  return `${backLink("#tutor",tx("Tutor","শিক্ষক"))}
+  <section class="ez-hero" style="--gc:${s.c}">${pic(s.p,s.c)}<div><h1>${L(s.t)}</h1><p>${S.cls===9?tx("Class 9–10","৯ম–১০ম শ্রেণি"):clsName(S.cls||1)}</p></div></section>
+  <ul class="lg-units">${list.map(t=>{ const best=S.tutorProg[tKey(sid,t.id)]||0; return `<li><a class="lg-unit ${best>=80?"done":""}" href="#tutor-${sid}-${t.id}" style="--gc:${s.c}">
+    <span class="lg-num" aria-hidden="true">${best>=80?"✓":"?"}</span>${pic(s.p,s.c)}<span><b>${L(t.t)}</b><span class="small muted">${t.gen?tx("New questions every time","প্রতিবার নতুন প্রশ্ন"):tx(`${t.bank.filter(b=>cls>=b.lo&&cls<=b.hi).length} questions`,`${num(t.bank.filter(b=>cls>=b.lo&&cls<=b.hi).length)}টি প্রশ্ন`)}${best?` · ${tx("best","সেরা")} ${num(best)}%`:""}</span></span>${icon("chev","chev")}</a></li>`; }).join("")}</ul>
+  <a class="continue" href="#study"><span class="small muted">${tx("Need the book?","বইটি দরকার?")}</span><b>${tx("Open your class's textbooks","আপনার শ্রেণির পাঠ্যবই খুলুন")}</b></a>`;
+}
+function viewTutorPractice(sid,tid){
+  const s=tSubj(sid), t=s&&s.topics.find(x=>x.id===tid); if(!t) return viewTutorSubject(sid);
+  if(!S.tt||S.tt.sid!==sid||S.tt.tid!==tid) tStart(sid,tid);
+  const q=S.tt; EZ.say=[];
+  const head=`${backLink("#tutor-"+sid,L(s.t))}<section class="section"><p class="small muted">${L(s.t)} · ${S.cls===9?tx("Class 9–10","৯ম–১০ম শ্রেণি"):clsName(S.cls||1)}</p><h1>${L(t.t)}</h1></section>`;
+  if(q.i>=q.qs.length){
+    const pct=Math.round(q.score/q.qs.length*100), pass=pct>=80;
+    return head+`<section class="section card lg-result ${pass?"pass":""}" aria-live="polite">${pic(pass?"check":"book",pass?"#0b8a6a":s.c)}
+      <h2 tabindex="-1" id="tt-res">${pass?tx("Well done!","শাবাশ!"):tx("Keep practising!","অনুশীলন চালিয়ে যান!")}</h2>
+      <p>${tx(`You got ${q.score} of ${q.qs.length} right.`,`${num(q.qs.length)}টির মধ্যে ${num(q.score)}টি ঠিক হয়েছে।`)}</p>
+      <div class="lg-act"><button type="button" class="btn primary" data-ttagain="1">${t.gen?tx("10 new questions","নতুন ১০টি প্রশ্ন"):tx("Practise again","আবার অনুশীলন")}</button><a class="btn ghost" href="#tutor-${sid}">${tx("Other topics","অন্য বিষয়বস্তু")}</a></div></section>`;
+  }
+  const cur=q.qs[q.i], picked=q.picked, ok=picked===cur.a;
+  const qText=tx2(s,cur.q);
+  return head+`<section class="section card lg-quiz tt-quiz" style="--gc:${s.c}" aria-labelledby="tt-qh">
+    <div class="tt-top"><p class="small muted" id="tt-qh">${tx(`Question ${q.i+1} of ${q.qs.length}`,`প্রশ্ন ${num(q.i+1)} / ${num(q.qs.length)}`)}</p><span class="tt-score small">✓ ${num(q.score)}</span></div>
+    <div class="tt-bar" aria-hidden="true"><i style="width:${q.i/q.qs.length*100}%"></i></div>
+    <p class="tt-q" ${sid==="eng"?'lang="en"':""}>${esc(qText)}</p>
+    ${sid!=="eng"?ezSayBtn(raw(cur.q)):""}
+    <div class="lg-opts" role="group" aria-label="${tx("Choices","উত্তরগুলো")}">${cur.opts.map((o,i)=>{ const st=picked!=null?(i===cur.a?"right":(i===picked?"wrong":"")):"";
+      return `<button type="button" class="lg-opt ${st}" data-ttans="${i}" ${picked!=null?"disabled":""} aria-pressed="${picked===i}">${esc(tx2(s,o))}${st==="right"?" ✓":st==="wrong"?" ✗":""}</button>`; }).join("")}</div>
+    ${picked==null&&cur.hint?(q.hint?`<p class="tt-hint" role="status">💡 ${esc(tx2(s,cur.hint))}</p>`:`<button type="button" class="btn ghost tt-hintbtn" data-tthint="1">💡 ${tx("Show a hint","একটু সাহায্য")}</button>`):""}
+    ${picked!=null?`<div class="lg-fb ${ok?"ok":"no"}" role="status"><b>${ok?tx("Correct!","ঠিক!"):tx("Not quite.","হয়নি।")}</b> ${ok?"":tx("The answer is","সঠিক উত্তর")+": <b>"+esc(tx2(s,cur.opts[cur.a]))+"</b>"}
+        <ol class="tt-steps">${cur.steps.map(st=>`<li>${esc(tx2(s,st))}</li>`).join("")}</ol></div>
+      <button type="button" class="btn primary lg-next" data-ttnext="1">${q.i+1<q.qs.length?tx("Next question","পরের প্রশ্ন"):tx("See my score","ফলাফল দেখুন")} →</button>`:""}
+  </section>`;
+}
+function viewTutor(r){
+  const mm=r.match(/^tutor(?:-([a-z]+))?(?:-([a-z0-9]+))?$/);
+  if(!mm||!mm[1]) return viewTutorHub();
+  if(!S.cls){ S.cls=store.get("cls",0)||0; if(!S.cls) return viewTutorHub(); }
+  return mm[2]?viewTutorPractice(mm[1],mm[2]):viewTutorSubject(mm[1]);
+}
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-tcls]"); if(c){ S.cls=+c.dataset.tcls; store.set("cls",S.cls); S.tt=null; render(); const n=document.querySelector(`[data-tcls="${S.cls}"]`); if(n) n.focus({preventScroll:true}); return; }
+  const h=e.target.closest("[data-tthint]"); if(h&&S.tt){ S.tt.hint=true; render(); const p=document.querySelector(".tt-hint"); if(p){ p.setAttribute("tabindex","-1"); p.focus(); } return; }
+  const a=e.target.closest("[data-ttans]"); if(a&&S.tt&&S.tt.picked==null){ const q=S.tt, cur=q.qs[q.i]; q.picked=+a.dataset.ttans; if(q.picked===cur.a) q.score++; render();
+    const r=document.querySelector(".lg-opt.right"); if(q.picked===cur.a&&r) celebrate(r); const nx=document.querySelector("[data-ttnext]"); if(nx) nx.focus(); return; }
+  const nx=e.target.closest("[data-ttnext]"); if(nx&&S.tt){ const q=S.tt; q.i++; q.picked=null; q.hint=false;
+    if(q.i>=q.qs.length){ const pct=Math.round(q.score/q.qs.length*100), k=tKey(q.sid,q.tid); if(pct>(S.tutorProg[k]||0)){ S.tutorProg[k]=pct; store.set("tutorProg",S.tutorProg); } }
+    render(); window.scrollTo(0,0); const f=document.getElementById(q.i<q.qs.length?"tt-qh":"tt-res"); if(f){ f.setAttribute("tabindex","-1"); f.focus({preventScroll:true}); if(q.i>=q.qs.length&&q.score/q.qs.length>=0.8) celebrate(f); } return; }
+  if(e.target.closest("[data-ttagain]")&&S.tt){ tStart(S.tt.sid,S.tt.tid); render(); window.scrollTo(0,0); return; }
+});
+window.addEventListener("hashchange",()=>{ if(!route().startsWith("tutor-")||(S.tt&&route()!==`tutor-${S.tt.sid}-${S.tt.tid}`)) S.tt=null; });
+function tutorCard(){
+  return `<a class="ps-banner ez-banner tutor-banner" href="#tutor" style="--gc:#5056e6">${pic("ask","#5056e6")}<span><b>${tx("Tutor: practise every subject","শিক্ষক: প্রতিটি বিষয়ে অনুশীলন")}</b><span>${tx("Maths, English, Science, Bangla, Bangladesh & the World, with step-by-step answers","গণিত, ইংরেজি, বিজ্ঞান, বাংলা, বাংলাদেশ ও বিশ্বপরিচয়: ধাপে ধাপে সমাধানসহ")}</span></span>${icon("chev","chev")}</a>`;
+}
+
 /* ---------- Map ---------- */
 S.mapSel=""; S.mapDiv=""; S.mapVB=null; S.mapCoast=false;
 const PLACES_EN=r=>{ const ad=r.address&&r.address.en||"", nm=r.name.en, place=ad&&nm.includes(ad)?nm:(ad?(ad.includes(nm)?ad:nm+", "+ad):nm);
@@ -6676,7 +7088,7 @@ function render(){
   if(fn){ let framed=false; try{framed=window.self!==window.top}catch(e){framed=true}
     if(framed){ fn.hidden=false; fn.innerHTML=`<span>${S.lang==="bn"?"কল ও বাংলা ভয়েস ঠিকমতো চালাতে ফোনের ব্রাউজারে খুলুন:":"For calling and Bangla voice, open NariPath in your phone browser:"} <b>syadanusratnahar-max.github.io/naripath</b> ${copyBtn("https://syadanusratnahar-max.github.io/naripath/").replace(t("copyNum")+"</button>",(S.lang==="bn"?"লিংক কপি":"Copy link")+"</button>")}</span><button type="button" id="frame-close" aria-label="${t("dismiss")}">✕</button>`; } }
   setListenUI();
-  const tab = (r.startsWith("r-")||r==="explore"||r==="district") ? "explore" : (r==="learn"||r==="words"||r==="study"||r.startsWith("g-")||r.startsWith("period")) ? "learn" : (r==="path"||r==="apps") ? "path" : (r==="about"||r==="gaps"||r==="settings") ? "settings" : "home";
+  const tab = (r.startsWith("r-")||r==="explore"||r==="district") ? "explore" : (r==="learn"||r==="words"||r==="study"||r==="tutor"||r.startsWith("tutor-")||r.startsWith("g-")||r.startsWith("period")) ? "learn" : (r==="path"||r==="apps") ? "path" : (r==="about"||r==="gaps"||r==="settings") ? "settings" : "home";
   const TABS=[["home","home"],["explore","search"],["learn","learn"],["path","list"],["settings","gear"]];
   const ti=Math.max(0,TABS.findIndex(([k])=>k===tab));
   const prevTi = typeof window.__ti==="number" ? window.__ti : ti;
@@ -6719,6 +7131,7 @@ function render(){
   else if(r==="words") html=viewWords();
   else if(r==="health") html=viewHealth();
   else if(r==="study") html=viewStudy();
+  else if(r==="tutor"||r.startsWith("tutor-")) html=viewTutor(r);
   else if(r==="lang"||r.startsWith("lang-")) html=viewLang(r);
   else if(r==="sick") html=viewSick();
   else if(r==="dengue") html=viewDengue();
@@ -6766,7 +7179,7 @@ document.addEventListener("click",e=>{
     location.hash="path";setTimeout(()=>{const a=document.getElementById("path-"+id);if(a)a.scrollIntoView({block:"start"});},30);return;}
   if(el.dataset.rmpath){delete S.paths[el.dataset.rmpath];persist();render();return;}
   if(el.id==="clear-btn"){ if(!S.clearArmed){S.clearArmed=true;render();return;}
-    S.cls=0;S.booksSaved=[];S.langProg={};S.langOff={};S.saved=[];S.paths={};S.plans={};S.reminders=[];S.apps=[];S.mig={before:[],abroad:[],home:[]};S.dis={before:[],during:[],after:[]};S.ps={done:[],card:0,check:null};S.pss=[];S.pcal={days:[],pin:null};S.pcalOpen=false;S.a11y=Object.assign({},A11Y_DEFAULT);applyA11y();S.reports=[];S.hide=false;S.revealed=false;S.clearArmed=false;store.clear();store.set("saved",[]);store.set("paths",{});S.flash=t("cleared");render();return;}
+    S.cls=0;S.booksSaved=[];S.langProg={};S.langOff={};S.tutorProg={};S.saved=[];S.paths={};S.plans={};S.reminders=[];S.apps=[];S.mig={before:[],abroad:[],home:[]};S.dis={before:[],during:[],after:[]};S.ps={done:[],card:0,check:null};S.pss=[];S.pcal={days:[],pin:null};S.pcalOpen=false;S.a11y=Object.assign({},A11Y_DEFAULT);applyA11y();S.reports=[];S.hide=false;S.revealed=false;S.clearArmed=false;store.clear();store.set("saved",[]);store.set("paths",{});S.flash=t("cleared");render();return;}
   if(el.id==="nav-go"){S.nav.district=document.getElementById("nav-district").value;S.nav.freeFirst=document.getElementById("nav-free").checked;S.nav.done=true;render();window.scrollTo(0,0);return;}
   if(el.id==="nav-restart"){location.hash="home";return;}
 });
