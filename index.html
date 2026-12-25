@@ -1425,6 +1425,100 @@ html[data-motion="reduce"] .bars i{animation:none;height:70%}
 .tt-hintbtn{justify-self:start}
 .tt-steps{margin:8px 0 0;padding-left:22px;line-height:1.7}
 .tutor-banner{margin-bottom:14px}
+
+/* =====================================================================
+   Standard look (Dec 2026): one card, one icon style, even spacing,
+   one Bangla font, a plain app bar and tab bar. Comes last so it wins.
+   ===================================================================== */
+:root{--display:var(--body);--sp1:8px;--sp2:16px;--sp3:24px;--rc:14px;--ri:12px;--sh1:0 1px 2px rgba(28,20,52,.06)}
+/* One font: Hind Siliguri, three sizes */
+h1,h2,h3,.brand b,.res h3,.continue b,.detail h3,.guide-steps li h2,.guide-steps li h3,.helpline .num,.mig-facts b,.pillar b,.quick a b,.signals b,.tile b,.allow-amt,.aa{font-family:var(--body)!important}
+main h1,.ez-hero h1{font-size:1.5rem!important;font-weight:700!important;line-height:1.25!important;color:var(--text)!important;letter-spacing:0}
+main h2,.ez-h2{font-size:1.15rem!important;font-weight:600!important;line-height:1.3!important}
+main h3,.res h3,.continue b,.detail h3,.guide-steps li h3{font-size:1rem!important;font-weight:600!important;line-height:1.35!important}
+.brand b{font-weight:700!important}
+.helpline .num,.mig-facts b,.tile b,.allow-amt{font-weight:700!important}
+/* Even spacing */
+main#view{gap:var(--sp2)!important}
+main#view>*{margin-top:0!important;margin-bottom:0!important}
+main#view>.section{display:flex;flex-direction:column;gap:12px}
+main#view>h2{margin-top:var(--sp1)!important}
+main#view>h2+p,main#view>h2+.list,main#view>p+.list{margin-top:-8px!important}
+.list,.ez-hub,.bl-tools,.lg-units,.lg-cards,.sit-list{gap:10px!important}
+/* One card, two sizes: a row and a tile */
+.card,.res,.ps-banner,.bl-tool,.lg-unit,.lg-card,.continue,.ez-tile,.sit,.set-link,.issue{background:var(--surface)!important;background-image:none!important;border:1px solid var(--line)!important;border-radius:var(--rc)!important;box-shadow:var(--sh1)!important}
+.res,.ps-banner,.bl-tool,.lg-unit,.lg-card,.continue{padding:14px 16px!important}
+.res::before,.sit::before{display:none!important}
+.res:hover,.ps-banner:hover,.bl-tool:hover,.lg-unit:hover,.lg-card:hover,.ez-tile:hover,.sit:hover,a.card:hover{border-color:color-mix(in srgb,var(--primary) 45%,var(--line))!important;transform:none!important;box-shadow:var(--sh1)!important}
+.lg-unit.done{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))!important}
+.continue.due{border-color:color-mix(in srgb,var(--warn) 55%,var(--line))!important}
+/* rows */
+.ps-banner{grid-template-columns:48px 1fr 20px!important;gap:14px!important;margin:0!important;max-width:none}
+.ps-banner .ps-art,.ps-banner>.pic,.ez-banner .pic{width:48px!important;height:48px!important;border-radius:var(--ri)!important}
+.ps-banner .ps-art svg,.ps-banner>svg{width:48px!important;height:48px!important}
+.ps-banner b,.ez-banner b,:root[data-theme="dark"] .ps-banner b,:root[data-theme="dark"] .ez-banner b{color:var(--text)!important;font-size:1rem!important;font-weight:600!important}
+.ps-banner>span>span{font-size:.88rem!important}
+.ps-banner .chev,.bl-tool .chev,.lg-card .chev,.lg-unit .chev{color:var(--muted)!important}
+.bl-tool{grid-template-columns:auto 1fr auto!important}
+/* tiles */
+.ez-tile{padding:14px!important;gap:8px!important}
+.ez-tile b{font-size:1rem!important;font-weight:600!important}
+.ez-tile span{font-size:.86rem!important}
+.sit{min-height:0!important;padding:14px!important;gap:10px!important}
+.sit .ico{margin-top:0!important}
+/* page header: icon, title and line, no box */
+.ez-hero{background:none!important;border:0!important;box-shadow:none!important;padding:4px 0 0!important;border-radius:0!important;gap:14px!important}
+.ez-hero p{font-size:.98rem!important;color:var(--muted)}
+/* One icon style: line drawing on a soft square in the item's colour */
+.pic,.ico,.sv-ico{border-radius:var(--ri)!important;box-shadow:none!important;background:color-mix(in srgb,var(--pc,var(--primary)) 11%,var(--surface))!important;background-image:none!important}
+.pic{width:48px;height:48px}.pic svg{width:32px;height:32px}
+.ez-tile .pic,.ez-mini .pic{width:52px!important;height:52px!important}.ez-tile .pic svg,.ez-mini .pic svg{width:34px!important;height:34px!important}
+.ez-hero .pic{width:64px!important;height:64px!important;border-radius:16px!important;background:color-mix(in srgb,var(--gc,var(--primary)) 11%,var(--surface))!important}
+.ez-hero .pic svg{width:42px!important;height:42px!important}
+.bl-tool .pic,.lg-unit .pic{width:44px!important;height:44px!important}.bl-tool .pic svg,.lg-unit .pic svg{width:30px!important;height:30px!important}
+.pic svg [fill-opacity^=".1"],.pic svg [fill-opacity=".2"]{fill-opacity:0}
+.ico{width:44px!important;height:44px!important}.ico svg{width:22px!important;height:22px!important}
+.sv-ico{width:52px!important;height:52px!important;color:var(--c2)!important;background:color-mix(in srgb,var(--c2) 11%,var(--surface))!important}
+.sv-ico svg{width:26px!important;height:26px!important;stroke-width:1.8!important}
+.sv-ico svg *{fill:none!important}
+:root[data-theme="dark"] .sv-ico{color:var(--c1)!important;background:color-mix(in srgb,var(--c1) 14%,var(--surface))!important}
+.svc .sv-l{font-size:.8rem!important;font-weight:500;color:var(--text)}
+/* Top bar: logo, listen, exit, language; a second row with back and the page title */
+header.top{flex-wrap:wrap;row-gap:0}
+header.top .listen{position:static!important;display:inline-grid;place-items:center;width:40px;height:40px;min-height:40px;padding:0!important;border-radius:50%!important;background:color-mix(in srgb,var(--primary) 10%,var(--surface))!important;color:var(--primary)!important;box-shadow:none!important;flex:none}
+header.top .listen svg{width:20px;height:20px}
+header.top .listen.on{background:var(--primary)!important;color:var(--surface)!important}
+header.top .listen .ls-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pagebar{flex-basis:100%;display:flex;align-items:center;gap:6px;margin:8px -4px -2px;padding-top:8px;border-top:1px solid var(--line);min-width:0}
+.pagebar[hidden]{display:none}
+.pb-back{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--text);flex:none;text-decoration:none}
+.pb-back svg{width:22px;height:22px}
+.pb-back:hover{background:color-mix(in srgb,var(--primary) 8%,transparent)}
+.pb-title{font-weight:600;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+main a.back.bk-moved{display:none!important}
+@media (max-width:420px){ header.top .brand b{display:none} }
+/* Tab bar: plain, full width, fixed to the bottom on phones */
+@media (max-width:959px){
+  nav.tabs{position:fixed!important;left:0!important;right:0!important;bottom:0!important;transform:none!important;width:100%!important;border-radius:0!important;border:0!important;border-top:1px solid var(--line)!important;box-shadow:none!important;background:var(--surface)!important;backdrop-filter:none!important;padding:4px 4px calc(4px + env(safe-area-inset-bottom))!important}
+  main#view{padding-bottom:96px!important}
+}
+nav.tabs .pill{display:none!important}
+nav.tabs a{border-radius:12px;padding:6px 2px 6px!important;color:var(--muted)!important;font-weight:500}
+nav.tabs a svg{box-sizing:content-box;padding:4px 16px;border-radius:999px}
+nav.tabs a[aria-current="page"],:root[data-theme="dark"] nav.tabs a[aria-current="page"]{color:var(--primary)!important;font-weight:600;background:none!important;box-shadow:none!important}
+nav.tabs a[aria-current="page"] svg{background:color-mix(in srgb,var(--primary) 14%,transparent)}
+@media (min-width:960px){
+  nav.tabs a svg{padding:0;background:none!important}
+  nav.tabs a[aria-current="page"]{background:color-mix(in srgb,var(--primary) 12%,transparent)!important}
+}
+.band h1{font-size:1.9rem!important;max-width:18ch!important;line-height:1.2!important}
+@media (min-width:960px){ .band h1{font-size:2.4rem!important} }
+.bl-mic .pic,.ez-verdict>.pic,.ez-q>.pic{background:none!important}
+.ps-banner>svg.chev,.ps-banner>svg:last-child{width:18px!important;height:18px!important;color:var(--muted)!important}
+.pc-mini{width:48px!important;height:48px!important;border-radius:var(--ri)!important;background:color-mix(in srgb,#e23a7a 11%,var(--surface))!important;color:#c41f63!important;box-shadow:none!important}
+.pc-mini svg{width:24px!important;height:24px!important}
+:root[data-theme="dark"] .pc-mini{color:#ff9cc4!important}
+.ez-hero{align-items:start!important}
 </style>
 </head>
 <body>
@@ -1436,6 +1530,7 @@ html[data-motion="reduce"] .bars i{animation:none;height:70%}
       <b>Nari<span>Path</span></b>
     </a>
     <div class="top-right">
+      <button id="listen" class="listen" type="button" aria-pressed="false"></button>
       <button type="button" class="qx" id="qx" aria-label="Quick exit: leave NariPath now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>বের হোন</span></button>
 
       <div class="lang" role="group" aria-label="Language">
@@ -1443,12 +1538,12 @@ html[data-motion="reduce"] .bars i{animation:none;height:70%}
         <button id="lang-en" type="button" data-lang="en">EN</button>
       </div>
     </div>
+    <div class="pagebar" id="pagebar" hidden></div>
   </header>
   <section class="demo-strip" id="demo-strip" aria-label="Prototype notice"></section>
   <div class="offline-note" id="offline-note" role="status" hidden></div>
   <div class="frame-note" id="frame-note" hidden></div>
   <main id="view" tabindex="-1"></main>
-  <button id="listen" class="listen" type="button" aria-pressed="false"></button>
   <nav class="tabs" id="tabs" aria-label="Main"></nav>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -2701,7 +2796,7 @@ function viewCheck(){
   const opt=(q,multi)=>Q_OPTS[q].map(([v,e,b])=>{
     const on = multi ? C.sit.includes(v) : C[q]===v;
     return `<button type="button" class="chip" data-q="${q}" data-v="${v}" aria-pressed="${on}">${en?e:b}</button>`}).join("");
-  const head=`<a class="back" href="#home">${icon("left").replace('class=""','style="width:18px;height:18px"')}${t("back")}</a>`;
+  const head=backLink("#home",t("back"));
   if(!C.done){
     const ready=C.goal&&C.age&&C.edu;
     return `<section class="section">${head}
@@ -3500,7 +3595,7 @@ function navTitle(){ const h=document.querySelector("main h1"); if(h) NAV.titles
 function backTo(href,label){ const st=NAV.stack, r=route(), prev=st.length>1&&st[st.length-1]===r?st[st.length-2]:"";
   if(prev&&prev!==r){ const ti=NAV.titles[prev]; const lab=prev==="home"?t("back"):(ti&&ti.en===(S.lang==="en")&&ti.t.length<=30?esc(ti.t):t("back")); return ["#"+prev,lab]; }
   return [href,label]; }
-const backLink=(href,label)=>{ const [h,l]=backTo(href,label); return `<a class="back" href="${h}">${icon("left").replace('class=""','style="width:18px;height:18px"')}${l}</a>`; };
+const backLink=(href,label)=>{ const [h,l]=backTo(href,label); return `<a class="back" data-bk href="${h}">${icon("left").replace('class=""','style="width:18px;height:18px"')}${l}</a>`; };
 function toolHero(cls,ic,title,sub){
   return `<section class="tool-hero ${cls}"><span class="th-ico">${icon(ic)}</span><h1>${title}</h1><p>${sub}</p></section>`;
 }
@@ -4454,8 +4549,9 @@ function phoneSay(text,voice,want,token){
 function setListenUI(){
   const b=document.getElementById("listen"); if(!b) return;
   b.innerHTML = speaking
-    ? `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>${t("stop")}`
-    : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>${t("listen")}`;
+    ? `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span class="ls-t">${t("stop")}</span>`
+    : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="ls-t">${t("listen")}</span>`;
+  b.setAttribute("aria-label", speaking?t("stop"):t("listen"));
   b.setAttribute("aria-pressed",speaking);
   b.classList.toggle("on",speaking);
 }
@@ -6273,7 +6369,7 @@ function viewHealth(){
   const all=HEALTH_GROUPS.flatMap(g=>g.items);
   return `${backLink("#home",t("back"))}
   ${ezHero("heart","#c41f63",K("Health","স্বাস্থ্য"),K("Everything about health in one place: illnesses, periods, mother and child, and where to get care.","স্বাস্থ্যের সবকিছু এক জায়গায়: অসুখ-বিসুখ, পিরিয়ড, মা ও শিশু, আর কোথায় চিকিৎসা পাবেন।"))}
-  <div class="hl-alert" role="note">${pic("mosquito","#d1452f")}<span><b>${tx("Dengue and measles are spreading","ডেঙ্গু ও হাম ছড়াচ্ছে")}</b><span>${tx("Know the danger signs. With a fever, think of dengue. Vaccinate children against measles.","বিপদচিহ্ন জেনে রাখুন। জ্বর হলে ডেঙ্গুর কথা ভাবুন। শিশুকে হামের টিকা দিন।")}</span></span>${icon("chev","chev")}</div>
+  <div class="hl-alert" role="note">${pic("mosquito","#d1452f")}<span><b>${tx("Dengue and measles are spreading","ডেঙ্গু ও হাম ছড়াচ্ছে")}</b><span>${tx("Know the danger signs. With a fever, think of dengue. Vaccinate children against measles.","বিপদচিহ্ন জেনে রাখুন। জ্বর হলে ডেঙ্গুর কথা ভাবুন। শিশুকে হামের টিকা দিন।")}</span></span></div>
   ${ezSayBtn(all.map(x=>raw(x.t)+"। "+raw(x.s)).join("।\n"),"wide")}
   ${HEALTH_GROUPS.map(g=>`<section class="section"><h2 class="ez-h2">${L(g.h)}</h2><div class="ez-hub">${g.items.map(x=>`<a class="ez-tile" href="#${x.r}" ${x.pillar?`data-pillar="${x.pillar}"`:""} style="--gc:${x.c}">${pic(x.p,x.c)}<b>${L(x.t)}</b><span>${L(x.s)}</span></a>`).join("")}</div></section>`).join("")}
   <section class="section"><h2 class="ez-h2">${tx("Talk to a doctor now","এখনই ডাক্তারের সাথে কথা বলুন")}</h2><div class="bl-calls">${ezCall("16263",tx("Shastho Batayon, free, 24 hours","স্বাস্থ্য বাতায়ন, বিনামূল্যে, ২৪ ঘণ্টা"))}${ezCall("999",tx("Emergency and ambulance","জরুরি সেবা ও অ্যাম্বুলেন্স"))}</div></section>
@@ -7069,8 +7165,19 @@ function focusKey(el){
   return null;
 }
 let renderedRoute=null;
+function pageBar(){
+  const pb=document.getElementById("pagebar"), m=document.getElementById("view"); if(!pb||!m) return;
+  const bk=m.querySelector("a.back[data-bk]");
+  if(!bk){ pb.hidden=true; pb.innerHTML=""; return; }
+  bk.classList.add("bk-moved");
+  const h=m.querySelector("h1"), lab=bk.textContent.replace(/\s+/g," ").trim();
+  const title=h?h.textContent.replace(/\s+/g," ").trim():lab;
+  const aria=lab===t("back")?lab:tx("Back to ","ফিরে যান: ")+lab;
+  pb.innerHTML=`<a class="pb-back" href="${esc(bk.getAttribute("href"))}" aria-label="${esc(aria)}">${icon("left")}</a><span class="pb-title">${esc(title)}</span>`;
+  pb.hidden=false;
+}
 function afterRender(r,fk){
-  navTitle();
+  navTitle(); pageBar();
   const view=document.getElementById("view"), h1=view.querySelector("h1");
   document.title=(h1?h1.innerText.trim()+" · ":"")+"NariPath";
   const sk=document.getElementById("skip"); if(sk) sk.textContent=S.lang==="bn"?"মূল অংশে যান":"Skip to main content";
