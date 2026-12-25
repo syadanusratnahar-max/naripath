@@ -498,7 +498,7 @@ html[data-simple="on"] .sv-l{font-size:.95rem;text-align:left}
 .sit{background:linear-gradient(170deg,color-mix(in srgb,var(--pc) 9%,var(--surface)) 0%,var(--surface) 70%)}
 
 /* ===== Map, mother and baby, disasters ===== */
-.svc{grid-template-columns:repeat(5,1fr);gap:14px 2px}
+.svc{grid-template-columns:repeat(4,1fr);gap:14px 2px}
 .svc .sv-ico{width:48px;height:48px;border-radius:16px}
 .svc .sv-l{font-size:.72rem}
 .sv9 .sv-ico{--c1:#ff8fc8;--c2:#b8327a} .sv10 .sv-ico{--c1:#7aa7ff;--c2:#2f4fb3}
@@ -939,7 +939,7 @@ html[data-theme] .aa.gear:hover svg{animation:none}
   .band .stitch{grid-column:2;grid-row:1 / span 3;margin-top:0}
   .band-search{max-width:680px;margin:-44px auto 0;width:100%}
   .sit-list{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .svc{grid-template-columns:repeat(10,1fr);padding:22px 12px}
+  .svc{grid-template-columns:repeat(8,1fr);padding:22px 12px}
   .svc .sv-ico{width:56px;height:56px}
   .svc .sv-l{font-size:.82rem}
   .pillars{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1437,7 +1437,7 @@ html[data-motion="reduce"] .bars i{animation:none;height:70%}
     </a>
     <div class="top-right">
       <button type="button" class="qx" id="qx" aria-label="Quick exit: leave NariPath now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>বের হোন</span></button>
-      <a class="aa gear" id="aa-btn" href="#settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
+
       <div class="lang" role="group" aria-label="Language">
         <button id="lang-bn" type="button" data-lang="bn">বাংলা</button>
         <button id="lang-en" type="button" data-lang="en">EN</button>
@@ -2311,7 +2311,7 @@ Object.assign(GSRC, {
   bankDocs:{en:"Jago News, What you need to open a bank account",bn:"জাগো নিউজ, ব্যাংক অ্যাকাউন্ট খুলতে যা লাগে",url:"https://www.jagonews24.com/en/biz-econ/news/97653"}
 });
 GUIDES.push(
- {id:"birthreg",kind:"doc",p:6,icon:"list",checked:"2026-11-18",
+ {id:"birthreg",kind:"doc",p:6,icon:"cert",checked:"2026-11-18",
   title:K("Birth registration","জন্মনিবন্ধন"),
   intro:K("Needed for school admission, an NID, a passport and many services.","স্কুলে ভর্তি, এনআইডি, পাসপোর্টসহ অনেক সেবার জন্য দরকার।"),
   facts:[[K("Fee","ফি"),K("Free within 45 days of birth. Tk 25 from 45 days to 5 years. Tk 50 after 5 years. Correcting the date of birth: Tk 100.","জন্মের ৪৫ দিনের মধ্যে বিনামূল্যে। ৪৫ দিন থেকে ৫ বছর: ২৫ টাকা। ৫ বছরের পর: ৫০ টাকা। জন্ম তারিখ সংশোধন: ১০০ টাকা।")],
@@ -2326,7 +2326,7 @@ GUIDES.push(
   ],
   related:["h333"], sources:["bdris","bdrisFee","crvs"]},
 
- {id:"nid",kind:"doc",p:6,icon:"list",checked:"2026-11-18",
+ {id:"nid",kind:"doc",p:6,icon:"idcard",checked:"2026-11-18",
   title:K("National ID card (NID)","জাতীয় পরিচয়পত্র (এনআইডি)"),
   intro:K("How to apply from age 16, correct a mistake, or replace a lost card.","১৬ বছর বয়স থেকে আবেদন, ভুল সংশোধন বা হারানো কার্ড তোলার উপায়।"),
   facts:[[K("Who can apply","কে আবেদন করতে পারবেন"),K("Bangladeshi citizens aged 16 or older. People registered at 16 or 17 become voters at 18.","১৬ বছর বা তার বেশি বয়সী বাংলাদেশি নাগরিক। ১৬ বা ১৭ বছরে নিবন্ধিতরা ১৮ বছরে ভোটার হন।")],
@@ -2565,14 +2565,6 @@ function viewHome(){
     </div>
   </section>
 
-  <section class="section opt-hide" aria-labelledby="pil-h">
-    <h2 id="pil-h">${t("pillarsTitle")}</h2>
-    <div class="pillars">
-      ${PILLARS.map((p,i)=>`<a class="pillar" href="#explore" data-pillar="${p.id}" ${pc(p.id)}>
-        <span class="ico">${icon(p.icon)}</span><b>${L(p)}</b><small>${num(counts[i])}${S.lang==="bn"?"":" "}${t("listings")}</small></a>`).join("")}
-    </div>
-  </section>
-
   ${peopleBanner()}
   <section class="section card" aria-labelledby="help-h">
     <h2 id="help-h">${t("helpTitle")}</h2>
@@ -2580,11 +2572,6 @@ function viewHome(){
       ${[["999","s01","h999"],["109","r01","h109"],["01320000888","pcsw","pcswShort","PCSW"],["16699","nlaso","h16699"]].map(([n,id,k,lab])=>helpline(n,id,k,lab)).join("")}
     </div>
     <p class="note">${t("helpNote")}</p>
-  </section>
-
-  <section class="section opt-hide" aria-labelledby="stage-h">
-    <div><h2 id="stage-h">${t("stageTitle")}</h2><p class="muted small">${t("stageNote")}</p></div>
-    <div class="chips">${STAGES.map(s=>`<a class="chip" href="#explore" data-stage="${s.id}">${L(s)}</a>`).join("")}</div>
   </section>
 
   <section class="section opt-hide" aria-labelledby="rec-h">
@@ -2663,7 +2650,7 @@ function viewResource(id){
   const source = srcs.length ? `<ul>${srcs.map(x=>`<li>${ext(x.url,L(x))}</li>`).join("")}</ul>` : `<span class="muted">${t("demoSource")}</span>`;
   return `
   <section class="section" ${pc(r.p)}>
-    <a class="back" href="#explore">${icon("left").replace('class=""','style="width:18px;height:18px"')}${t("back")}</a>
+    ${backLink("#explore",t("back"))}
     <div style="display:flex;gap:12px;align-items:center">
       <span class="ico">${icon(p.icon)}</span>
       <span class="small" style="color:var(--pc);font-weight:600">${L(p)}</span>
@@ -2815,9 +2802,7 @@ function viewPath(){
     <h2 id="sv-h">${t("savedRes")}</h2>
     <div class="list">${saved.length? saved.map(r=>resCard(r)).join("") : `<div class="card empty">${t("noSaved")}</div>`}</div>
   </section>`}
-  <section class="section">
-    <button type="button" class="btn danger" id="clear-btn">${S.clearArmed?t("confirmClear"):t("clearData")}</button>
-  </section>`;
+`;
 }
 
 function viewAbout(){
@@ -2897,7 +2882,7 @@ function viewGaps(){
   const row=(r,right,cls)=>`<a class="issue" href="#r-${esc(r.id)}"><span>${L(r.name)}<br><span class="small muted">${L(DISTRICTS[r.loc])}</span></span><span class="pill ${cls}">${right}</span></a>`;
   return `
   <section class="section">
-    <a class="back" href="#about">${icon("left").replace('class=""','style="width:18px;height:18px"')}${t("back")}</a>
+    ${backLink("#about",t("back"))}
     <h1>${en?"Information Gap Finder":"তথ্য ঘাটতি শনাক্তকারী"}</h1>
     <p class="muted small">${en?"Admin view (prototype). Shows where NariPath's own directory is thin, out of date or incomplete, to guide research and partnerships.":"অ্যাডমিন ভিউ (প্রোটোটাইপ)। নারীপথের নিজস্ব তালিকায় কোথায় তথ্য কম, পুরনো বা অসম্পূর্ণ তা দেখায়, যাতে গবেষণা ও অংশীদারত্বের দিক ঠিক করা যায়।"}</p>
   </section>
@@ -2963,8 +2948,8 @@ function planBlock(sit){
 }
 function viewNavigator(){
   const N=S.nav, sit=SITUATIONS.find(s=>s.id===N.sit);
-  if(!sit) return viewHome();
-  const head=`<a class="back" href="#home">${icon("left").replace('class=""','style="width:18px;height:18px"')}${t("back")}</a>`;
+  if(!sit){ try{ history.replaceState(null,"","#home"); }catch(e){} return viewHome(); }
+  const head=backLink("#home",t("back"));
   if(!N.done){
     return `<section class="section">${head}
       <span class="navstep">${t("step2")}</span>
@@ -3001,11 +2986,9 @@ function viewLearn(){
       <h1>${t("learnTitle")}</h1>
       <p class="muted small">${t("learnSub")}</p>
     </section>
-    ${periodBanner()}
-    <a class="ps-banner ez-banner" href="#daily" style="--gc:#5056e6">${pic("hands","#5056e6")}<span><b>${tx("Everyday help","প্রতিদিনের সাহায্য")}</b><span>${tx("Online safety, money, wages, feeling better, food and more","অনলাইন নিরাপত্তা, টাকা, মজুরি, মন ভালো রাখা, খাবার ও আরও")}</span></span>${icon("chev","chev")}</a>
     ${studyBanner()}
     ${tutorCard()}
-    <a class="ps-banner ez-banner" href="#words" style="--gc:#5a3fd1">${pic("ask","#5a3fd1")}<span><b>${tx("Hard words, explained","কঠিন শব্দের সহজ মানে")}</b><span>${tx("Legal aid, denmohor, affidavit and more, in plain words","আইনি সহায়তা, দেনমোহর, হলফনামা ও আরও শব্দ, সহজ ভাষায়")}</span></span>${icon("chev","chev")}</a>
+    <a class="ps-banner ez-banner" href="#words" style="--gc:#5a3fd1">${pic("dict","#5a3fd1")}<span><b>${tx("Hard words, explained","কঠিন শব্দের সহজ মানে")}</b><span>${tx("Legal aid, denmohor, affidavit and more, in plain words","আইনি সহায়তা, দেনমোহর, হলফনামা ও আরও শব্দ, সহজ ভাষায়")}</span></span>${icon("chev","chev")}</a>
     <h2>${t("docsTitle")}</h2><p class="small muted">${t("docsSub")}</p>
     <div class="list">${GUIDES.filter(g=>g.kind==="doc").map(g=>`<a class="res guide-card" href="#g-${g.id}" ${pc(g.p)}>
         <div style="display:flex;gap:12px;align-items:flex-start"><span class="ico">${icon(g.icon)}</span>
@@ -3013,7 +2996,7 @@ function viewLearn(){
         <div class="meta"><span class="pill plain">${num(g.sections.length)} ${t("shortParts")}</span><span class="pill plain">${num(g.sources.length)} ${t("sourcesN")}</span></div>
       </a>`).join("")}</div>
     <h2>${t("understandTitle")}</h2>
-    <div class="list">${GUIDES.filter(g=>g.kind!=="doc").map(g=>`<a class="res guide-card" href="#g-${g.id}" ${pc(g.p)}>
+    <div class="list">${GUIDES.filter(g=>g.kind!=="doc"&&g.id!=="health").map(g=>`<a class="res guide-card" href="#g-${g.id}" ${pc(g.p)}>
         <div style="display:flex;gap:12px;align-items:flex-start"><span class="ico">${icon(g.icon)}</span>
         <div style="flex:1"><h3>${L(g.title)}</h3><span class="org">${L(g.intro)}</span></div></div>
         <div class="meta"><span class="pill plain">${num(g.sections.length)} ${t("shortParts")}</span><span class="pill plain">${num(g.sources.length)} ${t("sourcesN")}</span></div>
@@ -3023,7 +3006,7 @@ function viewLearn(){
 function viewGuide(id){
   const g=guideById(id); if(!g) return viewLearn();
   return `<section class="section" ${pc(g.p)}>
-      <a class="back" href="#learn">${icon("left").replace('class=""','style="width:18px;height:18px"')}${t("learnTitle")}</a>
+      ${backLink("#learn",t("learnTitle"))}
       <div style="display:flex;gap:12px;align-items:center"><span class="ico">${icon(g.icon)}</span><span class="small" style="color:var(--pc);font-weight:600">${L(pillar(g.p))}</span></div>
       <h1>${L(g.title)}</h1>
       <p class="muted">${L(g.intro)}</p>
@@ -3510,7 +3493,14 @@ const MIG_FLAGS=[
 
 /* ---------- Shared bits ---------- */
 const srcList=keys=>`<ul class="small src-list">${keys.map(k=>GSRC[k]).filter(Boolean).map(x=>`<li><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer">${L(x)}</a></li>`).join("")}</ul>`;
-const backLink=(href,label)=>`<a class="back" href="${href}">${icon("left").replace('class=""','style="width:18px;height:18px"')}${label}</a>`;
+/* Back returns to the screen the user came from; the given href is only used when she opened this screen directly. */
+const NAV={stack:[],titles:{}};
+function navTrack(){ const r=route(), st=NAV.stack; if(st.length>1&&st[st.length-2]===r) st.pop(); else if(st[st.length-1]!==r) st.push(r); if(st.length>50) st.shift(); }
+function navTitle(){ const h=document.querySelector("main h1"); if(h) NAV.titles[route()]={en:S.lang==="en",t:h.textContent.replace(/\s+/g," ").trim()}; }
+function backTo(href,label){ const st=NAV.stack, r=route(), prev=st.length>1&&st[st.length-1]===r?st[st.length-2]:"";
+  if(prev&&prev!==r){ const ti=NAV.titles[prev]; const lab=prev==="home"?t("back"):(ti&&ti.en===(S.lang==="en")&&ti.t.length<=30?esc(ti.t):t("back")); return ["#"+prev,lab]; }
+  return [href,label]; }
+const backLink=(href,label)=>{ const [h,l]=backTo(href,label); return `<a class="back" href="${h}">${icon("left").replace('class=""','style="width:18px;height:18px"')}${l}</a>`; };
 function toolHero(cls,ic,title,sub){
   return `<section class="tool-hero ${cls}"><span class="th-ico">${icon(ic)}</span><h1>${title}</h1><p>${sub}</p></section>`;
 }
@@ -3651,7 +3641,7 @@ function viewMigrate(){
   </section>
   <section class="section">
     <h2>${t("relatedServices")}</h2>
-    <div class="list">${["probash","bmet","pkb","nlaso"].map(byId).filter(Boolean).map(r=>resCard(r)).join("")}</div>
+    <div class="list">${["bmet","pkb","nlaso"].map(byId).filter(Boolean).map(r=>resCard(r)).join("")}</div>
   </section>
   <section class="section card"><h2>${t("sourceL")}</h2>${srcList(["migStats","migStats2","agencyCheck","probash","probash2","bima","bima2","pkbLoans","pkbLang","bmet","baira"])}<p class="small muted">${t("checkedL")}: ${esc(date(TOOL_CHECKED))}</p></section>
   ${shareBlock("mg","all")}
@@ -3667,9 +3657,7 @@ function servicesGrid(){
     ["#disaster","storm","sv10",tx("Cyclone & flood","দুর্যোগ")],
     ["#map","map","sv4",tx("Map","মানচিত্র")],
     ["#migrate","plane","sv3",tx("Work abroad","বিদেশে কাজ")],
-    ["#check","list","sv5",tx("Eligible?","যোগ্যতা")],
-    ["#learn","idcard","sv6",tx("Documents","কাগজপত্র")],
-    ["#explore","search","sv7",tx("All services","সব সেবা")],
+    ["#check","check","sv5",tx("Eligible?","যোগ্যতা")],
     ["#sick","thermo","sv8",tx("Feeling sick?","অসুখ হলে")]
   ];
   const intro=!S.svcIntro; if(intro) setTimeout(()=>{S.svcIntro=true;},1400);
@@ -4914,7 +4902,7 @@ const PIC={
   hands:'<path d="M8 30c4-3 9-3 13 0l4 3c2 1 2 4-1 4h-7M8 30v10h20l12-7c2-1 1-5-2-4l-8 3"/><path d="M27 8c3-3 8 0 6 4-1 3-6 6-6 6s-5-3-6-6c-2-4 3-7 6-4z" fill="currentColor" fill-opacity=".25"/>',
   warm:'<path d="M12 40c0-9 5-15 12-15s12 6 12 15z" fill="currentColor" fill-opacity=".18"/><circle cx="24" cy="16" r="7"/><path d="M17 13c2-5 12-5 14 0" stroke-width="3.2"/>'
 };
-function pic(n,c){ return `<span class="pic" style="--pc:${c||"var(--primary)"}" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${PIC[n]||""}</svg></span>`; }
+function pic(n,c){ return `<span class="pic" style="--pc:${c||"var(--primary)"}" aria-hidden="true" data-noread><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${PIC[n]||""}</svg></span>`; }
 
 /* Texts a card's Listen button reads; rebuilt with every page */
 const EZ={say:[]};
@@ -4942,7 +4930,6 @@ function ezReview(kind){
 
 /* ---- The hub ---- */
 const EZ_TOOLS=[
-  {r:"health",p:"heart",c:"#c41f63",t:K("Health","স্বাস্থ্য"),s:K("Illness, dengue, measles, periods","অসুখ, ডেঙ্গু, হাম, পিরিয়ড")},
   {r:"online",p:"shield",c:"#5056e6",t:K("Online safety","অনলাইনে নিরাপদ"),s:K("Facebook, photos, blackmail","ফেসবুক, ছবি, ব্ল্যাকমেইল")},
   {r:"money",p:"piggy",c:"#0b8a6a",t:K("Money safety","টাকা নিরাপদ"),s:K("bKash, Nagad, saving","বিকাশ, নগদ, সঞ্চয়")},
   {r:"scam",p:"ring",c:"#c2410c",t:K("Is it a scam?","প্রতারণা কিনা?"),s:K("Check a call in 1 minute","১ মিনিটে কল যাচাই")},
@@ -4954,7 +4941,7 @@ const EZ_TOOLS=[
 ];
 function dailyStrip(){
   return `<section class="section ez-strip" aria-labelledby="ez-strip-h">
-    <div class="section-head"><h2 id="ez-strip-h">${tx("Everyday help","প্রতিদিনের সাহায্য")}</h2><a class="small" href="#daily">${tx("See all","সব দেখুন")}</a></div>
+    <div class="section-head"><h2 id="ez-strip-h">${tx("Everyday help","প্রতিদিনের সাহায্য")}</h2></div>
     <div class="ez-strip-row">${EZ_TOOLS.map(x=>`<a class="ez-mini" href="#${x.r}" style="--gc:${x.c}">${pic(x.p,x.c)}<span>${L(x.t)}</span></a>`).join("")}</div>
   </section>`;
 }
@@ -4985,7 +4972,7 @@ const EZ_ONLINE_PROTECT=[
 ];
 function viewOnline(){
   EZ.say=[]; const c="#5056e6";
-  return `${backLink("#daily",tx("Everyday help","প্রতিদিনের সাহায্য"))}
+  return `${backLink("#home",t("back"))}
   ${ezHero("shield",c,K("Online safety","অনলাইনে নিরাপদ থাকুন"),K("What to do if someone harasses, hacks or blackmails you online.","অনলাইনে কেউ হয়রানি, হ্যাক বা ব্ল্যাকমেইল করলে কী করবেন।"))}
   ${ezListenAll(EZ_ONLINE_HELP)}
   <section class="section"><h2 class="ez-h2">${tx("Someone is bothering you online","অনলাইনে কেউ বিরক্ত করছে")}</h2>${ezCards(EZ_ONLINE_HELP,c,true)}</section>
@@ -5011,7 +4998,7 @@ const EZ_SAVE=[
 function viewMoney(){
   EZ.say=[]; const c="#0b8a6a";
   const cards=ezCards(EZ_SAVE,"#b45309");
-  return `${backLink("#daily",tx("Everyday help","প্রতিদিনের সাহায্য"))}
+  return `${backLink("#home",t("back"))}
   ${ezHero("piggy",c,K("Money safety","টাকা নিরাপদ রাখুন"),K("Keep your bKash or Nagad money safe, and save a little.","বিকাশ বা নগদের টাকা নিরাপদ রাখুন, অল্প করে জমান।"))}
   <a class="ez-bigbtn" href="#scam" style="--gc:#c2410c">${pic("ring","#c2410c")}<span><b>${tx("Got a strange call or message?","অদ্ভুত কল বা মেসেজ পেয়েছেন?")}</b><small>${tx("Check if it is a scam: 4 quick questions","প্রতারণা কিনা দেখুন: ৪টি ছোট প্রশ্ন")}</small></span>${icon("chev","chev")}</a>
   ${ezListenAll(EZ_MONEY)}
@@ -5081,7 +5068,7 @@ function wagesResult(){
 function viewWages(){
   EZ.say=[]; const w=S.wg, c="#8f45d6";
   const yn=(key,q)=>`<div class="w-yn"><b>${q}</b><div class="set-seg" role="group" aria-label="${esc(q)}"><button type="button" data-wyn="${key}" data-v="1" aria-pressed="${w[key]===true}">${tx("Yes","হ্যাঁ")}</button><button type="button" data-wyn="${key}" data-v="0" aria-pressed="${w[key]===false}">${tx("No","না")}</button></div></div>`;
-  return `${backLink("#daily",tx("Everyday help","প্রতিদিনের সাহায্য"))}
+  return `${backLink("#home",t("back"))}
   ${ezHero("factory",c,K("Wages and leave","মজুরি ও ছুটির হিসাব"),K("Check your overtime and maternity pay. Nothing you type is saved.","ওভারটাইম ও মাতৃত্ব ভাতা মিলিয়ে দেখুন। যা লেখেন তা সংরক্ষণ হয় না।"))}
   <div class="seg two w-tabs" role="tablist">
     <button type="button" role="tab" data-wtab="ot" aria-selected="${w.tab==="ot"}">${pic("clock",c)}${tx("Overtime","ওভারটাইম")}</button>
@@ -5120,7 +5107,7 @@ const EZ_CALM=[
 ];
 function viewCalm(){
   EZ.say=[]; const c="#2378d1";
-  return `${backLink("#daily",tx("Everyday help","প্রতিদিনের সাহায্য"))}
+  return `${backLink("#home",t("back"))}
   ${ezHero("breathe",c,K("Feel better","মন ভালো রাখা"),K("A calm minute, small things that help, and people who will listen.","এক মিনিটের শান্তি, ছোট কিছু উপায়, আর এমন মানুষ যারা মন দিয়ে শুনবে।"))}
   <section class="section card breath" style="--gc:${c}">
     <h2 class="ez-h2">${tx("Breathe with the circle","বৃত্তের সাথে শ্বাস নিন")}</h2>
@@ -5172,7 +5159,7 @@ const EZ_IRON_PILLS=[
 ];
 function viewIron(){
   EZ.say=[]; const c="#1d7a45";
-  return `${backLink("#daily",tx("Everyday help","প্রতিদিনের সাহায্য"))}
+  return `${backLink("#home",t("back"))}
   ${ezHero("greens",c,K("Blood and food","রক্ত ও খাবার"),K("Low blood (anaemia) is very common in women and girls. Simple foods help.","নারী ও কিশোরীদের মধ্যে রক্তস্বল্পতা খুব সাধারণ। সহজ খাবারেই উপকার হয়।"))}
   ${ezListenAll(EZ_IRON_SIGNS.concat(EZ_IRON_FOOD,EZ_IRON_PILLS))}
   <section class="section"><h2 class="ez-h2">${tx("Signs to notice","যে লক্ষণগুলো খেয়াল করবেন")}</h2>${ezCards(EZ_IRON_SIGNS,"#c2410c")}</section>
@@ -5200,7 +5187,7 @@ const EZ_UDC_TIPS=[
 ];
 function viewDigital(){
   EZ.say=[]; const c="#b45309";
-  return `${backLink("#daily",tx("Everyday help","প্রতিদিনের সাহায্য"))}
+  return `${backLink("#home",t("back"))}
   ${ezHero("udc",c,K("Union Digital Centre","ইউনিয়ন ডিজিটাল সেন্টার"),K("Every union parishad has one. Many government services in one room.","প্রতিটি ইউনিয়ন পরিষদে একটি আছে। এক ঘরেই অনেক সরকারি সেবা।"))}
   <a class="ez-bigbtn" href="${esc(mapsUrl("Union Digital Centre near me"))}" target="_blank" rel="noopener noreferrer" style="--gc:${c}">${pic("udc",c)}<span><b>${tx("Find the digital centre near you","কাছের ডিজিটাল সেন্টার খুঁজুন")}</b><small>${tx("Opens Google Maps. It is usually at the union parishad office.","গুগল ম্যাপ খুলবে। সাধারণত ইউনিয়ন পরিষদ অফিসে থাকে।")}</small></span>${icon("chev","chev")}</a>
   ${ezListenAll(EZ_UDC.concat(EZ_UDC_TIPS))}
@@ -5220,7 +5207,7 @@ function viewAsk(){
     {p:"law",t:K("Legal questions","আইনি প্রশ্ন"),b:K("Government legal aid gives free advice by phone.","সরকারি আইনি সহায়তা ফোনে বিনামূল্যে পরামর্শ দেয়।"),call:["16699",K("Legal aid","আইনি সহায়তা")]},
     {p:"talk",t:K("Just need to talk?","শুধু কথা বলতে চান?"),b:K("Kaan Pete Roi listens, every day from 3 pm to 3 am.","কান পেতে রই মন দিয়ে শোনে, প্রতিদিন বিকেল ৩টা থেকে রাত ৩টা।"),call:["09612119911",K("Kaan Pete Roi","কান পেতে রই")]}
   ];
-  return `${backLink("#daily",tx("Everyday help","প্রতিদিনের সাহায্য"))}
+  return `${backLink("#home",t("back"))}
   ${ezHero("ask",c,K("Ask an expert","বিশেষজ্ঞকে জিজ্ঞাসা করুন"),K("Questions you feel shy to ask? These services answer them, and keep your name private.","লজ্জায় যে প্রশ্ন করতে পারেন না? এই সেবাগুলো উত্তর দেয়, আপনার নাম গোপন রাখে।"))}
   ${ezListenAll(list)}
   <section class="section">${ezCards(list,c)}</section>
@@ -6069,6 +6056,8 @@ PIC.ors='<rect x="11" y="6" width="26" height="36" rx="4" fill="currentColor" fi
 PIC.eye='<path d="M4 24s8-12 20-12 20 12 20 12-8 12-20 12S4 24 4 24z" fill="currentColor" fill-opacity=".12"/><circle cx="24" cy="24" r="6"/>';
 PIC.lungs='<path d="M24 6v16M24 22l-5 4M24 22l5 4"/><path d="M19 14c-6 0-12 9-12 22 0 4 3 5 6 4l6-3V14zM29 14c6 0 12 9 12 22 0 4-3 5-6 4l-6-3V14z" fill="currentColor" fill-opacity=".14"/>';
 PIC.handwash='<path d="M12 30l8-12c2-3 6-1 4 2l-3 5h13a3 3 0 0 1 0 6H22" fill="currentColor" fill-opacity=".12"/><path d="M14 41l4-4h10"/><path d="M33 8v4M38 10v3M28 10v3" stroke-width="2.4"/>';
+ICONS.check='<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/>';
+ICONS.cert='<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/><circle cx="12" cy="16.5" r="1.6"/>';
 ICONS.thermo='<path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 17v-5"/>';
 
 Object.assign(GSRC,{
@@ -6270,8 +6259,7 @@ const HEALTH_GROUPS=[
     {r:"period-cal",p:"cal",c:"#8f45d6",t:K("Period calendar","পিরিয়ড ক্যালেন্ডার"),s:K("Private, stays on your phone","গোপন, ফোনেই থাকে")},
     {r:"iron",p:"greens",c:"#1d7a45",t:K("Blood and food","রক্ত ও খাবার"),s:K("Anaemia, iron","রক্তস্বল্পতা, আয়রন")}]},
   {h:K("Mother and child","মা ও শিশু"),items:[
-    {r:"mother",p:"mother",c:"#c41f63",t:K("Pregnancy and baby","গর্ভাবস্থা ও শিশু"),s:K("Check-ups and vaccine dates","চেকআপ ও টিকার তারিখ")},
-    {r:"measles",p:"syringe",c:"#0b8a6a",t:K("Measles vaccine","হামের টিকা"),s:K("Free at 9 and 15 months","৯ ও ১৫ মাসে বিনামূল্যে")}]},
+    {r:"mother",p:"mother",c:"#c41f63",t:K("Pregnancy and baby","গর্ভাবস্থা ও শিশু"),s:K("Check-ups and vaccine dates","চেকআপ ও টিকার তারিখ")}]},
   {h:K("Mind","মন"),items:[
     {r:"calm",p:"breathe",c:"#2378d1",t:K("Feel better","মন ভালো রাখা"),s:K("Breathe, talk to someone","শ্বাস নিন, কথা বলুন")}]},
   {h:K("Get care","চিকিৎসা নিন"),items:[
@@ -6285,7 +6273,7 @@ function viewHealth(){
   const all=HEALTH_GROUPS.flatMap(g=>g.items);
   return `${backLink("#home",t("back"))}
   ${ezHero("heart","#c41f63",K("Health","স্বাস্থ্য"),K("Everything about health in one place: illnesses, periods, mother and child, and where to get care.","স্বাস্থ্যের সবকিছু এক জায়গায়: অসুখ-বিসুখ, পিরিয়ড, মা ও শিশু, আর কোথায় চিকিৎসা পাবেন।"))}
-  <a class="hl-alert" href="#dengue">${pic("mosquito","#d1452f")}<span><b>${tx("Dengue and measles are spreading","ডেঙ্গু ও হাম ছড়াচ্ছে")}</b><span>${tx("Know the danger signs. With a fever, think of dengue. Vaccinate children against measles.","বিপদচিহ্ন জেনে রাখুন। জ্বর হলে ডেঙ্গুর কথা ভাবুন। শিশুকে হামের টিকা দিন।")}</span></span>${icon("chev","chev")}</a>
+  <div class="hl-alert" role="note">${pic("mosquito","#d1452f")}<span><b>${tx("Dengue and measles are spreading","ডেঙ্গু ও হাম ছড়াচ্ছে")}</b><span>${tx("Know the danger signs. With a fever, think of dengue. Vaccinate children against measles.","বিপদচিহ্ন জেনে রাখুন। জ্বর হলে ডেঙ্গুর কথা ভাবুন। শিশুকে হামের টিকা দিন।")}</span></span>${icon("chev","chev")}</div>
   ${ezSayBtn(all.map(x=>raw(x.t)+"। "+raw(x.s)).join("।\n"),"wide")}
   ${HEALTH_GROUPS.map(g=>`<section class="section"><h2 class="ez-h2">${L(g.h)}</h2><div class="ez-hub">${g.items.map(x=>`<a class="ez-tile" href="#${x.r}" ${x.pillar?`data-pillar="${x.pillar}"`:""} style="--gc:${x.c}">${pic(x.p,x.c)}<b>${L(x.t)}</b><span>${L(x.s)}</span></a>`).join("")}</div></section>`).join("")}
   <section class="section"><h2 class="ez-h2">${tx("Talk to a doctor now","এখনই ডাক্তারের সাথে কথা বলুন")}</h2><div class="bl-calls">${ezCall("16263",tx("Shastho Batayon, free, 24 hours","স্বাস্থ্য বাতায়ন, বিনামূল্যে, ২৪ ঘণ্টা"))}${ezCall("999",tx("Emergency and ambulance","জরুরি সেবা ও অ্যাম্বুলেন্স"))}</div></section>
@@ -6347,7 +6335,7 @@ function viewStudy(){
   :`<p class="small muted">${tx("Pick a class to see its books.","বই দেখতে একটি শ্রেণি বেছে নিন।")}</p>`}
   <section class="section"><h2 class="ez-h2">${tx("Read without internet","ইন্টারনেট ছাড়া পড়ুন")}</h2>${ezListenAll(STUDY_HOW)}${ezCards(STUDY_HOW,c,true)}</section>
   <section class="section"><h2 class="ez-h2">${tx("Keep studying","পড়াশোনা চালিয়ে যান")}</h2>${ezCards(STUDY_BACK,"#0b8a6a")}
-    <div class="bl-tools">${[["#lang","talk",K("Learn a language: Arabic, Japanese, English, Chinese, French","ভাষা শিখুন: আরবি, জাপানি, ইংরেজি, চীনা, ফরাসি")],["sit:edu","list",K("Step-by-step plan: stipends and scholarships","ধাপে ধাপে পরিকল্পনা: উপবৃত্তি ও বৃত্তি")],["#check","check",K("Check what you may be eligible for","কোন সুযোগ পেতে পারেন যাচাই করুন")],["#apps","payslip",K("Track your applications","আবেদন ট্র্যাক করুন")]].map(blTool).join("")}</div></section>
+    <div class="bl-tools">${[["#lang","bubbles",K("Learn a language: Arabic, Japanese, English, Chinese, French","ভাষা শিখুন: আরবি, জাপানি, ইংরেজি, চীনা, ফরাসি")],["sit:edu","list",K("Step-by-step plan: stipends and scholarships","ধাপে ধাপে পরিকল্পনা: উপবৃত্তি ও বৃত্তি")]].map(blTool).join("")}</div></section>
   ${srcList(["st_nctb","st_bouOS","st_bouAdm"])}`;
 }
 document.addEventListener("click",e=>{
@@ -6532,12 +6520,29 @@ function viewLang(r){
   return m[2]?viewLangUnit(m[1],+m[2]):viewLangCourse(m[1]);
 }
 function langBanner(){
-  return `<a class="ps-banner ez-banner" href="#lang" style="--gc:#0b8a6a">${pic("talk","#0b8a6a")}<span><b>${tx("Learn a language","ভাষা শিখুন")}</b><span>${tx("Arabic, Japanese, English, Chinese, French: phrases for work, health, pay and safety","আরবি, জাপানি, ইংরেজি, চীনা, ফরাসি: কাজ, স্বাস্থ্য, বেতন ও নিরাপত্তার কথা")}</span></span>${icon("chev","chev")}</a>`;
+  return `<a class="ps-banner ez-banner" href="#lang" style="--gc:#0b8a6a">${pic("bubbles","#0b8a6a")}<span><b>${tx("Learn a language","ভাষা শিখুন")}</b><span>${tx("Arabic, Japanese, English, Chinese, French: phrases for work, health, pay and safety","আরবি, জাপানি, ইংরেজি, চীনা, ফরাসি: কাজ, স্বাস্থ্য, বেতন ও নিরাপত্তার কথা")}</span></span>${icon("chev","chev")}</a>`;
 }
 
+/* Own pictures for the tutor, hard words, languages and each kind of maths topic */
+const picText=(t,fs)=>`<rect x="5" y="9" width="38" height="30" rx="6" fill="currentColor" fill-opacity=".14"/><text x="24" y="${24+fs*.36}" text-anchor="middle" font-size="${fs}" font-weight="700" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">${t}</text>`;
+Object.assign(PIC,{
+  board:'<rect x="5" y="6" width="38" height="25" rx="3" fill="currentColor" fill-opacity=".16"/><path d="M15 42l4-11M33 42l-4-11M24 31v11"/><path d="M13 19l5 5 9-10"/><path d="M31 22h6"/>',
+  dict:'<path d="M8 6h20a4 4 0 0 1 4 4v8M8 6v32a4 4 0 0 0 4 4h12" fill="currentColor" fill-opacity=".14"/><path d="M14 14h12M14 21h8"/><circle cx="32" cy="31" r="8"/><path d="M38 37l6 6"/>',
+  bubbles:'<path d="M5 7h21a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H14l-6 5v-5H5a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z" fill="currentColor" fill-opacity=".16"/><path d="M33 17h10a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-3v5l-6-5H22a3 3 0 0 1-3-3v-3"/><text x="15.5" y="21" text-anchor="middle" font-size="12" font-weight="700" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">A</text><text x="34" y="31" text-anchor="middle" font-size="12" font-weight="700" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">অ</text>',
+  globe:'<circle cx="24" cy="24" r="18" fill="currentColor" fill-opacity=".14"/><path d="M6 24h36M9 15h30M9 33h30M24 6c-6 5-8 11-8 18s2 13 8 18M24 6c6 5 8 11 8 18s-2 13-8 18"/>',
+  flask:'<path d="M19 6h10M21 6v13L9 38a3 3 0 0 0 3 5h24a3 3 0 0 0 3-5L27 19V6" fill="currentColor" fill-opacity=".14"/><path d="M14 31h20"/><circle cx="21" cy="37" r="1.6"/><circle cx="28" cy="35" r="1.6"/>',
+  abc:picText("ABC",14), letter:picText("অ আ",15),
+  m_pm:picText("+ −",18), m_x:picText("× ÷",18), m_n:picText("123",16), m_pct:picText("%",20), m_eq:picText("x =",17),
+  m_frac:'<circle cx="24" cy="24" r="17" fill="currentColor" fill-opacity=".1"/><path d="M24 7v17h17A17 17 0 0 0 24 7z" fill="currentColor" fill-opacity=".35"/><circle cx="24" cy="24" r="17"/><path d="M24 7v34M7 24h17"/>',
+  m_shape:'<path d="M6 40l14-26 14 26z" fill="currentColor" fill-opacity=".14"/><rect x="26" y="8" width="16" height="16" rx="2"/><path d="M6 40h28"/>',
+  m_bars:'<path d="M6 42h36"/><rect x="9" y="26" width="7" height="16" fill="currentColor" fill-opacity=".18"/><rect x="20" y="14" width="7" height="28" fill="currentColor" fill-opacity=".3"/><rect x="31" y="20" width="7" height="22" fill="currentColor" fill-opacity=".18"/><path d="M7 21l12-8 11 6 11-9" stroke-dasharray="2 3"/>'
+});
 /* ---- শিক্ষক · Maths practice: questions are generated, answers and working are computed ---- */
 const RI=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const PICK=a=>a[Math.floor(Math.random()*a.length)];
+const MATH_ICON={add20:"m_pm",sub20:"m_pm",add100:"m_pm",sub100:"m_pm",biggest:"m_n",integers:"m_n",powers:"m_n",sqrt:"m_n",lcmhcf:"m_n",
+  tables:"m_x",mul2:"m_x",divide:"m_x",remainder:"m_x",fracof:"m_frac",fracsame:"m_frac",fracdiff:"m_frac",decimal:"m_frac",ratio:"m_frac",
+  percent:"m_pct",unitary:"coins",profit:"coins",interest:"coins",eq1:"m_eq",identity:"m_eq",simul:"m_eq",quad:"m_eq",area:"m_shape",pyth:"m_shape",circle:"m_shape",average:"m_bars",median:"m_bars"};
 const GCD=(a,b)=>{ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; };
 const LCM=(a,b)=>a/GCD(a,b)*b;
 const FR=(n,d)=>{ const g=GCD(n,d); n/=g; d/=g; return d===1?String(n):`${n}/${d}`; };
@@ -6840,15 +6845,15 @@ const AN_GEN={id:"article",min:1,max:6,t:K("a or an?","a না an?"),gen(){ con
 const BANK_T=(id,t,bank,filter)=>({id,t,bank:filter?bank.filter(filter):bank});
 const TUTOR_SUBJECTS=[
  {id:"math",p:"coins",c:"#5056e6",t:K("Maths","গণিত"),digits:true,topics:MATH_TOPICS},
- {id:"eng",p:"talk",c:"#0b8a6a",t:K("English","ইংরেজি"),digits:false,topics:[VOCAB_GEN,AN_GEN,
+ {id:"eng",p:"abc",c:"#0b8a6a",t:K("English","ইংরেজি"),digits:false,topics:[VOCAB_GEN,AN_GEN,
    BANK_T("plural",K("Plurals","বহুবচন (Plural)"),EN_BANK.plural),BANK_T("opposite",K("Opposite words","বিপরীত শব্দ (Opposite)"),EN_BANK.opposite),
    BANK_T("tense",K("Verbs and tenses","ক্রিয়া ও কাল (Tense)"),EN_BANK.tense),BANK_T("prep",K("Prepositions","প্রিপোজিশন"),EN_BANK.prep)]},
- {id:"sci",p:"greens",c:"#1d7a45",t:K("Science","বিজ্ঞান"),digits:true,topics:[
+ {id:"sci",p:"flask",c:"#1d7a45",t:K("Science","বিজ্ঞান"),digits:true,topics:[
    BANK_T("sci",K("Science quiz","বিজ্ঞান কুইজ"),SCI_BANK)]},
- {id:"ban",p:"book",c:"#c41f63",t:K("Bangla","বাংলা"),digits:true,topics:[
+ {id:"ban",p:"letter",c:"#c41f63",t:K("Bangla","বাংলা"),digits:true,topics:[
    BANK_T("syn",K("Words with the same meaning","সমার্থক শব্দ"),BAN_BANK,x=>/সমার্থক/.test(x.q.bn)),BANK_T("ant",K("Opposite words","বিপরীত শব্দ"),BAN_BANK,x=>/বিপরীত/.test(x.q.bn)),
    BANK_T("spell",K("Correct spelling","শুদ্ধ বানান"),BAN_BANK,x=>/বানান/.test(x.q.bn)),BANK_T("gender",K("Feminine words","স্ত্রীবাচক শব্দ"),BAN_BANK,x=>/স্ত্রীবাচক/.test(x.q.bn))]},
- {id:"bgs",p:"map",c:"#c2410c",t:K("Bangladesh & the World","বাংলাদেশ ও বিশ্বপরিচয়"),digits:true,topics:[
+ {id:"bgs",p:"globe",c:"#c2410c",t:K("Bangladesh & the World","বাংলাদেশ ও বিশ্বপরিচয়"),digits:true,topics:[
    BANK_T("bgs",K("Bangladesh and the world quiz","বাংলাদেশ ও বিশ্ব কুইজ"),BGS_BANK)]}
 ];
 const tSubj=id=>TUTOR_SUBJECTS.find(s=>s.id===id);
@@ -6883,7 +6888,7 @@ function viewTutorSubject(sid){
   return `${backLink("#tutor",tx("Tutor","শিক্ষক"))}
   <section class="ez-hero" style="--gc:${s.c}">${pic(s.p,s.c)}<div><h1>${L(s.t)}</h1><p>${S.cls===9?tx("Class 9–10","৯ম–১০ম শ্রেণি"):clsName(S.cls||1)}</p></div></section>
   <ul class="lg-units">${list.map(t=>{ const best=S.tutorProg[tKey(sid,t.id)]||0; return `<li><a class="lg-unit ${best>=80?"done":""}" href="#tutor-${sid}-${t.id}" style="--gc:${s.c}">
-    <span class="lg-num" aria-hidden="true">${best>=80?"✓":"?"}</span>${pic(s.p,s.c)}<span><b>${L(t.t)}</b><span class="small muted">${t.gen?tx("New questions every time","প্রতিবার নতুন প্রশ্ন"):tx(`${t.bank.filter(b=>cls>=b.lo&&cls<=b.hi).length} questions`,`${num(t.bank.filter(b=>cls>=b.lo&&cls<=b.hi).length)}টি প্রশ্ন`)}${best?` · ${tx("best","সেরা")} ${num(best)}%`:""}</span></span>${icon("chev","chev")}</a></li>`; }).join("")}</ul>
+    <span class="lg-num" aria-hidden="true">${best>=80?"✓":"?"}</span>${pic((s.id==="math"&&MATH_ICON[t.id])||s.p,s.c)}<span><b>${L(t.t)}</b><span class="small muted">${t.gen?tx("New questions every time","প্রতিবার নতুন প্রশ্ন"):tx(`${t.bank.filter(b=>cls>=b.lo&&cls<=b.hi).length} questions`,`${num(t.bank.filter(b=>cls>=b.lo&&cls<=b.hi).length)}টি প্রশ্ন`)}${best?` · ${tx("best","সেরা")} ${num(best)}%`:""}</span></span>${icon("chev","chev")}</a></li>`; }).join("")}</ul>
   <a class="continue" href="#study"><span class="small muted">${tx("Need the book?","বইটি দরকার?")}</span><b>${tx("Open your class's textbooks","আপনার শ্রেণির পাঠ্যবই খুলুন")}</b></a>`;
 }
 function viewTutorPractice(sid,tid){
@@ -6931,7 +6936,7 @@ document.addEventListener("click",e=>{
 });
 window.addEventListener("hashchange",()=>{ if(!route().startsWith("tutor-")||(S.tt&&route()!==`tutor-${S.tt.sid}-${S.tt.tid}`)) S.tt=null; });
 function tutorCard(){
-  return `<a class="ps-banner ez-banner tutor-banner" href="#tutor" style="--gc:#5056e6">${pic("ask","#5056e6")}<span><b>${tx("Tutor: practise every subject","শিক্ষক: প্রতিটি বিষয়ে অনুশীলন")}</b><span>${tx("Maths, English, Science, Bangla, Bangladesh & the World, with step-by-step answers","গণিত, ইংরেজি, বিজ্ঞান, বাংলা, বাংলাদেশ ও বিশ্বপরিচয়: ধাপে ধাপে সমাধানসহ")}</span></span>${icon("chev","chev")}</a>`;
+  return `<a class="ps-banner ez-banner tutor-banner" href="#tutor" style="--gc:#5056e6">${pic("board","#5056e6")}<span><b>${tx("Tutor: practise every subject","শিক্ষক: প্রতিটি বিষয়ে অনুশীলন")}</b><span>${tx("Maths, English, Science, Bangla, Bangladesh & the World, with step-by-step answers","গণিত, ইংরেজি, বিজ্ঞান, বাংলা, বাংলাদেশ ও বিশ্বপরিচয়: ধাপে ধাপে সমাধানসহ")}</span></span>${icon("chev","chev")}</a>`;
 }
 
 /* ---------- Map ---------- */
@@ -7065,6 +7070,7 @@ function focusKey(el){
 }
 let renderedRoute=null;
 function afterRender(r,fk){
+  navTitle();
   const view=document.getElementById("view"), h1=view.querySelector("h1");
   document.title=(h1?h1.innerText.trim()+" · ":"")+"NariPath";
   const sk=document.getElementById("skip"); if(sk) sk.textContent=S.lang==="bn"?"মূল অংশে যান":"Skip to main content";
@@ -7078,11 +7084,10 @@ function render(){
   document.documentElement.lang = S.lang==="bn"?"bn":"en";
   document.getElementById("demo-strip").innerHTML = t("demoStrip").replace("{d}", esc(date(LAST_CHECKED)));
   ["bn","en"].forEach(l=>document.getElementById("lang-"+l).setAttribute("aria-pressed", S.lang===l));
-  const r=route();
+  const r=route(); navTrack();
   document.getElementById("vh-english").textContent = S.lang==="bn"?"ইংরেজিতে শুনুন":"Read in English instead";
   document.getElementById("vh-close").textContent = t("dismiss");
   document.getElementById("settings-close").textContent = t("dismiss");
-  document.getElementById("aa-btn").setAttribute("aria-label", t("settings"));
   applyA11y(); updateOnline();
   const fn=document.getElementById("frame-note");
   if(fn){ let framed=false; try{framed=window.self!==window.top}catch(e){framed=true}
