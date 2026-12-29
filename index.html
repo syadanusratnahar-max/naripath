@@ -1675,6 +1675,151 @@ header.top .hd-search:focus-visible{outline:2px solid var(--primary);outline-off
 @media (min-width:760px){ .t3-sos-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .t3-sos .helpline{margin:0!important} }
 .ez-link{color:color-mix(in srgb,var(--gc,var(--primary)) 72%,var(--text))}
 :root[data-theme="dark"] .ez-link{color:color-mix(in srgb,var(--gc,var(--primary)) 40%,#fff)!important}
+/* =====================================================================
+   NariPath 3.1 · refinement: type scale, calmer header, four tabs,
+   flatter cards, more space between sections.
+   Type scale (16 px root): page title 26 · section 20 · item 17 ·
+   body 16 · supporting 15 · labels 14. Bangla needs taller lines.
+   ===================================================================== */
+:root{--fs-h1:1.625rem;--fs-h2:1.25rem;--fs-h3:1.0625rem;--fs-body:1rem;--fs-sup:.9375rem;--fs-lab:.875rem;--sec-gap:36px}
+body{line-height:1.6}
+main#view{gap:var(--sec-gap)!important}
+main#view p,main#view li,main#view dd{line-height:1.65}
+main#view p+p{margin-top:.6em}
+main#view h1{font-size:var(--fs-h1)!important;line-height:1.3!important;letter-spacing:0}
+main#view h2{font-size:var(--fs-h2)!important;line-height:1.35!important;margin:0}
+main#view h3{font-size:var(--fs-h3)!important;line-height:1.4!important}
+main#view>.section{gap:14px!important}
+/* supporting text: never below 15 px */
+main#view small,main#view .small,main#view .muted,main#view .org,main#view dt,main#view .t3-cat-d,main#view .t3-row small,
+main#view .t3-head p,main#view .bl-label small,main#view .bl-note,main#view .bl-note span,main#view .helpline .small,main#view .ez-hero p,
+main#view .meta,main#view .hint,main#view .src,main#view .note{font-size:var(--fs-sup)!important;line-height:1.55!important}
+main#view dt{font-weight:600;color:var(--text)}
+/* labels and tags: 14 px minimum */
+main#view .pill,main#view .chip,main#view .tag,main#view .badge,main#view .t3-cat-go,main#view .copy{font-size:var(--fs-lab)!important}
+/* item titles */
+main#view .t3-row b,main#view .t3-cat-t,main#view .card h3,main#view .res h3{font-size:var(--fs-h3)!important;line-height:1.4!important}
+/* page head used by More */
+.t3-page-head h1{margin:0 0 6px}
+.t3-page-head p{margin:0;color:var(--muted);max-width:46ch}
+
+/* ---------- header: one calm row on phones ---------- */
+@media (max-width:599px){
+  header.top{flex-wrap:nowrap!important;padding:8px 12px!important;gap:8px!important;min-height:60px}
+  header.top .hd-search{display:none}            /* the Search tab does this */
+  header.top .top-right{gap:6px!important;flex:none}
+  header.top .lang{border:1px solid var(--line)!important;background:var(--surface)!important}
+  header.top .lang button[aria-pressed="true"]{display:none}
+  header.top .lang button{background:transparent!important;color:var(--primary)!important;font-weight:600;min-width:44px;min-height:40px;padding:0 12px!important;font-size:.95rem!important}
+  header.top .listen{min-width:40px;min-height:40px}
+  header.top .qx{min-height:40px}
+  /* inner pages: back + title take the logo's place, so there is one bar, not two */
+  header.top.has-pb .brand{display:none!important}
+  header.top.has-pb .pagebar{order:-1;flex:1 1 auto;flex-basis:auto!important;margin:0!important;padding:0!important;border:0!important;min-width:0}
+  header.top.has-pb .pb-title{font-size:1.02rem}
+}
+header.top .listen:focus-visible,header.top .qx:focus-visible,header.top .lang button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+/* ---------- prototype notice: one line that folds open ---------- */
+.demo-strip{padding:0!important;font-size:var(--fs-sup)!important}
+.demo-strip details>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:8px 16px;cursor:pointer;min-height:40px;color:var(--muted)}
+.demo-strip details>summary::-webkit-details-marker{display:none}
+.demo-strip details>summary span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo-strip details>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-4px 4px 0;flex:none}
+.demo-strip details[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.demo-strip details>summary span{display:inline}
+.demo-strip details[open]>summary span{display:none}
+.demo-strip details p{margin:0;padding:0 16px 10px;line-height:1.55;color:var(--text)}
+.demo-strip details>summary:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+
+/* ---------- four-tab bar ---------- */
+nav.tabs{grid-template-columns:repeat(4,1fr)!important}
+nav.tabs .pill{width:25%!important}
+nav.tabs a{min-height:56px;font-size:.875rem!important;gap:3px}
+nav.tabs a svg{width:24px;height:24px}
+
+/* ---------- flatter cards ---------- */
+/* tool lists: one grouped list with dividers instead of a card per row */
+.t3-tools{gap:0!important;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.t3-tools>.t3-row{border:0!important;border-radius:0!important;background:transparent!important;padding:14px 16px!important;min-height:64px}
+.t3-tools>.t3-row+.t3-row{border-top:1px solid var(--line)!important}
+.t3-tools>.t3-row:hover{background:color-mix(in srgb,var(--primary) 5%,transparent)!important}
+.t3-tools>.t3-row:focus-visible{outline-offset:-3px}
+@media (min-width:600px){ .t3-tools{display:grid;grid-template-columns:1fr!important} }
+/* hero: the search box sits on the lavender, not in a second card */
+.t3-hero .bl-box{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.t3-hero .bl-box textarea,.t3-hero .bl-box input{background:var(--surface)!important}
+.t3-hero{gap:14px!important}
+/* example chips: one swipeable row instead of a tall stack */
+.t3-hero .bl-ex{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:8px;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none;scroll-snap-type:x proximity}
+.t3-hero .bl-ex::-webkit-scrollbar{display:none}
+.t3-hero .bl-ex .chip{flex:none;scroll-snap-align:start;white-space:nowrap;min-height:40px}
+@media (min-width:600px){ .t3-hero .bl-ex{flex-wrap:wrap!important;overflow:visible;margin:0;padding:0} .t3-hero .bl-ex .chip{white-space:normal} }
+/* essential support: rows inside one tinted panel, not cards in a card */
+.t3-sos{padding:18px 16px!important}
+.t3-sos-list{display:flex!important;flex-direction:column;gap:0!important;margin:4px 0}
+.t3-sos .helpline{background:transparent!important;border:0!important;border-radius:0!important;margin:0!important;padding:14px 0!important;box-shadow:none!important}
+.t3-sos .helpline+.helpline{border-top:1px solid color-mix(in srgb,var(--bad) 18%,var(--line))!important}
+.t3-sos .helpline>.small{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+@media (min-width:760px){ .t3-sos-list{display:grid!important;grid-template-columns:1fr 1fr;column-gap:24px} .t3-sos .helpline:nth-child(2){border-top:0!important} }
+/* calls are the most important action on the page: full tap size */
+main#view .callbtn{min-height:44px!important;padding:0 18px!important;font-size:var(--fs-sup)!important;font-weight:600}
+main#view .copy{min-height:44px;min-width:56px}
+/* the 999 bar */
+.t3-sosbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--bad) 7%,var(--surface));border:1px solid color-mix(in srgb,var(--bad) 30%,var(--line))}
+.t3-sosbar>span:first-child{display:inline-flex;align-items:center;gap:8px;color:var(--text)}
+.t3-sosbar>span:first-child svg{width:20px;height:20px;color:var(--bad);flex:none}
+.t3-sosbar b{font-weight:600}
+.t3-sosbar-btns{display:inline-flex;gap:8px;flex-wrap:wrap}
+.t3-sosbar .callbtn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--bad)!important;color:#fff!important;border:1px solid var(--bad)!important;text-decoration:none}
+.t3-sosbar .callbtn.alt{background:var(--surface)!important;color:var(--bad)!important}
+:root[data-theme="dark"] .t3-sosbar .callbtn{background:#9c2a33!important;border-color:#9c2a33!important}
+:root[data-theme="dark"] .t3-sosbar .callbtn.alt{background:transparent!important;color:#ffb3b8!important;border-color:#9c2a33!important}
+.t3-jump{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:var(--fs-sup);font-weight:600;cursor:pointer}
+.t3-jump:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+/* category cards keep their cards (they group icon, title, description and action) but breathe more */
+.t3-cats{gap:12px!important}
+.t3-cat{padding:16px!important;gap:8px!important;min-height:0!important}
+@media (max-width:374px){ .t3-cats{grid-template-columns:1fr!important} .t3-cat{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px} .t3-cat-ico{flex:none} .t3-cat-t{flex:1;min-width:0} .t3-cat-d,.t3-cat-go{flex-basis:100%} }
+/* footer: more room between groups */
+.t3-foot{gap:28px!important;padding:28px 20px!important}
+.t3-foot ul{gap:10px!important}
+.t3-foot li,.t3-foot p{font-size:var(--fs-sup)!important;line-height:1.6!important}
+main#view .ez-tile span span,main#view .ez-tile>span:not(.pic)>span,main#view .ez-banner span span,main#view .hl-alert span span,main#view a.back{font-size:var(--fs-sup)!important;line-height:1.5!important}
+main#view a.back{min-height:44px;display:inline-flex;align-items:center}
+main#view .ez-tile>span:not(.pic),main#view .back{font-size:var(--fs-sup)!important;line-height:1.45!important}
+main#view .back{min-height:44px;display:inline-flex;align-items:center}
+/* service details: label above value on phones, so Bangla gets the full width */
+@media (max-width:599px){ .passport .row{grid-template-columns:1fr!important;gap:4px!important;padding:14px 0!important} }
+.passport dt{font-size:var(--fs-sup)!important;color:var(--muted)!important;font-weight:600}
+/* the call is the main action on a service page */
+main#view .call-big{display:flex!important;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px!important;border-radius:14px!important;background:#1f7a4d!important;border:1px solid #1f7a4d!important;color:#fff!important;font-size:var(--fs-body)!important;font-weight:600;text-decoration:none}
+main#view .call-big svg{width:22px;height:22px}
+:root[data-theme="dark"] main#view .call-big{background:#1d6b45!important;border-color:#1d6b45!important}
+/* tool page headers: the same calm tinted header as the other pages (no gradient, sheen or dashed frame) */
+main#view .tool-hero{background:color-mix(in srgb,var(--h1) 9%,var(--surface))!important;background-image:none!important;color:var(--text)!important;box-shadow:none!important;border:1px solid color-mix(in srgb,var(--h1) 22%,var(--line))!important;border-radius:20px!important;padding:20px 18px!important}
+main#view .tool-hero::before,main#view .tool-hero::after{display:none!important;animation:none!important}
+main#view .tool-hero h1{color:var(--primary-deep)!important}
+main#view .tool-hero p{color:var(--text)!important;opacity:1!important}
+main#view .tool-hero .th-ico{background:var(--surface)!important;color:color-mix(in srgb,var(--h1) 75%,#000)!important;box-shadow:none!important;border:0!important}
+:root[data-theme="dark"] main#view .tool-hero{background:color-mix(in srgb,var(--h1) 14%,var(--surface))!important}
+:root[data-theme="dark"] main#view .tool-hero h1{color:var(--text)!important}
+:root[data-theme="dark"] main#view .tool-hero .th-ico{background:color-mix(in srgb,var(--h1) 20%,var(--surface))!important;color:color-mix(in srgb,var(--h1) 45%,#fff)!important}
+/* hard words: one list with dividers, not a card per word */
+.gl-list{gap:0!important;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.gl-list li{border:0!important;border-radius:0!important;background:transparent!important;padding:16px!important}
+.gl-list li+li{border-top:1px solid var(--line)!important}
+.gl-list b{font-size:var(--fs-h3)!important}
+/* with reduced motion, pictures appear at once instead of drawing in */
+html[data-motion="reduce"] .pic svg>*{stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){ html:not([data-motion="full"]) .pic svg>*{stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none!important} }
+main#view .cr-lang span,main#view .cr-sample span,main#view .tile>span,main#view .sel-row label{font-size:var(--fs-lab)!important;line-height:1.45!important}
+main#view .chip{min-height:44px;display:inline-flex;align-items:center}
+header.top .brand{min-height:44px;display:inline-flex;align-items:center}
+main#view .dchip2{font-size:var(--fs-lab)!important;min-height:44px;display:inline-flex;align-items:center}
+main#view .fact-src,main#view .mig-facts span,main#view .seg button{font-size:var(--fs-lab)!important;line-height:1.45!important}
+main#view .seg button{min-height:44px}
+header.top .brand{min-width:44px;justify-content:center}
 </style>
 </head>
 <body>
@@ -2661,6 +2806,7 @@ const overdue = r => !r.next || isNaN(new Date(r.next)) || new Date(r.next) < TO
 const pc = p => `style="--pc:var(--p${p})"`;
 
 const ICONS = {
+  more:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>',
   book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
   heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
   scale:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
@@ -2855,6 +3001,7 @@ function viewHome(){
     ${blHome()}
     <div class="t3-art">${homeArt()}</div>
   </section>
+  <div class="t3-sosbar" role="note"><span>${icon("callh")}<b>${tx("In danger right now?","এখনই বিপদে আছেন?")}</b></span><span class="t3-sosbar-btns"><a class="callbtn" href="tel:999" target="_top">${tx("Call","কল")} ${bnNum("999")}</a><button type="button" class="t3-jump" data-jump="help-h">${tx("All numbers","সব নম্বর")}</button></span></div>
   ${continueCard()}
   <section class="section t3-sec" aria-labelledby="cat-h">
     <div class="t3-head"><h2 id="cat-h">${tx("Support areas","সহায়তার বিষয়")}</h2><p>${tx("Choose an area to see guides, tools and services.","একটি বিষয় বেছে নিন: গাইড, টুল আর সেবা দেখুন।")}</p></div>
@@ -2866,7 +3013,7 @@ function viewHome(){
     <a class="t3-link" href="#people">${tx("Prefer to talk to someone in person? Find an office near you","সামনাসামনি কারও সাথে কথা বলতে চান? কাছের অফিস খুঁজুন")} ${icon("chev","chev")}</a>
   </section>
   <section class="section t3-sec" aria-labelledby="tools-h">
-    <div class="t3-head t3-head-row"><div><h2 id="tools-h">${tx("Your tools","আপনার টুল")}</h2><p>${tx("Plan, keep track and get things done.","পরিকল্পনা করুন, খোঁজ রাখুন, কাজ সেরে ফেলুন।")}</p></div><a class="t3-all" href="#tools">${tx("All tools","সব টুল")} ${icon("chev","chev")}</a></div>
+    <div class="t3-head t3-head-row"><div><h2 id="tools-h">${tx("Your tools","আপনার টুল")}</h2><p>${tx("Plan, keep track and get things done.","পরিকল্পনা করুন, খোঁজ রাখুন, কাজ সেরে ফেলুন।")}</p></div><a class="t3-all" href="#more">${tx("All tools","সব টুল")} ${icon("chev","chev")}</a></div>
     <div class="t3-tools">${feat.map(toolRow).join("")}</div>
   </section>
   ${homeFooter()}`;
@@ -2883,10 +3030,13 @@ function viewArea(r){
     <a class="btn" href="#explore" data-pillar="${c.id}">${tx(`See all ${all.length} services in ${raw(c.t)}`,`${raw(c.t)}-এর সব ${bnNum(String(all.length))}টি সেবা দেখুন`)}</a></section>
   ${peopleBanner()}`;
 }
-function viewTools(){
-  return `${backLink("#home",t("back"))}
-  <section class="ez-hero" style="--gc:var(--primary)">${pic("hands","var(--primary)")}<div><h1>${tx("All tools","সব টুল")}</h1><p>${tx("Everything NariPath can do, in one place.","নারীপথ যা যা পারে, এক জায়গায়।")}</p></div></section>
-  ${TOOL_GROUPS.map(g=>`<section class="section t3-sec"><h2>${esc(raw(g.h))}</h2><div class="t3-tools">${g.items.map(toolRow).join("")}</div></section>`).join("")}`;
+function viewTools(){ return viewMore(); }
+const MORE_APP=[["#settings","gear",K("Settings","সেটিংস"),K("Text size, dark mode, voice, clear data","লেখার আকার, ডার্ক মোড, কণ্ঠ, তথ্য মুছুন")],["#about","info",K("About NariPath","নারীপথ সম্পর্কে"),K("Sources, privacy and contact","তথ্যসূত্র, গোপনীয়তা ও যোগাযোগ")],["#gaps","flag",K("What NariPath doesn't cover yet","নারীপথে যা এখনো নেই"),K("Known gaps, honestly listed","জানা ঘাটতিগুলো, খোলাখুলি")]];
+function viewMore(){
+  return `<section class="t3-page-head"><h1>${tx("More","আরও")}</h1><p>${tx("Every NariPath tool, learning, settings and help, grouped in one place.","নারীপথের সব টুল, শেখা, সেটিংস ও সাহায্য, এক জায়গায় সাজানো।")}</p></section>
+  <div class="t3-sosbar" role="note"><span>${icon("callh")}<b>${tx("In danger right now?","এখনই বিপদে আছেন?")}</b></span><span class="t3-sosbar-btns"><a class="callbtn" href="tel:999" target="_top">${tx("Call","কল")} ${bnNum("999")}</a><a class="callbtn alt" href="tel:109" target="_top">${bnNum("109")}</a></span></div>
+  ${TOOL_GROUPS.map(g=>`<section class="section t3-sec"><h2>${esc(raw(g.h))}</h2><div class="t3-tools">${g.items.map(toolRow).join("")}</div></section>`).join("")}
+  <section class="section t3-sec"><h2>${tx("App and information","অ্যাপ ও তথ্য")}</h2><div class="t3-tools">${MORE_APP.map(toolRow).join("")}</div></section>`;
 }
 
 function filtered(){
@@ -2970,6 +3120,7 @@ function viewResource(id){
       ${icon("info").replace('class=""','style="width:22px;height:22px;flex:none"')}
       <div><b>${t("st_"+statusOf(r))}</b><span class="small">${t("st_"+statusOf(r)+"Long")}</span></div>
     </div>
+    ${r.phone?`<a class="callbtn call-big" href="tel:${r.phone}" target="_top">${icon("callh")}<span>${t("call")} ${r.phone}</span></a>`:""}
     ${r.note?`<div class="stamp demo">${icon("info").replace('class=""','style="width:22px;height:22px;flex:none"')}<div><b>${t("noteL")}</b><span class="small">${L(r.note)}</span></div></div>`:""}
     <div class="btn-row">
       <button type="button" class="btn ${isSaved?"ghost":"primary"}" data-save="${r.id}" aria-pressed="${isSaved}">${isSaved?"✓ "+t("saved"):t("save")}</button>
@@ -5213,6 +5364,8 @@ const PIC={
   hands:'<path d="M8 30c4-3 9-3 13 0l4 3c2 1 2 4-1 4h-7M8 30v10h20l12-7c2-1 1-5-2-4l-8 3"/><path d="M27 8c3-3 8 0 6 4-1 3-6 6-6 6s-5-3-6-6c-2-4 3-7 6-4z" fill="currentColor" fill-opacity=".25"/>',
   warm:'<path d="M12 40c0-9 5-15 12-15s12 6 12 15z" fill="currentColor" fill-opacity=".18"/><circle cx="24" cy="16" r="7"/><path d="M17 13c2-5 12-5 14 0" stroke-width="3.2"/>'
 };
+PIC.gear='<circle cx="24" cy="24" r="6"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11.3 11.3l4.2 4.2M32.5 32.5l4.2 4.2M11.3 36.7l4.2-4.2M32.5 15.5l4.2-4.2"/><circle cx="24" cy="24" r="12" fill="currentColor" fill-opacity=".14"/>';
+PIC.info='<circle cx="24" cy="24" r="17" fill="currentColor" fill-opacity=".14"/><path d="M24 22v12M24 14.5v1" stroke-width="3.4"/>';
 function pic(n,c){ return `<span class="pic" style="--pc:${c||"var(--primary)"}" aria-hidden="true" data-noread><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${PIC[n]||""}</svg></span>`; }
 
 /* Texts a card's Listen button reads; rebuilt with every page */
@@ -8005,10 +8158,13 @@ function focusKey(el){
   return null;
 }
 let renderedRoute=null;
+document.addEventListener("click",e=>{ const j=e.target.closest("[data-jump]"); if(!j) return; const el=document.getElementById(j.dataset.jump); if(!el) return; const reduce=document.documentElement.dataset.motion==="reduce"||matchMedia("(prefers-reduced-motion: reduce)").matches; el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"}); el.setAttribute("tabindex","-1"); try{el.focus({preventScroll:true})}catch(_){} });
 function pageBar(){
   const pb=document.getElementById("pagebar"), m=document.getElementById("view"); if(!pb||!m) return;
   const bk=m.querySelector("a.back[data-bk]");
-  if(!bk){ pb.hidden=true; pb.innerHTML=""; return; }
+  const hd=document.querySelector("header.top");
+  if(!bk){ pb.hidden=true; pb.innerHTML=""; if(hd) hd.classList.remove("has-pb"); return; }
+  if(hd) hd.classList.add("has-pb");
   bk.classList.add("bk-moved");
   const h=m.querySelector("h1"), lab=bk.textContent.replace(/\s+/g," ").trim();
   const title=h?h.textContent.replace(/\s+/g," ").trim():lab;
@@ -8029,8 +8185,9 @@ function afterRender(r,fk){
 }
 function render(){
   document.documentElement.lang = S.lang==="bn"?"bn":"en";
-  document.getElementById("demo-strip").innerHTML = t("demoStrip").replace("{d}", esc(date(LAST_CHECKED)));
-  ["bn","en"].forEach(l=>document.getElementById("lang-"+l).setAttribute("aria-pressed", S.lang===l));
+  { const ds=document.getElementById("demo-strip"), wasOpen=!!ds.querySelector("details[open]");
+    ds.innerHTML = `<details${wasOpen?" open":""}><summary><strong>${tx("Prototype","প্রোটোটাইপ")}</strong><span>${tx("Check before you act","ব্যবহারের আগে যাচাই করে নিন")}</span></summary><p>${t("demoStrip").replace("{d}", esc(date(LAST_CHECKED)))}</p></details>`; }
+  ["bn","en"].forEach(l=>{ const b=document.getElementById("lang-"+l); b.setAttribute("aria-pressed", S.lang===l); b.title=l==="en"?"Switch to English":"বাংলায় দেখুন"; });
   const r=route(); navTrack();
   document.getElementById("vh-english").textContent = S.lang==="bn"?"ইংরেজিতে শুনুন":"Read in English instead";
   document.getElementById("vh-close").textContent = t("dismiss");
@@ -8040,12 +8197,12 @@ function render(){
   if(fn){ let framed=false; try{framed=window.self!==window.top}catch(e){framed=true}
     if(framed){ fn.hidden=false; fn.innerHTML=`<span>${S.lang==="bn"?"কল ও বাংলা ভয়েস ঠিকমতো চালাতে ফোনের ব্রাউজারে খুলুন:":"For calling and Bangla voice, open NariPath in your phone browser:"} <b>syadanusratnahar-max.github.io/naripath</b> ${copyBtn("https://syadanusratnahar-max.github.io/naripath/").replace(t("copyNum")+"</button>",(S.lang==="bn"?"লিংক কপি":"Copy link")+"</button>")}</span><button type="button" id="frame-close" aria-label="${t("dismiss")}">✕</button>`; } }
   setListenUI();
-  const tab = (r.startsWith("r-")||r==="explore"||r==="district") ? "explore" : (r==="learn"||r==="words"||r==="study"||r==="tutor"||r.startsWith("tutor-")||r.startsWith("g-")||r.startsWith("period")) ? "learn" : (r==="path"||r==="apps") ? "path" : (r==="about"||r==="gaps"||r==="settings") ? "settings" : "home";
-  const TABS=[["home","home"],["explore","search"],["learn","learn"],["path","list"],["settings","gear"]];
+  const tab = (r.startsWith("r-")||r==="explore"||r==="district") ? "explore" : (r==="path"||r==="apps") ? "path" : (r==="more"||r==="tools"||r==="learn"||r==="words"||r==="study"||r==="tutor"||r.startsWith("tutor-")||r.startsWith("g-")||r==="lang"||r.startsWith("lang-")||r==="about"||r==="gaps"||r==="settings") ? "more" : "home";
+  const TABS=[["home","home"],["explore","search"],["path","list"],["more","more"]];
   const ti=Math.max(0,TABS.findIndex(([k])=>k===tab));
   const prevTi = typeof window.__ti==="number" ? window.__ti : ti;
   document.getElementById("tabs").innerHTML = `<span class="pill" style="transform:translateX(${prevTi*100}%)"></span>` + TABS
-    .map(([k,ic])=>`<a href="#${k}" ${tab===k?'aria-current="page"':""}>${icon(ic)}<span>${t(k)}</span></a>`).join("");
+    .map(([k,ic])=>`<a href="#${k}" ${tab===k?'aria-current="page"':""}>${icon(ic)}<span>${k==="more"?tx("More","আরও"):t(k)}</span></a>`).join("");
   window.__ti=ti;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const p=document.querySelector("nav.tabs .pill"); if(p) p.style.transform=`translateX(${ti*100}%)`;}));
   let html;
@@ -8053,6 +8210,7 @@ function render(){
   else if(r==="path") html=viewPath();
   else if(r==="about") html=viewAbout();
   else if(r==="settings") html=viewSettings();
+  else if(r==="more") html=viewMore();
   else if(r==="gaps") html=viewGaps();
   else if(r==="navigator") html=viewNavigator();
   else if(r==="check") html=viewCheck();

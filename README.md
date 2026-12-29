@@ -184,6 +184,17 @@ Limits: the model can't say English words, so they are skipped in Bangla sentenc
 - **All tools** (`#tools`): every NariPath tool in one list, grouped as Find help, Plan and track, Learn, and Money and documents.
 - Nothing was removed: everything that used to sit on the home screen (service tiles, everyday strip, period banner, situations, featured listings) is one tap away from an area page or All tools. Every route still opens, and links, saved data, language, Quick Exit and offline use work as before.
 
+**Refinement pass (3.1, December 2026), for phones:**
+
+- **Type scale:** page title 26 px, section heading 20, item title 17, body 16, supporting text 15, tags 14. Nothing is smaller (it used to go down to 12 px). Body text has taller lines (1.6–1.65) for Bangla, and sections are 36 px apart.
+- **Four tabs:** Home, Search, My Path, More. **More** (`#more`) holds Learn (textbooks, tutor, languages, hard words, guides), every tool grouped by purpose, Settings, About and the known-gaps page, with 999 and 109 call buttons at the top. `#tools` opens the same page.
+- **Header:** one row on phones. It holds the logo, Listen, Quick Exit and a single language button that shows the *other* language (EN or বাংলা). On inner pages, back + page title take the logo's place, so there is one bar instead of two. Search moves to the Search tab on phones and stays in the header on wider screens.
+- **Prototype notice:** one line that opens to the full text, and stays open while you move between pages once opened.
+- **Fewer boxes inside boxes:** tool lists, the essential-support numbers and the hard-words list are now single grouped lists with dividers. The hero search box sits directly on the lavender, the example sentences are one swipeable row, and tool page headers use the same calm tinted style as other pages.
+- **Clearer actions:** a 999 bar right under the home hero, with "All numbers" jumping to Essential support. Each service with a phone number has a large green Call button near the top. Call, copy, chip and tab buttons are at least 44 px tall.
+- **Service details** show each label above its value on phones, so Bangla has the full width.
+- With "reduce motion" on, pictures appear at once (before, they were blank for about a second).
+
 The illustrated journey keeps its motion when she taps it on larger screens; all motion stops with the phone's "reduce motion" setting or NariPath's own Animations setting.
 
 ## Privacy
