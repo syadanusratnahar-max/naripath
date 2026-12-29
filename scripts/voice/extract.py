@@ -65,11 +65,14 @@ async def main():
                 await pg.evaluate("(()=>{S.bl.q='মেরে ফেলবে, আর বাঁচতে চাই না'; S.bl.pick=''; render();})()"); await pg.wait_for_timeout(40); await grab(r)
                 await pg.evaluate("(()=>{S.bl.q='কেমন আছেন'; S.bl.pick=''; render();})()"); await pg.wait_for_timeout(40); await grab(r)
             if r=="camread":  # result states: every sign meaning, the person-check card, no-text and no-match cards
-                for st in ["{busy:false,hits:CR_SIGNS.map(([id,g,m,f])=>({id,g,m,found:'x'})),text:'x',lang:'ar',tr:null,img:'',err:''}",
-                           "{busy:false,hits:[],text:'x',lang:'ar',tr:null,img:'',err:''}","{busy:false,hits:[],text:'',lang:'ar',tr:null,img:'',err:''}"]:
+                for st in ["{stage:'crop',busy:false,full:'',img:'',box:{x:0,y:0,w:1,h:1},hits:null,err:''}",
+                           "{stage:'',busy:false,hits:[{id:'contract',g:'work',m:CR_SIGNS.find(x=>x[0]==='contract')[2],found:'x'}],text:'x',lang:'ar',tr:null,img:'',err:'',online:{bangla:'x',english:'x'},note:'fallback',word:{w:'x',bn:'x',en:'x',via:'dict'}}",
+                           "{stage:'',busy:false,hits:[],text:'x',lang:'ar',tr:null,img:'',err:'',online:null,note:'',word:{w:'x',bn:'',en:'',via:''}}",
+                           "{stage:'',busy:false,hits:CR_SIGNS.map(([id,g,m,f])=>({id,g,m,found:'x'})),text:'x',lang:'ar',tr:null,img:'',err:'',online:null,note:'',word:null}",
+                           "{stage:'',busy:false,hits:[],text:'',lang:'ar',tr:null,img:'',err:'',online:null,word:null}"]:
                     await pg.evaluate(f"(()=>{{Object.assign(CR,{st}); crDraw();}})()"); await pg.wait_for_timeout(60)
                     await grab(r); out.append([r,await pg.evaluate("EZ.say.flatMap(t=>speechChunks(t))")])
-                await pg.evaluate("(()=>{Object.assign(CR,{hits:null,text:''}); crDraw();})()")
+                await pg.evaluate("(()=>{Object.assign(CR,{stage:'',hits:null,text:'',online:null,word:null}); crDraw();})()")
             if r=="mother":
                 await pg.click("[data-mbmode='baby']"); await pg.wait_for_timeout(80); await grab(r)
         # explicit extras: lesson cards, quiz, tour, greetings, voice test, calendar statuses without dates

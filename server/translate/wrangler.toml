@@ -1,0 +1,11 @@
+name = "naripath-translate"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Workers AI: the vision model and the Bangla translator
+[ai]
+binding = "AI"
+
+[vars]
+# Only these sites may use the service (your free daily allowance)
+ALLOWED_ORIGINS = "https://syadanusratnahar-max.github.io"

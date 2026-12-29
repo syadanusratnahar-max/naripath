@@ -3,7 +3,7 @@
    Voice recordings live in their own cache so app updates don't make people download them again;
    bundle file names change whenever their content changes.
    Only same-origin files are handled; NariPath makes no third-party requests. */
-const CACHE = "naripath-v22";
+const CACHE = "naripath-v23";
 const VOICE = "naripath-voice";
 const OCR = "naripath-ocr";   // camera reading engine and language packs, kept across app updates
 const FONTS = [
@@ -24,7 +24,7 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (url.pathname.includes("/ocr/")) {
+  if (url.pathname.includes("/ocr/") || url.pathname.includes("/dict/")) {
     e.respondWith(caches.open(OCR).then(c => c.match(req).then(hit => hit || fetch(req).then(res => {
       if (res && res.ok) { c.put(req, res.clone()); }
       return res;
