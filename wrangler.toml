@@ -1,0 +1,11 @@
+# Cloudflare Worker for NariPath's translation service (the app itself is hosted on GitHub Pages).
+# Cloudflare builds this file when the repository is connected to the "naripath" worker.
+name = "naripath"
+main = "server/translate/worker.js"
+compatibility_date = "2026-12-01"
+
+[ai]
+binding = "AI"
+
+[vars]
+ALLOWED_ORIGINS = "https://syadanusratnahar-max.github.io"
