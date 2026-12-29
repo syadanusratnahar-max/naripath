@@ -2522,7 +2522,7 @@ const A11Y_DEFAULT={qx:"on",gloss:"on",text:"normal",contrast:"normal",simple:"o
 const store = {
   get(k,d){try{const v=localStorage.getItem("naripath:"+k);return v?JSON.parse(v):d}catch(e){return d}},
   set(k,v){try{localStorage.setItem("naripath:"+k,JSON.stringify(v))}catch(e){}},
-  clear(){try{["lang","saved","paths","plans","reminders","a11y","reports","hide","apps","mig","dis","ps","pss","pcal","voiceSaved","cls","booksSaved","langProg","langOff","tutorProg","crLang","ocrSaved",/* legacy keys from the removed safety demo: */"circle","lastTest"].forEach(k=>localStorage.removeItem("naripath:"+k))}catch(e){}}
+  clear(){try{["lang","saved","paths","plans","reminders","a11y","reports","hide","apps","mig","dis","ps","pss","pcal","voiceSaved","cls","booksSaved","langProg","langOff","tutorProg","crLang","ocrSaved","crOnline",/* legacy keys from the removed safety demo: */"circle","lastTest"].forEach(k=>localStorage.removeItem("naripath:"+k))}catch(e){}}
 };
 const S = {
   lang: store.get("lang","bn"),
@@ -7331,7 +7331,7 @@ function crSaved(){ return store.get("ocrSaved",[]); }
 function crURL(){ return (store.get("translateUrl","")||TRANSLATE_URL||"").replace(/\/+$/,""); }
 /* to try a new translation service before putting its address in the code: open the app once with ?tr=<address> */
 (function(){ try{ const q=new URLSearchParams(location.search).get("tr"); if(q&&/^https:\/\/[\w.-]+(\/[\w./-]*)?$/.test(q)) store.set("translateUrl",q); if(q==="off") store.set("translateUrl",""); }catch(e){} })();
-function crOnlineOK(){ return !!crURL()&&store.get("crOnline",true)!==false&&navigator.onLine!==false; }
+function crOnlineOK(){ return !!crURL()&&navigator.onLine!==false; } // internet on: online; off: on the phone
 function crScript(){
   return new Promise((ok,bad)=>{ if(window.Tesseract) return ok();
     const s=document.createElement("script"); s.src="ocr/tesseract.min.js"; s.onload=ok; s.onerror=()=>bad(new Error("engine")); document.head.appendChild(s); });
@@ -7515,7 +7515,11 @@ function crTokens(text,lang){
   const d=CR_DICT[lang]&&CR_DICT[lang].d, out=[];
   for(const line of String(text).split("\n")){
     const row=[];
-    if(lang==="ja"||lang==="zh"){
+    if((lang==="ja"||lang==="zh")&&typeof Intl!=="undefined"&&Intl.Segmenter){
+      // the browser's own word splitter knows Japanese and Chinese words
+      for(const sg of new Intl.Segmenter(lang,{granularity:"word"}).segment(line)){ const t=sg.segment;
+        row.push([t,!!sg.isWordLike&&!(t.length===1&&/[\u3040-\u30ff]/.test(t))]); }
+    } else if(lang==="ja"||lang==="zh"){
       const cs=[...line]; let i=0;
       while(i<cs.length){
         if(!/[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/.test(cs[i])){ let j=i; while(j<cs.length&&!/[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/.test(cs[j])) j++; const t=cs.slice(i,j).join(""); row.push([t,/[\p{L}]{2,}/u.test(t)]); i=j; continue; }
@@ -7630,7 +7634,7 @@ function viewCamRead(){
   <section class="section"><h2>${tx("1. Which language is it?","১. লেখাটা কোন ভাষায়?")}</h2>
     <div class="cr-langs" role="radiogroup" aria-label="${tx("Language of the writing","লেখার ভাষা")}">${Object.entries(CR_LANGS).map(([k,L])=>`<button type="button" role="radio" aria-checked="${k===l}" class="cr-lang${k===l?" on":""}" data-crlang="${k}"><b lang="${k}">${L.n}</b><span>${esc(raw(L.t))}</span></button>`).join("")}</div>
     <p id="cr-pack" class="cr-pack">${crPack()}</p>
-    ${crURL()?`<label class="cr-switch"><input type="checkbox" id="cr-online" ${store.get("crOnline",true)!==false?"checked":""}><span><b>${tx("Translate online when there is internet (best)","ইন্টারনেট থাকলে অনলাইনে অনুবাদ (সবচেয়ে ভালো)")}</b><small>${tx("The photo goes to NariPath's translation service and comes back in Bangla. It is not kept or used for anything else. Turn this off for private papers.","ছবিটা নারীপথের অনুবাদ সেবায় যায়, বাংলা হয়ে ফেরে। কোথাও রাখা হয় না, অন্য কাজে ব্যবহার হয় না। ব্যক্তিগত কাগজের জন্য এটা বন্ধ রাখুন।")}</small></span></label>`:""}
+    ${crURL()?`<p class="small cr-via">${tx("With internet, NariPath translates the photo online (best). Without internet, it reads it on this phone. The photo is not kept.","ইন্টারনেট থাকলে নারীপথ ছবিটা অনলাইনে অনুবাদ করে (সবচেয়ে ভালো)। ইন্টারনেট না থাকলে এই ফোনেই পড়ে। ছবি কোথাও রাখা হয় না।")}</p>`:""}
   </section>
   <section class="section"><h2>${tx("2. Take a photo","২. ছবি তুলুন")}</h2>
     <div class="cr-row"><button type="button" class="btn primary cr-big" data-cr="camera">${icon("camera")}${tx("Take a photo","ছবি তুলুন")}</button><button type="button" class="btn" data-cr="pick">${tx("Choose from gallery","গ্যালারি থেকে নিন")}</button></div>
@@ -7706,7 +7710,6 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{
   if(e.target.id==="cr-cam"||e.target.id==="cr-file"){ const f=e.target.files&&e.target.files[0]; if(f) crLoad(f); e.target.value=""; }
-  if(e.target.id==="cr-online"){ store.set("crOnline",e.target.checked); crDraw(); }
 });
 
 /* ---------- Map ---------- */
