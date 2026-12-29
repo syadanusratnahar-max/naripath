@@ -115,7 +115,17 @@ export default {
     const { ok, headers } = cors(req, env);
     if (req.method === "OPTIONS") return new Response(null, { status: ok ? 204 : 403, headers });
     const url = new URL(req.url);
-    if (req.method === "GET") return json({ ok: true, service: "naripath-translate" }, 200, headers);
+    if (req.method === "GET") {
+      // GET /test?text=...&lang=ja  lets the app's maker check translation quality from a browser (short text only)
+      if (url.pathname.endsWith("/test") && url.searchParams.get("text")) {
+        const text = url.searchParams.get("text").slice(0, 120), tl = NAMES[url.searchParams.get("lang")] ? url.searchParams.get("lang") : "auto";
+        try {
+          const english = await toEnglish(env, text, tl, false);
+          return json({ lang: tl, original: text, english, bangla: await toBangla(env, english) }, 200, headers);
+        } catch (e) { return json({ error: "translation failed", detail: String(e && e.message || e).slice(0, 200) }, 502, headers); }
+      }
+      return json({ ok: true, service: "naripath-translate", ai: !!env.AI }, 200, headers);
+    }
     if (!ok) return json({ error: "origin not allowed" }, 403, headers);
     if (req.method !== "POST") return json({ error: "use POST" }, 405, headers);
     let body;

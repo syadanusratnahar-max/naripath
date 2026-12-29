@@ -7520,7 +7520,11 @@ function crTokens(text,lang){
       while(i<cs.length){
         if(!/[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/.test(cs[i])){ let j=i; while(j<cs.length&&!/[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/.test(cs[j])) j++; const t=cs.slice(i,j).join(""); row.push([t,/[\p{L}]{2,}/u.test(t)]); i=j; continue; }
         let n=1; if(d){ for(let L=Math.min(8,cs.length-i);L>1;L--){ if(d[cs.slice(i,i+L).join("")]){ n=L; break; } } }
-        row.push([cs.slice(i,i+n).join(""),true]); i+=n;
+        const kana=c=>/[\u3040-\u30ff]/.test(c);
+        if(n===1&&kana(cs[i])){ // a lone kana: join it with the kana that follow until a known word or kanji starts
+          let j=i+1; while(j<cs.length&&kana(cs[j])&&!(d&&[2,3,4].some(L=>d[cs.slice(j,j+L).join("")]))) j++;
+          n=j-i; }
+        const tok=cs.slice(i,i+n).join(""); row.push([tok,!(tok.length===1&&kana(tok))]); i+=n;
       }
     } else {
       for(const t of line.split(/(\s+)/)) if(t) row.push([t,/\p{L}/u.test(t)]);
@@ -7547,7 +7551,7 @@ function crWordHTML(){
   }
   if(W.on) h+=`<p class="cr-wbn">${esc(W.on)}</p><p class="small">${tx("Online translation","অনলাইন অনুবাদ")}</p>`;
   else if(W.onState==="busy") h+=`<p>${tx("Asking online…","অনলাইনে জানা হচ্ছে…")}</p>`;
-  else if(crOnlineOK()) h+=`<button type="button" class="btn" data-cr="wordonline">${tx("Get the meaning online","অনলাইনে মানে দেখুন")}</button>`;
+  else if(crURL()&&navigator.onLine!==false) h+=`<button type="button" class="btn" data-cr="wordonline">${tx("Get the meaning online","অনলাইনে মানে দেখুন")}</button>`;
   return h+`</div>`;
 }
 async function crWord(w){
@@ -7601,7 +7605,7 @@ function crOut(){
   if(check) h+=`<div class="cr-card cr-warn" role="note"><b>${tx("Check this with a person before you act","কিছু করার আগে একজন মানুষকে দিয়ে মিলিয়ে নিন")}</b><p>${tx("This looks like a contract, money, medicine or official paper. Machines can misread words and numbers. Do not sign, pay or take medicine only because of this reading.","এটা চুক্তি, টাকা, ওষুধ বা সরকারি কাগজ মনে হচ্ছে। যন্ত্র শব্দ আর সংখ্যা ভুল পড়তে পারে। শুধু এই পড়ার ভরসায় সই করবেন না, টাকা দেবেন না, ওষুধ খাবেন না।")}</p><div class="ez-calls">${ezCall("+8809610102030",tx("Probash Bondhu, from abroad","প্রবাস বন্ধু, বিদেশ থেকে"))}</div></div>`;
   if(CR.text&&!bn){
     let t="";
-    if(crOnlineOK()&&(!CR.tr||CR.tr.state==="error")) t=`<button type="button" class="btn primary" data-cr="onlinetext">${tx("Translate all of it into Bangla (online)","পুরোটা বাংলায় অনুবাদ করুন (অনলাইন)")}</button>${CR.tr?`<p class="small">${tx("That did not work. Check the internet and try again.","হলো না। ইন্টারনেট দেখে আবার চেষ্টা করুন।")}</p>`:""}`;
+    if(crURL()&&navigator.onLine!==false&&(!CR.tr||CR.tr.state==="error")) t=`<button type="button" class="btn primary" data-cr="onlinetext">${tx("Translate all of it into Bangla (online)","পুরোটা বাংলায় অনুবাদ করুন (অনলাইন)")}</button>${CR.tr?`<p class="small">${tx("That did not work. Check the internet and try again.","হলো না। ইন্টারনেট দেখে আবার চেষ্টা করুন।")}</p>`:""}`;
     else if(CR.tr&&CR.tr.state==="busy") t=`<p role="status">${tx("Translating…","অনুবাদ হচ্ছে…")}${CR.tr.p?` ${bnNum(String(Math.round(CR.tr.p*100)))}%`:""}</p>`;
     else if(!crHasTranslator()) t=`<p class="small">${tx("Full translation needs the internet on this phone. Tap the words below for their meaning, or send the text to someone who can read it.","এই ফোনে পুরো অনুবাদের জন্য ইন্টারনেট লাগবে। নিচের শব্দগুলোতে চাপ দিয়ে মানে দেখুন, বা লেখাটা যিনি পড়তে পারেন তাঁকে পাঠান।")}</p>`;
     else if(!CR.tr) t=`<button type="button" class="btn primary" data-cr="translate">${tx("Translate all of it into Bangla","পুরোটা বাংলায় অনুবাদ করুন")}</button><p class="small">${tx("Uses Chrome's translator on this phone. The first time it downloads the language.","এই ফোনের Chrome-এর অনুবাদক ব্যবহার করে। প্রথমবার ভাষাটা ডাউনলোড হয়।")}</p>`;
