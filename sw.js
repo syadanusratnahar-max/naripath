@@ -3,8 +3,9 @@
    Voice recordings live in their own cache so app updates don't make people download them again;
    bundle file names change whenever their content changes.
    Only same-origin files are handled; NariPath makes no third-party requests. */
-const CACHE = "naripath-v21";
+const CACHE = "naripath-v22";
 const VOICE = "naripath-voice";
+const OCR = "naripath-ocr";   // camera reading engine and language packs, kept across app updates
 const FONTS = [
   "hind-siliguri-bengali-400-normal", "hind-siliguri-bengali-500-normal", "hind-siliguri-bengali-600-normal", "hind-siliguri-bengali-700-normal",
   "hind-siliguri-latin-400-normal", "hind-siliguri-latin-500-normal", "hind-siliguri-latin-600-normal", "hind-siliguri-latin-700-normal",
@@ -16,13 +17,20 @@ self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== VOICE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== VOICE && k !== OCR).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  if (url.pathname.includes("/ocr/")) {
+    e.respondWith(caches.open(OCR).then(c => c.match(req).then(hit => hit || fetch(req).then(res => {
+      if (res && res.ok) { c.put(req, res.clone()); }
+      return res;
+    }))));
+    return;
+  }
   if (url.pathname.includes("/audio/")) {
     if (url.pathname.endsWith("index.json")) {
       // the index says which bundles are current: network first, then the saved copy

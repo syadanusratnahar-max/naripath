@@ -14,7 +14,7 @@ async def main():
         gds=await pg.evaluate("GUIDES.map(g=>'g-'+g.id)")
         les=await pg.evaluate("PS_LESSONS.map(l=>'period-'+l.id)")
         routes=["home","explore","learn","path","settings","about","gaps","navigator","check","allowances","apps","migrate","mother","disaster","map","district",
-                "period","period-check","period-group","period-cal","daily","online","money","scam","wages","calm","iron","digital","ask","bolo","people","words","health","sick","dengue","measles","study","lang","lang-ar"]+[f"lang-ar-{i}" for i in range(1,8)]+["tutor","tutor-math","tutor-eng","tutor-sci","tutor-ban","tutor-bgs"]+les+gds+res
+                "period","period-check","period-group","period-cal","daily","online","money","scam","wages","calm","iron","digital","ask","bolo","people","words","health","sick","dengue","measles","study","lang","lang-ar"]+[f"lang-ar-{i}" for i in range(1,8)]+["tutor","tutor-math","tutor-eng","tutor-sci","tutor-ban","tutor-bgs","camread"]+les+gds+res
         out=[]
         async def grab(name):
             ch=await pg.evaluate("speechChunks(readableText(document.getElementById('view')))")
@@ -64,6 +64,12 @@ async def main():
                     await grab(r); out.append([r,await pg.evaluate("EZ.say.flatMap(t=>speechChunks(t))")])
                 await pg.evaluate("(()=>{S.bl.q='মেরে ফেলবে, আর বাঁচতে চাই না'; S.bl.pick=''; render();})()"); await pg.wait_for_timeout(40); await grab(r)
                 await pg.evaluate("(()=>{S.bl.q='কেমন আছেন'; S.bl.pick=''; render();})()"); await pg.wait_for_timeout(40); await grab(r)
+            if r=="camread":  # result states: every sign meaning, the person-check card, no-text and no-match cards
+                for st in ["{busy:false,hits:CR_SIGNS.map(([id,g,m,f])=>({id,g,m,found:'x'})),text:'x',lang:'ar',tr:null,img:'',err:''}",
+                           "{busy:false,hits:[],text:'x',lang:'ar',tr:null,img:'',err:''}","{busy:false,hits:[],text:'',lang:'ar',tr:null,img:'',err:''}"]:
+                    await pg.evaluate(f"(()=>{{Object.assign(CR,{st}); crDraw();}})()"); await pg.wait_for_timeout(60)
+                    await grab(r); out.append([r,await pg.evaluate("EZ.say.flatMap(t=>speechChunks(t))")])
+                await pg.evaluate("(()=>{Object.assign(CR,{hits:null,text:''}); crDraw();})()")
             if r=="mother":
                 await pg.click("[data-mbmode='baby']"); await pg.wait_for_timeout(80); await grab(r)
         # explicit extras: lesson cards, quiz, tour, greetings, voice test, calendar statuses without dates

@@ -1519,6 +1519,38 @@ nav.tabs a[aria-current="page"] svg{background:color-mix(in srgb,var(--primary) 
 .pc-mini svg{width:24px!important;height:24px!important}
 :root[data-theme="dark"] .pc-mini{color:#ff9cc4!important}
 .ez-hero{align-items:start!important}
+/* ছবি তুলে পড়ুন · Read with camera */
+.cr-langs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.cr-lang{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border:1px solid var(--line);border-radius:var(--rc,14px);background:var(--surface);color:var(--text);font:inherit;cursor:pointer;min-height:64px}
+.cr-lang b{font-size:1.1rem;font-weight:600}.cr-lang span{font-size:.85rem;color:var(--muted)}
+.cr-lang.on{border:2px solid var(--primary);background:color-mix(in srgb,var(--primary) 9%,var(--surface))}
+.cr-lang.on span{color:var(--text)}
+.cr-pack{margin:0}.cr-ok{display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:600}.cr-ok svg{width:18px;height:18px}
+.cr-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cr-big{display:inline-flex;align-items:center;gap:8px;font-size:1.05rem;padding:14px 22px}.cr-big svg{width:22px;height:22px}
+.cr-samples summary{cursor:pointer;color:var(--primary);font-weight:600;padding:6px 0}
+.cr-sample{display:flex;flex-direction:column;align-items:center;gap:4px;width:104px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:.8rem;cursor:pointer}
+.cr-sample img{width:92px;height:66px;object-fit:cover;border-radius:8px}
+.cr-out{display:flex;flex-direction:column;gap:12px}.cr-out:empty{display:none}
+.cr-photo{max-width:100%;max-height:260px;object-fit:contain;border-radius:12px;border:1px solid var(--line);align-self:flex-start}
+.cr-card{border:1px solid var(--line);border-radius:var(--rc,14px);background:var(--surface);padding:14px 16px}
+.cr-card p{margin:6px 0 0}.cr-card .ez-calls{margin-top:10px}
+.cr-warn{border-color:color-mix(in srgb,var(--warn,#b26a00) 55%,var(--line));background:color-mix(in srgb,var(--warn,#b26a00) 8%,var(--surface))}
+.cr-bar{height:10px;border-radius:99px;background:color-mix(in srgb,var(--primary) 14%,var(--surface));overflow:hidden;margin-top:10px}
+.cr-bar span{display:block;height:100%;background:var(--primary);border-radius:99px;transition:width .3s}
+.cr-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.cr-head h2{margin:0}
+.cr-hits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.cr-hit{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:var(--rc,14px);background:var(--surface)}
+.cr-hit .pic{width:44px!important;height:44px!important}.cr-hit .pic svg{width:28px!important;height:28px!important}
+.cr-hit b{display:block;font-size:1.08rem;font-weight:600}.cr-hit small{color:var(--muted);font-size:.85rem}
+.cr-urgent{border-color:color-mix(in srgb,var(--hc) 60%,var(--line));background:color-mix(in srgb,var(--hc) 7%,var(--surface))}
+.cr-urgent b{color:var(--hc)}
+:root[data-theme="dark"] .cr-urgent b{color:color-mix(in srgb,var(--hc) 45%,#fff)}
+.cr-sec{display:flex;flex-direction:column;gap:8px}.cr-sec h2{margin:0}
+.cr-text{white-space:pre-wrap;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--primary) 4%,var(--surface));font-size:1.05rem;line-height:1.6;max-height:240px;overflow:auto}
+.cr-bn{background:var(--surface)}
+.cr-tips{margin:6px 0 0;padding-left:20px}
+.cr-note{margin:0}
 </style>
 </head>
 <body>
@@ -2469,7 +2501,7 @@ const A11Y_DEFAULT={qx:"on",gloss:"on",text:"normal",contrast:"normal",simple:"o
 const store = {
   get(k,d){try{const v=localStorage.getItem("naripath:"+k);return v?JSON.parse(v):d}catch(e){return d}},
   set(k,v){try{localStorage.setItem("naripath:"+k,JSON.stringify(v))}catch(e){}},
-  clear(){try{["lang","saved","paths","plans","reminders","a11y","reports","hide","apps","mig","dis","ps","pss","pcal","voiceSaved","cls","booksSaved","langProg","langOff","tutorProg",/* legacy keys from the removed safety demo: */"circle","lastTest"].forEach(k=>localStorage.removeItem("naripath:"+k))}catch(e){}}
+  clear(){try{["lang","saved","paths","plans","reminders","a11y","reports","hide","apps","mig","dis","ps","pss","pcal","voiceSaved","cls","booksSaved","langProg","langOff","tutorProg","crLang","ocrSaved",/* legacy keys from the removed safety demo: */"circle","lastTest"].forEach(k=>localStorage.removeItem("naripath:"+k))}catch(e){}}
 };
 const S = {
   lang: store.get("lang","bn"),
@@ -3702,6 +3734,7 @@ function viewMigrate(){
   return `${backLink("#home",t("back"))}
   ${toolHero("th-mig","plane",tx("Safe migration for work","কাজের জন্য নিরাপদ অভিবাসন"),tx("For women thinking of working abroad, and their families: check the agency, know the costs, know who to call.","বিদেশে কাজের কথা ভাবছেন এমন নারী ও তাদের পরিবারের জন্য: এজেন্সি যাচাই, খরচ জানা, কাকে কল করবেন জানা।"))}
   ${langBanner()}
+  ${crBanner()}
   <section class="mig-facts">
     <div><b>${num(62317)}</b><span>${tx("women migrated for work in 2025, 5.5% of all migrant workers","জন নারী ২০২৫ সালে কাজের জন্য বিদেশে গেছেন, মোট অভিবাসী কর্মীর ৫.৫%")}</span><a class="fact-src" href="${esc(safeUrl(GSRC.migStats2.url))}" target="_blank" rel="noopener noreferrer">${tx("The Daily Star, 7 Jan 2026","দ্য ডেইলি স্টার, ৭ জানুয়ারি ২০২৬")}</a></div>
     <div><b>${tx("90%+","৯০%+")}</b><span>${tx("of the 42,000+ women who went abroad for work in January–August 2026 went to Saudi Arabia or Jordan (BMET data)","জানুয়ারি–আগস্ট ২০২৬-এ কাজে বিদেশে যাওয়া ৪২,০০০-এর বেশি নারীর মধ্যে সৌদি আরব বা জর্ডানে গেছেন (বিএমইটির তথ্য)")}</span><a class="fact-src" href="${esc(safeUrl(GSRC.migStats.url))}" target="_blank" rel="noopener noreferrer">${tx("Prothom Alo, 13 Sep 2026","প্রথম আলো, ১৩ সেপ্টেম্বর ২০২৬")}</a></div>
@@ -5629,13 +5662,13 @@ const BOLO=[
  {id:"abroad",p:"plane",c:"#08736f",
   t:K("Working abroad","বিদেশে কাজ"),
   sure:K("Going abroad safely is possible. Check every agency and never hand over your passport to a broker.","নিরাপদে বিদেশ যাওয়া সম্ভব। প্রতিটি এজেন্সি যাচাই করুন, দালালের হাতে পাসপোর্ট দেবেন না।"),
-  kw:["বিদেশ:4","বিদেশে:4","প্রবাস:4","প্রবাসী:4","সৌদি:3","দুবাই:3","মালয়েশিয়া:3","ওমান:3","কাতার:3","জর্ডান:3","ভিসা:3","দালাল:3","আরবি শিখ:5","জাপানি ভাষা:5","ভাষা শিখতে:4","ইংরেজি শিখ:4","চাইনিজ:3","রিক্রুটিং:3","এজেন্সি:2","গৃহকর্মী হিসেবে:2","abroad:4","overseas:4","migrant:4","migration:3","saudi:3","dubai:3","malaysia:3","oman:3","qatar:3","jordan:3","visa:3","agency:2","learn arabic:5","learn japanese:5","learn english:4","learn chinese:5","learn french:5","arabic:3","japanese:3","broker:3","dalal:3","bidesh:4","probash:4","probashi:4"],
+  kw:["অনুবাদ:4","translate:4","translation:4","সাইনবোর্ড:3","বিদেশি লেখা:5","বিদেশ:4","বিদেশে:4","প্রবাস:4","প্রবাসী:4","সৌদি:3","দুবাই:3","মালয়েশিয়া:3","ওমান:3","কাতার:3","জর্ডান:3","ভিসা:3","দালাল:3","আরবি শিখ:5","জাপানি ভাষা:5","ভাষা শিখতে:4","ইংরেজি শিখ:4","চাইনিজ:3","রিক্রুটিং:3","এজেন্সি:2","গৃহকর্মী হিসেবে:2","abroad:4","overseas:4","migrant:4","migration:3","saudi:3","dubai:3","malaysia:3","oman:3","qatar:3","jordan:3","visa:3","agency:2","learn arabic:5","learn japanese:5","learn english:4","learn chinese:5","learn french:5","arabic:3","japanese:3","broker:3","dalal:3","bidesh:4","probash:4","probashi:4"],
   calls:[["16135",K("Probash Bondhu, 24 hours","প্রবাস বন্ধু, ২৪ ঘণ্টা")]],
   steps:[
    {p:"shield",t:K("Check the agency's licence","এজেন্সির লাইসেন্স যাচাই করুন"),b:K("Three quick checks on BMET and BAIRA. Get every promise on paper.","বিএমইটি ও বায়রায় তিনটি দ্রুত যাচাই। সব প্রতিশ্রুতি লিখিত নিন।")},
    {p:"cert",t:K("Register and take the training","নিবন্ধন ও প্রশিক্ষণ নিন"),b:K("BMET registration, pre-departure training and the migrant insurance protect you.","বিএমইটি নিবন্ধন, যাত্রাপূর্ব প্রশিক্ষণ আর প্রবাসী বীমা আপনাকে সুরক্ষা দেয়।")},
    {p:"call",t:K("Save 16135 in your phone","১৬১৩৫ ফোনে সেভ করুন"),b:K("From abroad: +8809610102030. Your family can call too.","বিদেশ থেকে: +৮৮০৯৬১০১০২০৩০। পরিবারও কল করতে পারে।")}],
-  tools:[["#migrate","plane",K("Safe migration guide","নিরাপদ অভিবাসন নির্দেশিকা")],["#lang","talk",K("Learn the language of the country","সেই দেশের ভাষা শিখুন")],["#g-nid","idcard",K("Get your NID","এনআইডি করুন")]],
+  tools:[["#migrate","plane",K("Safe migration guide","নিরাপদ অভিবাসন নির্দেশিকা")],["#lang","bubbles",K("Learn the language of the country","সেই দেশের ভাষা শিখুন")],["#camread","camera",K("Read foreign writing with your camera","ছবি তুলে বিদেশি লেখা পড়ুন")],["#g-nid","idcard",K("Get your NID","এনআইডি করুন")]],
   res:["probash","bmet","pkb"],off:[]},
 
  {id:"wages",p:"factory",c:"#8f45d6",
@@ -7035,6 +7068,373 @@ function tutorCard(){
   return `<a class="ps-banner ez-banner tutor-banner" href="#tutor" style="--gc:#5056e6">${pic("board","#5056e6")}<span><b>${tx("Tutor: practise every subject","শিক্ষক: প্রতিটি বিষয়ে অনুশীলন")}</b><span>${tx("Maths, English, Science, Bangla, Bangladesh & the World, with step-by-step answers","গণিত, ইংরেজি, বিজ্ঞান, বাংলা, বাংলাদেশ ও বিশ্বপরিচয়: ধাপে ধাপে সমাধানসহ")}</span></span>${icon("chev","chev")}</a>`;
 }
 
+/* ===================================================================
+   ছবি তুলে পড়ুন · Read with camera: important-signs dictionary
+   Each concept: id, group, meaning (English, Bangla), the ways it is written in
+   each language ("|" separates forms), and concepts it hides when both match
+   (e.g. "No entry" hides "Entrance"). Matching runs on the phone, offline.
+   =================================================================== */
+const CR_GROUPS={
+  danger:{c:"#c62828",p:"blocked",t:K("Danger and warnings","বিপদ ও সাবধানতা")},
+  help:{c:"#b3261e",p:"call",t:K("Emergency and help","জরুরি ও সাহায্য")},
+  health:{c:"#c41f63",p:"clinic",t:K("Health and medicine","স্বাস্থ্য ও ওষুধ")},
+  food:{c:"#8a5a00",p:"lentil",t:K("Food and prayer","খাবার ও নামাজ")},
+  work:{c:"#2b6cb0",p:"coins",t:K("Work and money","কাজ ও টাকা")},
+  docs:{c:"#5a3fd1",p:"idcard",t:K("Papers and forms","কাগজপত্র ও ফর্ম")},
+  place:{c:"#0b7a5a",p:"map",t:K("Places and travel","জায়গা ও যাতায়াত")}
+};
+const CR_ORDER=["danger","help","health","food","work","docs","place"];
+const CR_SIGNS=[
+  ["danger","danger",K("Danger","বিপদ"),{en:"danger",fr:"danger",ar:"خطر",ja:"危険|キケン",zh:"危险"}],
+  ["caution","danger",K("Be careful","সাবধান"),{en:"warning|caution",fr:"attention|avertissement",ar:"تحذير|انتباه|احذر",ja:"注意|警告",zh:"注意|警告|小心"}],
+  ["noentry","danger",K("Do not enter","ঢোকা নিষেধ"),{en:"no entry|do not enter|no admittance",fr:"entree interdite|defense d entrer|acces interdit",ar:"ممنوع الدخول|الدخول ممنوع",ja:"立入禁止|進入禁止",zh:"禁止入内|禁止进入|闲人免进"},["entrance","forbidden"]],
+  ["forbidden","danger",K("Not allowed","নিষিদ্ধ, করা যাবে না"),{en:"prohibited|forbidden|not allowed",fr:"interdit|interdite",ar:"ممنوع",ja:"禁止",zh:"禁止|严禁"}],
+  ["electric","danger",K("Electricity, do not touch","বিদ্যুৎ আছে, ছোঁবেন না"),{en:"high voltage|electric shock|electrical hazard",fr:"haute tension|danger electrique",ar:"جهد عالي|خطر كهرباء|كهرباء",ja:"高電圧|感電",zh:"高压|触电|有电"}],
+  ["poison","danger",K("Poison","বিষ"),{en:"poison|toxic",fr:"poison|toxique",ar:"سام|سم",ja:"有毒|毒物|毒",zh:"有毒|毒"}],
+  ["flammable","danger",K("Catches fire easily","সহজে আগুন ধরে"),{en:"flammable|fire hazard",fr:"inflammable",ar:"قابل للاشتعال",ja:"火気厳禁|引火",zh:"易燃|严禁烟火"}],
+  ["chemical","danger",K("Strong chemical, can burn skin","কড়া রাসায়নিক, চামড়া পুড়তে পারে"),{en:"corrosive|chemical|bleach",fr:"corrosif|javel",ar:"مادة كاوية|كيماويات|كيميائي|مبيض|كلور",ja:"劇物|腐食|漂白剤|塩素系",zh:"腐蚀|化学品|漂白剂"}],
+  ["nomix","danger",K("Do not mix with other cleaners, poison gas","অন্য কিছুর সাথে মেশাবেন না, বিষাক্ত গ্যাস হয়"),{en:"do not mix",fr:"ne pas melanger",ar:"لا تخلط|لا يخلط",ja:"まぜるな|混ぜるな",zh:"请勿混用|禁止混合|不可混用"},["forbidden"]],
+  ["hot","danger",K("Hot, can burn","গরম, হাত পুড়তে পারে"),{en:"hot surface|caution hot",fr:"attention chaud|surface chaude",ar:"ساخن",ja:"高温注意|熱い",zh:"小心烫|高温"}],
+  ["wet","danger",K("Slippery floor","মেঝে পিচ্ছিল"),{en:"wet floor|slippery",fr:"sol glissant",ar:"أرضية مبللة|زلق",ja:"滑りやすい|足元注意",zh:"小心地滑"}],
+  ["notouch","danger",K("Do not touch","ছোঁবেন না"),{en:"do not touch",fr:"ne pas toucher",ar:"لا تلمس|ممنوع اللمس",ja:"触るな|触らないで|さわるな",zh:"请勿触摸|禁止触摸"},["forbidden"]],
+  ["nodrink","danger",K("Do not drink this water","এই পানি খাবেন না"),{en:"not drinking water|do not drink|non potable",fr:"eau non potable|non potable",ar:"غير صالح للشرب|غير صالحة للشرب",ja:"飲めません|飲用不可",zh:"非饮用水|不可饮用"},["water"]],
+  ["nosmoke","danger",K("No smoking","ধূমপান নিষেধ"),{en:"no smoking",fr:"defense de fumer|interdit de fumer|non fumeur",ar:"ممنوع التدخين",ja:"禁煙",zh:"禁止吸烟"},["forbidden"]],
+  ["nophoto","danger",K("No photos","ছবি তোলা নিষেধ"),{en:"no photography|no photos",fr:"photos interdites",ar:"ممنوع التصوير",ja:"撮影禁止",zh:"禁止拍照"},["forbidden"]],
+  ["staff","danger",K("Staff only","শুধু কর্মীদের জন্য"),{en:"staff only|authorized personnel|authorised personnel|private",fr:"reserve au personnel|prive",ar:"للموظفين فقط|خاص",ja:"関係者以外|従業員専用",zh:"员工通道|非工作人员|私人"},["forbidden"]],
+  ["works","danger",K("Construction work, be careful","নির্মাণকাজ চলছে, সাবধানে"),{en:"construction site|hard hat",fr:"chantier|casque obligatoire",ar:"منطقة عمل|موقع بناء",ja:"工事中|作業中|ヘルメット",zh:"施工|安全帽"}],
+  ["dog","danger",K("Dangerous dog","কুকুর আছে, সাবধান"),{en:"beware of dog|beware of the dog",fr:"chien mechant",ar:"احذر الكلب",ja:"猛犬注意",zh:"小心狗|内有恶犬"}],
+  ["broken","danger",K("Broken, do not use","নষ্ট, ব্যবহার করবেন না"),{en:"out of order|do not use",fr:"hors service|en panne",ar:"معطل|خارج الخدمة",ja:"故障中|使用禁止",zh:"故障|暂停使用"},["forbidden"]],
+  ["gas","danger",K("Gas","গ্যাস"),{en:"gas",fr:"gaz",ar:"غاز",ja:"ガス",zh:"燃气|煤气"}],
+
+  ["exit","help",K("Way out","বের হওয়ার পথ"),{en:"exit|way out",fr:"sortie",ar:"مخرج|خروج",ja:"出口",zh:"出口"}],
+  ["emexit","help",K("Emergency exit","জরুরি অবস্থায় বের হওয়ার পথ"),{en:"emergency exit|fire exit",fr:"sortie de secours",ar:"مخرج طوارئ|مخرج الطوارئ",ja:"非常口",zh:"安全出口|紧急出口"},["exit","emergency","fire"]],
+  ["emergency","help",K("Emergency","জরুরি"),{en:"emergency",fr:"urgence",ar:"طوارئ",ja:"非常|緊急",zh:"紧急"}],
+  ["fire","help",K("Fire, fire alarm or extinguisher","আগুন / আগুনের ঘণ্টা / আগুন নেভানোর যন্ত্র"),{en:"fire alarm|fire extinguisher|fire",fr:"incendie|extincteur",ar:"حريق|طفاية",ja:"火災|消火器",zh:"火警|灭火器|消防"}],
+  ["police","help",K("Police","পুলিশ"),{en:"police",fr:"police|gendarmerie",ar:"شرطة",ja:"警察|交番",zh:"警察|公安|派出所"}],
+  ["helpme","help",K("Help","সাহায্য"),{en:"help|sos",fr:"au secours|aide",ar:"مساعدة|النجدة",ja:"助けて|助け",zh:"救命|帮助|求助"}],
+  ["info","help",K("Information desk, ask here","তথ্য কেন্দ্র, এখানে জিজ্ঞেস করুন"),{en:"information|help desk",fr:"information|accueil|renseignements",ar:"استعلامات|معلومات",ja:"案内|インフォメーション",zh:"问讯处|服务台|咨询"},["helpme"]],
+  ["embassy","help",K("Embassy or consulate","দূতাবাস"),{en:"embassy|consulate",fr:"ambassade|consulat",ar:"سفارة|قنصلية",ja:"大使館|領事館",zh:"大使馆|领事馆"}],
+  ["bd","help",K("Bangladesh","বাংলাদেশ"),{en:"bangladesh",fr:"bangladesh",ar:"بنغلاديش|بنجلاديش",ja:"バングラデシュ",zh:"孟加拉"}],
+  ["shelter","help",K("Safe place to gather","নিরাপদ আশ্রয় / সবাই জড়ো হওয়ার জায়গা"),{en:"evacuation|assembly point|shelter",fr:"point de rassemblement|evacuation",ar:"نقطة تجمع|إخلاء",ja:"避難所|避難場所|避難",zh:"避难所|集合点|疏散"}],
+  ["quake","help",K("Earthquake or tsunami","ভূমিকম্প / সুনামি"),{en:"earthquake|tsunami",fr:"seisme|tremblement de terre",ar:"زلزال",ja:"地震|津波",zh:"地震|海啸"}],
+
+  ["hospital","health",K("Hospital","হাসপাতাল"),{en:"hospital",fr:"hopital",ar:"مستشفى",ja:"病院",zh:"医院"}],
+  ["er","health",K("Hospital emergency department","হাসপাতালের জরুরি বিভাগ"),{en:"emergency room|accident and emergency|emergency department",fr:"urgences",ar:"قسم الطوارئ",ja:"救急",zh:"急诊"},["emergency","hospital"]],
+  ["pharmacy","health",K("Medicine shop","ওষুধের দোকান"),{en:"pharmacy|chemist|drugstore",fr:"pharmacie",ar:"صيدلية",ja:"薬局|ドラッグストア",zh:"药店|药房"}],
+  ["doctor","health",K("Doctor or clinic","ডাক্তার / ক্লিনিক"),{en:"doctor|clinic",fr:"medecin|docteur|clinique",ar:"طبيب|عيادة",ja:"医者|診療所|クリニック|医院",zh:"医生|诊所"}],
+  ["ambulance","health",K("Ambulance","অ্যাম্বুলেন্স"),{en:"ambulance",fr:"ambulance",ar:"إسعاف",ja:"救急車",zh:"救护车"}],
+  ["dose","health",K("How to take this medicine","ওষুধ খাওয়ার নিয়ম লেখা আছে"),{en:"tablet|tablets|capsule|times a day|dosage|dose",fr:"comprime|comprimes|gelule|fois par jour|posologie",ar:"قرص|أقراص|كبسولة|مرات يوميا|الجرعة",ja:"錠|カプセル|用法|服用|1日",zh:"每日|每次|服用|用法用量|胶囊"}],
+  ["expiry","health",K("Expiry date","মেয়াদ শেষের তারিখ"),{en:"expiry|exp date|best before|use by",fr:"date de peremption|a consommer avant|a consommer de preference avant",ar:"تاريخ الانتهاء|تاريخ الصلاحية|ينتهي",ja:"賞味期限|消費期限|使用期限",zh:"保质期|有效期|到期"},["date","deadline"]],
+  ["children","health",K("Keep away from children","শিশুদের নাগালের বাইরে রাখুন"),{en:"reach of children",fr:"hors de portee des enfants",ar:"متناول الأطفال",ja:"子供の手の届かない|子どもの手の届かない",zh:"儿童接触不到|远离儿童|儿童不能接触"}],
+  ["allergy","health",K("May cause allergy","অ্যালার্জি হতে পারে"),{en:"allergy|allergen|allergens",fr:"allergene|allergenes",ar:"حساسية",ja:"アレルギー",zh:"过敏"}],
+
+  ["pork","food",K("Pork (pig meat)","শূকরের মাংস"),{en:"pork|ham|bacon|pig|lard|gelatin",fr:"porc|jambon|lard|gelatine",ar:"خنزير",ja:"豚|ポーク|ハム|ベーコン|ゼラチン",zh:"猪肉|猪|火腿|明胶"}],
+  ["alcohol","food",K("Alcohol","মদ / অ্যালকোহল"),{en:"alcohol|beer|wine",fr:"alcool|biere|vin",ar:"كحول|خمر|بيرة",ja:"アルコール|酒|ビール|ワイン",zh:"酒精|酒|啤酒"}],
+  ["halal","food",K("Halal","হালাল"),{en:"halal",fr:"halal",ar:"حلال",ja:"ハラール|ハラル",zh:"清真"}],
+  ["prayer","food",K("Prayer room or mosque","নামাজের ঘর / মসজিদ"),{en:"prayer room|mosque|musalla",fr:"salle de priere|mosquee",ar:"مصلى|مسجد",ja:"礼拝室|祈祷室|モスク",zh:"祈祷室|礼拜室|清真寺"},["halal"]],
+  ["water","food",K("Drinking water","খাওয়ার পানি"),{en:"drinking water",fr:"eau potable",ar:"مياه الشرب|صالح للشرب|صالحة للشرب",ja:"飲料水|飲み水",zh:"饮用水"}],
+
+  ["salary","work",K("Salary","বেতন"),{en:"salary|wage|wages",fr:"salaire",ar:"راتب|أجر",ja:"給料|給与|賃金",zh:"工资|薪水|薪资"}],
+  ["contract","work",K("Contract: do not sign without understanding","চুক্তিপত্র: না বুঝে সই করবেন না"),{en:"contract|agreement",fr:"contrat",ar:"عقد",ja:"契約",zh:"合同|合约|协议"}],
+  ["sign","work",K("Place to sign: understand it first","সই করার জায়গা: আগে বুঝে নিন"),{en:"signature|sign here",fr:"signature|signez ici",ar:"توقيع",ja:"署名|サイン",zh:"签名|签字"}],
+  ["hours","work",K("Working hours or overtime","কাজের সময় / ওভারটাইম"),{en:"working hours|overtime",fr:"heures de travail|heures supplementaires",ar:"ساعات العمل|عمل إضافي",ja:"労働時間|残業",zh:"工作时间|加班"}],
+  ["leave","work",K("Holiday or day off","ছুটি"),{en:"holiday|day off|annual leave",fr:"conge|conges|jour de repos",ar:"إجازة|عطلة",ja:"休日|休暇",zh:"休假|假期|休息日"}],
+  ["fine","work",K("Fine or penalty","জরিমানা"),{en:"penalty|fined",fr:"amende|penalite",ar:"غرامة|مخالفة",ja:"罰金",zh:"罚款"}],
+  ["price","work",K("Price or total","দাম / মোট টাকা"),{en:"price|total|amount",fr:"prix|total|montant",ar:"السعر|المجموع|المبلغ",ja:"料金|価格|合計|金額",zh:"价格|总计|合计|金额"}],
+  ["free","work",K("Free, no money","বিনা পয়সায়"),{en:"free of charge|no charge",fr:"gratuit|gratuite",ar:"مجانا|مجاني",ja:"無料",zh:"免费"},["fee"]],
+  ["fee","work",K("Money taken: fee or deduction","টাকা কাটা / ফি"),{en:"deduction|fee|fees|charge",fr:"frais|retenue",ar:"خصم|رسوم",ja:"控除|手数料",zh:"扣除|手续费|费用"}],
+  ["bank","work",K("Bank or cash machine","ব্যাংক / টাকা তোলার মেশিন"),{en:"bank|atm|cash",fr:"banque|distributeur",ar:"بنك|مصرف|صراف",ja:"銀行|ATM",zh:"银行|取款机"}],
+  ["labour","work",K("Labour office: you can complain about work problems","শ্রম অফিস: কাজের সমস্যায় অভিযোগ করা যায়"),{en:"labour office|labor office|ministry of labour|ministry of labor",fr:"inspection du travail",ar:"مكتب العمل|وزارة العمل",ja:"労働基準監督署",zh:"劳动局|劳动监察"}],
+  ["employer","work",K("Employer, company or sponsor (kafeel)","নিয়োগকর্তা / কোম্পানি / কফিল"),{en:"employer|company|sponsor",fr:"employeur|societe|entreprise",ar:"صاحب العمل|كفيل|شركة",ja:"雇用主|会社",zh:"雇主|公司"}],
+
+  ["passport","docs",K("Passport","পাসপোর্ট"),{en:"passport",fr:"passeport",ar:"جواز",ja:"旅券|パスポート",zh:"护照"}],
+  ["visa","docs",K("Visa","ভিসা"),{en:"visa",fr:"visa",ar:"تأشيرة|فيزا",ja:"ビザ|査証",zh:"签证"}],
+  ["permit","docs",K("Residence permit or ID card","থাকার অনুমতিপত্র / পরিচয়পত্র"),{en:"residence permit|id card|iqama|identity card",fr:"titre de sejour|carte de sejour|carte d identite",ar:"إقامة|بطاقة هوية|الهوية",ja:"在留カード|身分証",zh:"居留证|身份证"}],
+  ["name","docs",K("Name","নাম"),{en:"name|full name",fr:"nom|prenom",ar:"الاسم|اسم",ja:"氏名|名前",zh:"姓名|名字"}],
+  ["dob","docs",K("Date of birth","জন্মতারিখ"),{en:"date of birth|birth date",fr:"date de naissance",ar:"تاريخ الميلاد",ja:"生年月日",zh:"出生日期"},["date"]],
+  ["nationality","docs",K("Nationality (Bangladeshi)","জাতীয়তা (বাংলাদেশি)"),{en:"nationality",fr:"nationalite",ar:"الجنسية",ja:"国籍",zh:"国籍"}],
+  ["address","docs",K("Address","ঠিকানা"),{en:"address",fr:"adresse",ar:"العنوان|عنوان",ja:"住所",zh:"地址"}],
+  ["phone","docs",K("Phone number","ফোন নম্বর"),{en:"phone|telephone|mobile",fr:"telephone|portable",ar:"هاتف|جوال",ja:"電話",zh:"电话|手机"}],
+  ["date","docs",K("Date","তারিখ"),{en:"date",fr:"date",ar:"التاريخ",ja:"日付",zh:"日期"}],
+  ["deadline","docs",K("Last date","শেষ তারিখ"),{en:"deadline|due date|last date",fr:"date limite",ar:"آخر موعد|الموعد النهائي",ja:"締切|締め切り|期限",zh:"截止"},["date"]],
+  ["court","docs",K("Court or lawyer","আদালত / আইনজীবী"),{en:"court|lawyer|legal",fr:"tribunal|avocat",ar:"محكمة|محامي",ja:"裁判所|弁護士",zh:"法院|律师"}],
+
+  ["women","place",K("Women","নারী / মহিলা"),{en:"women|ladies|female",fr:"femmes|dames",ar:"نساء|سيدات",ja:"女性|婦人|女",zh:"女士|女性|女"}],
+  ["womenonly","place",K("Women only","শুধু নারীদের জন্য"),{en:"women only|ladies only",fr:"reserve aux femmes",ar:"للنساء فقط|للسيدات فقط",ja:"女性専用",zh:"女士专用|女性专用"},["women"]],
+  ["men","place",K("Men","পুরুষ"),{en:"men|gentlemen|male",fr:"hommes|messieurs",ar:"رجال",ja:"男性|紳士|男",zh:"男士|男"}],
+  ["toilet","place",K("Toilet","টয়লেট"),{en:"toilet|toilets|restroom|wc|washroom",fr:"toilettes|wc",ar:"حمام|دورة مياه|مرحاض",ja:"トイレ|お手洗い|化粧室",zh:"厕所|洗手间|卫生间"}],
+  ["entrance","place",K("Way in","ঢোকার পথ"),{en:"entrance|way in",fr:"entree",ar:"مدخل|دخول",ja:"入口",zh:"入口"}],
+  ["open","place",K("Open","খোলা"),{en:"open",fr:"ouvert",ar:"مفتوح",ja:"営業中|開店",zh:"营业中|开放"}],
+  ["closed","place",K("Closed","বন্ধ"),{en:"closed",fr:"ferme",ar:"مغلق",ja:"閉店|休業|準備中",zh:"停业|关闭"}],
+  ["pushpull","place",K("Push or pull the door","দরজা ঠেলুন / টানুন"),{en:"push|pull",fr:"poussez|tirez",ar:"ادفع|اسحب",ja:"押す|引く",zh:"推门|拉门"}],
+  ["lift","place",K("Lift","লিফট"),{en:"lift|elevator",fr:"ascenseur",ar:"مصعد",ja:"エレベーター",zh:"电梯"}],
+  ["stairs","place",K("Stairs","সিঁড়ি"),{en:"stairs",fr:"escalier",ar:"درج|سلالم",ja:"階段",zh:"楼梯"}],
+  ["airport","place",K("Airport","বিমানবন্দর"),{en:"airport",fr:"aeroport",ar:"مطار",ja:"空港",zh:"机场"}],
+  ["depart","place",K("Departures (leaving)","যাত্রা শুরু (ডিপারচার)"),{en:"departures|departure",fr:"departs|depart",ar:"المغادرة|مغادرة",ja:"出発",zh:"出发"}],
+  ["arrive","place",K("Arrivals","পৌঁছানো (অ্যারাইভাল)"),{en:"arrivals|arrival",fr:"arrivees|arrivee",ar:"الوصول|وصول",ja:"到着",zh:"到达"}],
+  ["immigration","place",K("Immigration, passport check","ইমিগ্রেশন / পাসপোর্ট চেক"),{en:"immigration|passport control",fr:"controle des passeports|immigration",ar:"الجوازات|الهجرة",ja:"入国審査|出国審査",zh:"边防检查|入境|出境"},["passport"]],
+  ["gate","place",K("Boarding gate","গেট (বিমানে ওঠার দরজা)"),{en:"gate",fr:"porte d embarquement",ar:"بوابة",ja:"搭乗口|ゲート",zh:"登机口"}],
+  ["baggage","place",K("Luggage","মালপত্র"),{en:"baggage|luggage",fr:"bagages",ar:"الأمتعة|أمتعة",ja:"手荷物|荷物",zh:"行李"}],
+  ["bus","place",K("Bus","বাস"),{en:"bus",fr:"bus|autobus",ar:"حافلة|باص",ja:"バス",zh:"公交|巴士|公共汽车"}],
+  ["train","place",K("Train, metro or station","ট্রেন / মেট্রো / স্টেশন"),{en:"train|metro|station",fr:"gare|train|metro",ar:"قطار|مترو|محطة",ja:"駅|電車|地下鉄",zh:"火车|地铁|车站"}],
+  ["ticket","place",K("Ticket","টিকিট"),{en:"ticket|tickets",fr:"billet|billets|ticket",ar:"تذكرة|تذاكر",ja:"切符|きっぷ|チケット|乗車券",zh:"售票|车票|门票"}],
+  ["taxi","place",K("Taxi","ট্যাক্সি"),{en:"taxi",fr:"taxi",ar:"تاكسي|سيارة أجرة",ja:"タクシー",zh:"出租车"}],
+  ["wait","place",K("Wait here","এখানে অপেক্ষা করুন"),{en:"wait here|queue here|please wait",fr:"attendez ici|veuillez patienter",ar:"انتظر هنا|يرجى الانتظار",ja:"お待ちください",zh:"请在此等候|等候区|请稍候"}]
+];
+/* Concepts that mean she should get a person to check before acting */
+const CR_CHECK=new Set(["contract","sign","dose","expiry","fee","fine","court","permit","visa","passport","salary"]);
+const CR_LANGS={ar:{tess:"ara",n:"العربية",t:K("Arabic","আরবি"),rtl:true,mb:1.7},ja:{tess:"jpn",n:"日本語",t:K("Japanese","জাপানি"),mb:2.0},zh:{tess:"chi_sim",n:"中文",t:K("Chinese","চীনা"),mb:1.7},en:{tess:"eng",n:"English",t:K("English","ইংরেজি"),mb:3.0},fr:{tess:"fra",n:"Français",t:K("French","ফরাসি"),mb:0.7}};
+function crNorm(s,lang){
+  s=String(s||"").normalize("NFKC");
+  if(lang==="ar") return " "+s.replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^\u0621-\u064A]+/g," ").trim()+" ";
+  if(lang==="ja"||lang==="zh") return s.replace(/[\s\u3000]+/g,"").replace(/[ー－]/g,"ー");
+  return " "+s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()+" ";
+}
+const CR_RX={};
+function crForm(f,lang){
+  const key=lang+"|"+f; if(CR_RX[key]) return CR_RX[key];
+  const F=crNorm(f,lang); let test;
+  if(lang==="ar"){
+    // a word may carry و ف ب ل ك and ال in front, and a short ending behind
+    const esc=w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    const rx=new RegExp(" "+F.trim().split(" ").map(w=>"(?:[وفبلك])?(?:ال|لل)?"+esc(w.replace(/^ال/,""))+"(?:ه|ها|ات|ين|ي)?").join(" ?")+"(?= )");
+    test=T=>rx.test(T);
+  } else if(lang==="ja"||lang==="zh"){
+    // one-character words (女, 男, 毒) only count when the whole text is that short
+    test=F.length===1?(T=>T.length<=6&&T.includes(F)):(T=>T.includes(F));
+  } else test=T=>T.includes(F);
+  return CR_RX[key]={F,test};
+}
+function crHits(text,lang){
+  const T=crNorm(text,lang), hits=[];
+  if(!T.trim()) return hits;
+  for(const [id,g,m,forms,hides] of CR_SIGNS){
+    const fs=(forms[lang]||"").split("|").filter(Boolean);
+    const f=fs.find(f=>{ const c=crForm(f,lang); return c.F.trim()&&c.test(T); });
+    if(f) hits.push({id,g,m,found:f,hides:hides||[]});
+  }
+  return hits;
+}
+/* hits from one or more readings of the same photo: merge, then let specific signs hide general ones */
+function crSettle(hits){
+  const by=new Map(); for(const h of hits) if(!by.has(h.id)) by.set(h.id,h);
+  const all=[...by.values()], hidden=new Set(all.flatMap(h=>h.hides));
+  return all.filter(h=>!hidden.has(h.id)).sort((a,b)=>CR_ORDER.indexOf(a.g)-CR_ORDER.indexOf(b.g));
+}
+function crMatch(text,lang){ return crSettle(crHits(text,lang)); }
+
+/* Shared image clean-up for sign photos: gray pixels in, list of cleaned variants out. */
+function crPrep(src){ // src:{w,h,g:Uint8Array gray}
+  const out=[];
+  const resize=(im,W)=>{ const s=W/im.w, H=Math.max(1,Math.round(im.h*s)), g=new Uint8Array(W*H);
+    for(let y=0;y<H;y++){ const sy=Math.min(im.h-1,Math.floor(y/s)); for(let x=0;x<W;x++){ g[y*W+x]=im.g[sy*im.w+Math.min(im.w-1,Math.floor(x/s))]; } }
+    if(s<1){ // box filter when shrinking: average the source block
+      for(let y=0;y<H;y++)for(let x=0;x<W;x++){ let a=0,n=0; const y0=Math.floor(y/s),y1=Math.min(im.h,Math.floor((y+1)/s)),x0=Math.floor(x/s),x1=Math.min(im.w,Math.floor((x+1)/s));
+        for(let yy=y0;yy<y1;yy+=1)for(let xx=x0;xx<x1;xx+=1){a+=im.g[yy*im.w+xx];n++;} g[y*W+x]=n?a/n:g[y*W+x]; } }
+    return {w:W,h:H,g}; };
+  const crop=(im,x0,y0,x1,y1)=>{ const w=x1-x0,h=y1-y0,g=new Uint8Array(w*h); for(let y=0;y<h;y++) g.set(im.g.subarray((y+y0)*im.w+x0,(y+y0)*im.w+x1),y*w); return {w,h,g}; };
+  const otsu=g=>{ const hist=new Array(256).fill(0); for(const v of g) hist[v]++; let sum=0; for(let i=0;i<256;i++) sum+=i*hist[i];
+    let sB=0,wB=0,best=0,th=128; for(let t=0;t<256;t++){ wB+=hist[t]; if(!wB) continue; const wF=g.length-wB; if(!wF) break; sB+=t*hist[t]; const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)*(mB-mF); if(v>best){best=v;th=t;} } return th; };
+  const binar=im=>{ const th=otsu(im.g); const b=new Uint8Array(im.g.length); let dark=0; for(let i=0;i<b.length;i++){ b[i]=im.g[i]>th?255:0; if(!b[i]) dark++; }
+    if(dark>b.length/2) for(let i=0;i<b.length;i++) b[i]=255-b[i]; // text should be the dark minority
+    const {w,h}=im; // erase long straight lines (sign borders, table rules)
+    for(let y=0;y<h;y++){ let run=0; for(let x=0;x<=w;x++){ if(x<w&&!b[y*w+x]) run++; else { if(run>w*0.3) for(let k=x-run;k<x;k++) b[y*w+k]=255; run=0; } } }
+    for(let x=0;x<w;x++){ let run=0; for(let y=0;y<=h;y++){ if(y<h&&!b[y*w+x]) run++; else { if(run>h*0.45) for(let k=y-run;k<y;k++) b[k*w+x]=255; run=0; } } }
+    return {w,h,g:b}; };
+  const pad=(im,p)=>{ const w=im.w+2*p,h=im.h+2*p,g=new Uint8Array(w*h).fill(255); for(let y=0;y<im.h;y++) g.set(im.g.subarray(y*im.w,(y+1)*im.w),(y+p)*w+p); return {w,h,g}; };
+  let im=src.w>1400||src.h>1400?resize(src,Math.round(src.w*1400/Math.max(src.w,src.h))):src;
+  // find the sign: area that differs from the border colour
+  const {w,h,g}=im, edge=[]; for(let x=0;x<w;x+=4){edge.push(g[x],g[(h-1)*w+x]);} for(let y=0;y<h;y+=4){edge.push(g[y*w],g[y*w+w-1]);}
+  edge.sort((a,b)=>a-b); const bg=edge[edge.length>>1];
+  const rows=new Array(h).fill(0), cols=new Array(w).fill(0);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++) if(Math.abs(g[y*w+x]-bg)>40){rows[y]++;cols[x]++;}
+  const span=(a,lim)=>{ let i0=0,i1=a.length-1; while(i0<a.length&&a[i0]<lim) i0++; while(i1>i0&&a[i1]<lim) i1--; return [i0,i1+1]; };
+  const [y0,y1]=span(rows,w*0.04), [x0,x1]=span(cols,h*0.04);
+  const boxes=[];
+  if(x1-x0>20&&y1-y0>12&&((x1-x0)*(y1-y0))<0.92*w*h) boxes.push([x0,y0,x1,y1]);
+  boxes.push([0,0,w,h]);
+  for(const [a,b,c,d] of boxes){
+    const cw=c-a, ch=d-b, ix=Math.round(cw*0.06), iy=Math.round(ch*0.08);
+    const parts=[crop(im,a,b,c,d)]; if(cw>60&&ch>40) parts.push(crop(im,a+ix,b+iy,c-ix,d-iy));
+    for(const p of parts) for(const W of [900,450]){ if(p.w<60) continue; out.push(pad(binar(resize(p,Math.min(W,Math.max(p.w,W/2)))),16)); }
+  }
+  return out;
+}
+
+
+/* ---- ছবি তুলে পড়ুন · Read with camera: screen ----
+   Photo → gray pixels → crPrep() variants → Tesseract (offline, files in /ocr/) →
+   dictionary meanings in Bangla; full translation only where Chrome's built-in
+   on-device Translator exists. The photo never leaves the phone. */
+ICONS.camera='<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>';
+PIC.camera='<rect x="5" y="13" width="38" height="27" rx="5" fill="currentColor" fill-opacity=".14"/><path d="M16 13l3-5h10l3 5"/><circle cx="24" cy="26" r="7.5"/><circle cx="24" cy="26" r="3"/><path d="M36 19h2"/>';
+const CR_SAMPLES=[["ar","ocr/samples/ar-exit.jpg",K("Arabic sign","আরবি সাইন")],["ja","ocr/samples/ja-nomix.jpg",K("Japanese cleaner label","জাপানি ক্লিনারের লেবেল")],["zh","ocr/samples/zh-noentry.jpg",K("Chinese sign","চীনা সাইন")],["en","ocr/samples/en-med.jpg",K("Medicine label","ওষুধের লেবেল")],["fr","ocr/samples/fr-water.jpg",K("French sign","ফরাসি সাইন")]];
+const CR={busy:false,step:0,steps:0,img:"",text:"",hits:null,lang:"",tr:null,err:""};
+let CR_W=null, CR_WL="";
+function crLangNow(){ return S.crLang||store.get("crLang","ar"); }
+function crSaved(){ return store.get("ocrSaved",[]); }
+function crScript(){
+  return new Promise((ok,bad)=>{ if(window.Tesseract) return ok();
+    const s=document.createElement("script"); s.src="ocr/tesseract.min.js"; s.onload=ok; s.onerror=()=>bad(new Error("engine")); document.head.appendChild(s); });
+}
+async function crWorker(lang){
+  await crScript();
+  if(CR_W&&CR_WL===lang) return CR_W;
+  if(CR_W){ try{ await CR_W.terminate(); }catch(e){} CR_W=null; CR_WL=""; }
+  const u=p=>new URL(p,location.href).href;
+  const w=await Tesseract.createWorker(CR_LANGS[lang].tess,1,{workerPath:u("ocr/worker.min.js"),corePath:u("ocr/core"),langPath:u("ocr/lang"),gzip:true,workerBlobURL:false});
+  await w.setParameters({tessedit_pageseg_mode:"6"});
+  CR_W=w; CR_WL=lang;
+  const sv=crSaved(); if(!sv.includes(lang)){ sv.push(lang); store.set("ocrSaved",sv); }
+  return w;
+}
+async function crImage(src){
+  // a File/Blob from the camera or gallery, or a sample's address
+  const blob=typeof src==="string"?await (await fetch(src)).blob():src;
+  let bmp; try{ bmp=await createImageBitmap(blob,{imageOrientation:"from-image"}); }catch(e){ bmp=await createImageBitmap(blob); }
+  const s=Math.min(1,1400/Math.max(bmp.width,bmp.height)), w=Math.round(bmp.width*s), h=Math.round(bmp.height*s);
+  const c=document.createElement("canvas"); c.width=w; c.height=h; const x=c.getContext("2d"); x.drawImage(bmp,0,0,w,h);
+  const d=x.getImageData(0,0,w,h).data, g=new Uint8Array(w*h);
+  for(let i=0;i<g.length;i++) g[i]=(d[i*4]*299+d[i*4+1]*587+d[i*4+2]*114)/1000;
+  const pv=document.createElement("canvas"), ps=Math.min(1,640/Math.max(w,h)); pv.width=Math.round(w*ps); pv.height=Math.round(h*ps);
+  pv.getContext("2d").drawImage(c,0,0,pv.width,pv.height);
+  return {gray:{w,h,g},preview:pv.toDataURL("image/jpeg",0.72)};
+}
+function crTidy(t,lang){
+  // drop the border bits the reader sees as | or —, join Chinese/Japanese characters it split with spaces
+  let lines=String(t||"").split("\n").map(l=>l.replace(/^[\s|!\[\]{}()_—–\-~=:;.,'"`]+|[\s|!\[\]{}()_—–\-~=:;'"`]+$/g,"").trim());
+  if(lang==="ja"||lang==="zh") lines=lines.map(l=>l.replace(/(?<=[\u3040-\u30ff\u3400-\u9fff])\s+(?=[\u3040-\u30ff\u3400-\u9fff])/g,""));
+  return lines.filter(l=>l.replace(/[^\p{L}\p{N}]/gu,"").length>=1).join("\n").replace(/\n{3,}/g,"\n\n").trim();
+}
+function crCanvas(v){
+  const c=document.createElement("canvas"); c.width=v.w; c.height=v.h; const x=c.getContext("2d"), id=x.createImageData(v.w,v.h);
+  for(let i=0;i<v.g.length;i++){ id.data[i*4]=id.data[i*4+1]=id.data[i*4+2]=v.g[i]; id.data[i*4+3]=255; }
+  x.putImageData(id,0,0); return c;
+}
+async function crRead(src){
+  if(CR.busy) return;
+  const lang=crLangNow();
+  Object.assign(CR,{busy:true,step:0,steps:0,img:"",text:"",hits:null,lang,tr:null,err:""}); crDraw();
+  try{
+    const {gray,preview}=await crImage(src); CR.img=preview; crDraw();
+    const w=await crWorker(lang);
+    const vars=crPrep(gray); CR.steps=vars.length; crDraw();
+    let best=null, shown=null; const pool=[];
+    for(let i=0;i<vars.length;i++){
+      CR.step=i+1; crDraw();
+      const {data}=await w.recognize(crCanvas(vars[i]));
+      const hits=crHits(data.text,lang), conf=data.confidence||0;
+      const score=hits.length*100+conf*Math.min(1,data.text.replace(/\s/g,"").length/4);
+      if(conf>=50) pool.push(...hits);
+      if(!best||score>best.score) best={score,conf,hits,text:data.text};
+      const tq=conf*Math.min(1,data.text.replace(/\s/g,"").length/4);
+      if(conf>=30&&(!shown||tq>shown.q)) shown={q:tq,conf,text:data.text}; // the cleanest reading is the one we show
+      if(i>=3&&best.hits.length&&best.conf>=80) break; // clear enough: stop early to save time
+    }
+    CR.hits=crSettle(pool.concat(best?best.hits:[]));
+    CR.text=shown&&(CR.hits.length||shown.conf>=60)?crTidy(shown.text,lang):""; // unsure readings with no known word are noise
+  }catch(e){ CR.err=String(e&&e.message||e); }
+  CR.busy=false; crDraw(); if(typeof buzz==="function") buzz(15);
+  const out=document.getElementById("cr-out"); if(out) out.scrollIntoView({behavior:reduceMotion()?"auto":"smooth",block:"start"});
+}
+async function crTranslate(){
+  const opts={sourceLanguage:CR.lang,targetLanguage:"bn"};
+  CR.tr={state:"busy",p:0}; crDraw();
+  try{
+    const av=await Translator.availability(opts);
+    if(av==="unavailable"){ CR.tr={state:"none"}; crDraw(); return; }
+    const t=await Translator.create({...opts,monitor(m){ m.addEventListener("downloadprogress",e=>{ CR.tr.p=e.loaded||0; crDraw(); }); }});
+    CR.tr={state:"done",text:await t.translate(CR.text)};
+  }catch(e){ CR.tr={state:"error"}; }
+  crDraw();
+}
+function crHasTranslator(){ return typeof self!=="undefined"&&"Translator" in self; }
+function crOut(){
+  if(CR.err) return `<div class="cr-card cr-warn" role="alert"><b>${tx("Could not read the photo","ছবিটা পড়া গেল না")}</b><p>${CR.err==="engine"||/fetch|network|load/i.test(CR.err)?tx("The reading files are not on this phone yet. Connect to the internet once and tap “Save for reading without internet”.","পড়ার ফাইল এখনও ফোনে নেই। একবার ইন্টারনেট চালু করে “ইন্টারনেট ছাড়া পড়ার জন্য সেভ করুন” চাপুন।"):tx("Please try again with another photo.","অন্য একটা ছবি দিয়ে আবার চেষ্টা করুন।")}</p></div>`;
+  if(!CR.busy&&CR.hits===null) return "";
+  const L=CR_LANGS[CR.lang]||CR_LANGS.ar;
+  const img=CR.img?`<img class="cr-photo" src="${CR.img}" alt="${tx("Your photo","আপনার ছবি")}">`:"";
+  if(CR.busy){
+    const pc=CR.steps?Math.round(100*CR.step/CR.steps):5;
+    return `${img}<div class="cr-card"><b>${tx("Reading the writing…","লেখাটা পড়া হচ্ছে…")}</b><div class="cr-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><span style="width:${pc}%"></span></div><p class="small">${CR.steps?tx(`Look ${CR.step} of ${CR.steps}`,`দেখা ${bnNum(String(CR.step))}/${bnNum(String(CR.steps))}`):tx("Getting ready. The first time can take a minute.","প্রস্তুত হচ্ছে। প্রথমবার এক মিনিট লাগতে পারে।")}</p></div>`;
+  }
+  const hits=CR.hits||[], check=hits.some(h=>CR_CHECK.has(h.id));
+  let h=img;
+  if(!CR.text&&!hits.length){
+    return h+`<div class="cr-card cr-warn" role="status"><b>${tx("No writing found","কোনো লেখা পাওয়া যায়নি")}</b><ul class="cr-tips"><li>${tx(`Is the writing ${raw(L.t)}? Change the language above if not.`,`লেখাটা কি ${raw(L.t)}? না হলে ওপরে ভাষা বদলান।`)}</li><li>${tx("Take the photo in good light, straight on.","ভালো আলোতে, সোজা করে ছবি তুলুন।")}</li><li>${tx("Go closer so the writing fills the photo.","কাছে গিয়ে তুলুন, যাতে লেখাটা ছবি ভরে থাকে।")}</li></ul></div>`;
+  }
+  if(hits.length){
+    const say=hits.map(x=>raw(x.m)).join("।\n");
+    h+=`<div class="cr-head"><h2>${tx("What it says","কী লেখা আছে")}</h2>${ezSayBtn(say)}</div><ul class="cr-hits">${hits.map(x=>{ const G=CR_GROUPS[x.g];
+      return `<li class="cr-hit${x.g==="danger"||x.g==="help"?" cr-urgent":""}" style="--hc:${G.c}">${pic(G.p,G.c)}<span><b>${esc(raw(x.m))}</b><small>${tx("Written as","লেখা ছিল")}: <span lang="${CR.lang}" dir="${L.rtl?"rtl":"ltr"}">${esc(x.found)}</span></small></span></li>`; }).join("")}</ul>`;
+  } else {
+    h+=`<div class="cr-card" role="status"><b>${tx("No important sign words found","চেনা গুরুত্বপূর্ণ কোনো শব্দ পাওয়া যায়নি")}</b><p>${tx("NariPath knows about 90 important words (danger, exit, hospital, salary, contract and more). This writing has none of them. Try the full translation below, or show the text to someone you trust.","নারীপথ প্রায় ৯০টি গুরুত্বপূর্ণ শব্দ চেনে (বিপদ, বের হওয়ার পথ, হাসপাতাল, বেতন, চুক্তি ইত্যাদি)। এই লেখায় সেগুলোর কোনোটি নেই। নিচের পুরো অনুবাদ চেষ্টা করুন, বা লেখাটা বিশ্বস্ত কাউকে দেখান।")}</p></div>`;
+  }
+  if(check) h+=`<div class="cr-card cr-warn" role="note"><b>${tx("Check this with a person before you act","কিছু করার আগে একজন মানুষকে দিয়ে মিলিয়ে নিন")}</b><p>${tx("This looks like a contract, money, medicine or official paper. The phone can misread words and numbers. Do not sign, pay or take medicine only because of this reading.","এটা চুক্তি, টাকা, ওষুধ বা সরকারি কাগজ মনে হচ্ছে। ফোন শব্দ আর সংখ্যা ভুল পড়তে পারে। শুধু এই পড়ার ভরসায় সই করবেন না, টাকা দেবেন না, ওষুধ খাবেন না।")}</p><div class="ez-calls">${ezCall("+8809610102030",tx("Probash Bondhu, from abroad","প্রবাস বন্ধু, বিদেশ থেকে"))}</div></div>`;
+  if(CR.text){
+    let t="";
+    if(!crHasTranslator()) t=`<p class="small">${tx("Full translation is not available on this phone. It works in up-to-date Chrome on some newer phones. You can share the text below with someone who can read it.","এই ফোনে পুরো অনুবাদ চলে না। কিছু নতুন ফোনে আপডেট করা Chrome-এ চলে। নিচের লেখাটা যিনি পড়তে পারেন তাঁকে পাঠাতে পারেন।")}</p>`;
+    else if(!CR.tr) t=`<button type="button" class="btn primary" data-cr="translate">${tx("Translate all of it into Bangla","পুরোটা বাংলায় অনুবাদ করুন")}</button><p class="small">${tx("Uses Chrome's translator on this phone. The first time it downloads the language.","এই ফোনের Chrome-এর অনুবাদক ব্যবহার করে। প্রথমবার ভাষাটা ডাউনলোড হয়।")}</p>`;
+    else if(CR.tr.state==="busy") t=`<p role="status">${tx("Translating…","অনুবাদ হচ্ছে…")}${CR.tr.p?` ${bnNum(String(Math.round(CR.tr.p*100)))}%`:""}</p>`;
+    else if(CR.tr.state==="done") t=`<div class="cr-text cr-bn" lang="bn">${esc(CR.tr.text)}</div><p class="small">${tx("Machine translation: it can be wrong, especially numbers and names.","যন্ত্রের অনুবাদ: ভুল হতে পারে, বিশেষ করে সংখ্যা আর নাম।")}</p>${ezSayBtn(CR.tr.text)}`;
+    else if(CR.tr.state==="none") t=`<p class="small">${tx(`This phone cannot translate ${raw(L.t)} into Bangla yet.`,`এই ফোন এখনও ${raw(L.t)} থেকে বাংলায় অনুবাদ করতে পারে না।`)}</p>`;
+    else t=`<p class="small">${tx("Translation did not work. Check the internet for the first download and try again.","অনুবাদ হলো না। প্রথম ডাউনলোডের জন্য ইন্টারনেট দেখে আবার চেষ্টা করুন।")}</p>`;
+    h+=`<section class="cr-sec"><h2>${tx("Full translation","পুরো অনুবাদ")}</h2>${t}</section>`;
+    h+=`<section class="cr-sec" data-noread><h2>${tx("The writing the phone read","ফোন যে লেখাটা পড়েছে")}</h2><div class="cr-text" lang="${CR.lang}" dir="${L.rtl?"rtl":"ltr"}">${esc(CR.text)}</div><div class="cr-row"><button type="button" class="btn" data-cr="copy">${tx("Copy","কপি")}</button><button type="button" class="btn" data-cr="share">${tx("Send to someone","কাউকে পাঠান")}</button></div></section>`;
+  }
+  return h;
+}
+function crDraw(){ const o=document.getElementById("cr-out"); if(o) o.innerHTML=crOut(); const p=document.getElementById("cr-pack"); if(p) p.innerHTML=crPack(); }
+function crPack(){
+  const l=crLangNow(), L=CR_LANGS[l], ok=crSaved().includes(l);
+  return ok?`<span class="cr-ok">${icon("check")}${tx(`${raw(L.t)} reading is saved on this phone`,`${raw(L.t)} পড়ার ফাইল এই ফোনে সেভ আছে`)}</span>`
+    :`<button type="button" class="btn" data-cr="save">${tx(`Save ${raw(L.t)} reading for use without internet`,`ইন্টারনেট ছাড়া ${raw(L.t)} পড়ার জন্য সেভ করুন`)} (${tx(`about ${(L.mb+4).toFixed(0)} MB`,`প্রায় ${bnNum(String((L.mb+4).toFixed(0)))} MB`)})</button>`;
+}
+function viewCamRead(){
+  const l=crLangNow();
+  return `${backLink("#migrate",tx("Work abroad","বিদেশে কাজ"))}
+  <section class="ez-hero" style="--gc:#0b7a5a">${pic("camera","#0b7a5a")}<div><h1>${tx("Read with camera","ছবি তুলে পড়ুন")}</h1><p>${tx("Take a photo of writing you cannot read: a sign, a medicine box, a form. NariPath reads it and tells you the important words in Bangla. The photo stays on your phone.","যে লেখা পড়তে পারছেন না তার ছবি তুলুন: সাইনবোর্ড, ওষুধের প্যাকেট, ফর্ম। নারীপথ লেখাটা পড়ে গুরুত্বপূর্ণ কথাগুলো বাংলায় বলবে। ছবিটা আপনার ফোনেই থাকে।")}</p></div></section>
+  <section class="section"><h2>${tx("1. Which language is it?","১. লেখাটা কোন ভাষায়?")}</h2>
+    <div class="cr-langs" role="radiogroup" aria-label="${tx("Language of the writing","লেখার ভাষা")}">${Object.entries(CR_LANGS).map(([k,L])=>`<button type="button" role="radio" aria-checked="${k===l}" class="cr-lang${k===l?" on":""}" data-crlang="${k}"><b lang="${k}">${L.n}</b><span>${esc(raw(L.t))}</span></button>`).join("")}</div>
+    <p id="cr-pack" class="cr-pack">${crPack()}</p></section>
+  <section class="section"><h2>${tx("2. Take a photo","২. ছবি তুলুন")}</h2>
+    <div class="cr-row"><button type="button" class="btn primary cr-big" data-cr="camera">${icon("camera")}${tx("Take a photo","ছবি তুলুন")}</button><button type="button" class="btn" data-cr="pick">${tx("Choose from gallery","গ্যালারি থেকে নিন")}</button></div>
+    <input id="cr-cam" type="file" accept="image/*" capture="environment" hidden><input id="cr-file" type="file" accept="image/*" hidden>
+    <p class="small">${tx("Good light, hold the phone straight, and go close so the writing fills the photo.","ভালো আলো, ফোন সোজা করে ধরুন, আর কাছে গিয়ে তুলুন যাতে লেখাটা ছবি ভরে থাকে।")}</p>
+    <details class="cr-samples"><summary>${tx("Try with a sample photo","নমুনা ছবি দিয়ে দেখুন")}</summary><div class="cr-row">${CR_SAMPLES.map(([k,src,t])=>`<button type="button" class="cr-sample" data-crsample="${src}" data-crsl="${k}"><img src="${src}" alt="" loading="lazy"><span>${esc(raw(t))}</span></button>`).join("")}</div></details>
+  </section>
+  <div id="cr-out" class="cr-out" aria-live="polite">${crOut()}</div>
+  <p class="small cr-note">${tx("NariPath reads about 90 important words in each language: danger, exits, health, food, work, money and papers. It is a helper, not a full translator: for anything serious, ask a person you trust or call Probash Bondhu.","নারীপথ প্রতিটি ভাষায় প্রায় ৯০টি গুরুত্বপূর্ণ শব্দ চেনে: বিপদ, বের হওয়ার পথ, স্বাস্থ্য, খাবার, কাজ, টাকা আর কাগজপত্র। এটা সাহায্যকারী, পুরো অনুবাদক নয়: গুরুত্বপূর্ণ কিছু হলে বিশ্বস্ত কাউকে জিজ্ঞেস করুন বা প্রবাস বন্ধুকে ফোন করুন।")}</p>
+  ${peopleBanner()}`;
+}
+function crBanner(){
+  return `<a class="ps-banner ez-banner" href="#camread" style="--gc:#0b7a5a">${pic("camera","#0b7a5a")}<span><b>${tx("Read with camera","ছবি তুলে পড়ুন")}</b><span>${tx("Photo a sign, label or form and get the important words in Bangla","সাইনবোর্ড, লেবেল বা ফর্মের ছবি তুলুন, গুরুত্বপূর্ণ কথা বাংলায় জানুন")}</span></span>${icon("chev","chev")}</a>`;
+}
+document.addEventListener("click",e=>{
+  const lb=e.target.closest("[data-crlang]");
+  if(lb){ S.crLang=lb.dataset.crlang; store.set("crLang",S.crLang);
+    document.querySelectorAll("[data-crlang]").forEach(b=>{ const on=b===lb; b.classList.toggle("on",on); b.setAttribute("aria-checked",on); });
+    const p=document.getElementById("cr-pack"); if(p) p.innerHTML=crPack(); return; }
+  const sm=e.target.closest("[data-crsample]");
+  if(sm){ S.crLang=sm.dataset.crsl; store.set("crLang",S.crLang);
+    document.querySelectorAll("[data-crlang]").forEach(b=>{ const on=b.dataset.crlang===S.crLang; b.classList.toggle("on",on); b.setAttribute("aria-checked",on); });
+    crRead(sm.dataset.crsample); return; }
+  const b=e.target.closest("[data-cr]"); if(!b) return;
+  const a=b.dataset.cr;
+  if(a==="camera") document.getElementById("cr-cam").click();
+  else if(a==="pick") document.getElementById("cr-file").click();
+  else if(a==="translate") crTranslate();
+  else if(a==="save"){ b.disabled=true; b.textContent=tx("Saving…","সেভ হচ্ছে…");
+    crWorker(crLangNow()).then(()=>{ toast(tx("Saved. Reading now works without internet.","সেভ হয়েছে। এখন ইন্টারনেট ছাড়াও পড়া যাবে।")); crDraw(); })
+      .catch(()=>{ toast(tx("Could not save. Check the internet and try again.","সেভ হলো না। ইন্টারনেট দেখে আবার চেষ্টা করুন।")); crDraw(); }); }
+  else if(a==="copy"){ try{ navigator.clipboard.writeText(CR.text).then(()=>toast(tx("Copied","কপি হয়েছে")),()=>prompt("",CR.text)); }catch(err){ prompt("",CR.text); } }
+  else if(a==="share"){ const t=CR.text+"\n\n"+tx("(Please tell me what this says. Sent from NariPath)","(এখানে কী লেখা আছে বলবেন? নারীপথ থেকে পাঠানো)");
+    if(navigator.share) navigator.share({text:t}).catch(()=>{}); else window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener"); }
+});
+document.addEventListener("change",e=>{
+  if(e.target.id==="cr-cam"||e.target.id==="cr-file"){ const f=e.target.files&&e.target.files[0]; if(f) crRead(f); e.target.value=""; }
+});
+
 /* ---------- Map ---------- */
 S.mapSel=""; S.mapDiv=""; S.mapVB=null; S.mapCoast=false;
 const PLACES_EN=r=>{ const ad=r.address&&r.address.en||"", nm=r.name.en, place=ad&&nm.includes(ad)?nm:(ad?(ad.includes(nm)?ad:nm+", "+ad):nm);
@@ -7245,6 +7645,7 @@ function render(){
   else if(r==="study") html=viewStudy();
   else if(r==="tutor"||r.startsWith("tutor-")) html=viewTutor(r);
   else if(r==="lang"||r.startsWith("lang-")) html=viewLang(r);
+  else if(r==="camread") html=viewCamRead();
   else if(r==="sick") html=viewSick();
   else if(r==="dengue") html=viewDengue();
   else if(r==="measles") html=viewMeasles();

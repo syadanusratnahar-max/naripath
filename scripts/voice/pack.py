@@ -19,7 +19,7 @@ def group(page):
     if page in ("people", "words"): return page
     if page in ("health", "sick", "dengue", "measles"): return "health"
     if page == "study": return "study"
-    if page.startswith("lang"): return "lang"
+    if page.startswith("lang") or page == "camread": return "lang"
     if page.startswith("tutor"): return "tutor"
     if page in ("daily", "online", "money", "scam", "wages", "calm", "iron", "digital", "ask"): return page
     return "extra"
