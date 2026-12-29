@@ -6,7 +6,13 @@ How it works: a vision model (Llama 4 Scout, with Mistral Small 3.1 as back-up) 
 
 Without this service the app still works offline (text reading on the phone, the important-signs dictionary and the word lists), just less well.
 
-## Set it up (about 10 minutes, on a computer)
+## Easiest: one button (works on a phone)
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/syadanusratnahar-max/naripath/tree/main/server/translate)
+
+Open the button, sign in to Cloudflare and GitHub when asked, keep the name `naripath-translate`, and press **Create and deploy**. Cloudflare copies this folder into a new repository of yours, connects Workers AI and sets `ALLOWED_ORIGINS` from `wrangler.toml` for you. Then go to step 6 below.
+
+## By hand (about 10 minutes, on a computer)
 
 1. Make a free account at **dash.cloudflare.com** (only an email address is needed, no card).
 2. In the left menu open **Workers & Pages** (under Compute), choose **Create**, then **Create Worker** (start from "Hello World"). Name it `naripath-translate` and press **Deploy**.
