@@ -176,7 +176,15 @@ Limits: the model can't say English words, so they are skipped in Bangla sentenc
 
 ## Design
 
-Light "alpona morning" theme: blush-white paper with a faint kantha-stitch pattern, violet-to-jamdani-pink accents, and marigold, teal and leaf-green service tiles. The home banner is an illustrated journey: a winding path through a Bangladeshi landscape (paddy, river with a boat, palms, a hut, a rising sun) with the six areas of support as stops along it and a woman walking it as the page opens; service tiles pop in once per visit, tool banners have a soft sheen, call buttons pulse gently, and finishing a checklist step or moving an application forward sets off a small confetti burst. All motion stops when the phone's "reduce motion" setting or NariPath's own Animations setting is off, and nothing you tap moves while you aim at it. The app opens in the light theme; dark mode or "same as phone" can be chosen in Settings.
+**NariPath 3 (December 2026).** A calm, trustworthy look in deep purple (#49366F), soft purple (#7656A6), lavender (#EEE8F6) and off-white (#FAF9FC), with dark text (#292433) and a green (#54866B) for success and safety. Solid colours (no gradients), one card style, line icons on lavender squares, Hind Siliguri for Bangla and English, an 8/16/24 spacing scale. Light theme by default; dark mode or "same as phone" in Settings.
+
+- **Header:** logo, search (opens Explore with the search box focused), Listen, the red Quick Exit button and the বাংলা / EN switch.
+- **Homepage, in this order:** a hero ("আপনার পথ। আপনার সহায়তা। আপনার সম্ভাবনা।" / "Your path. Your support. Your possibilities.") with the বলুন search box ("আজ আপনি কী খুঁজছেন?") and a compact strip of the illustrated journey; *continue where you left off*; **six support areas** (Study & Work, Health, Rights & Legal Support, Safety, Money & Benefits, Community), each a card with an icon, a one-line description and "Open"; **Essential support**, the four public helplines (999, 109, PCSW, 16699) with Call and Copy, plus a link to *Need a real person?*; **Your tools**, four shortcuts (My Path, Everyday help, Read with camera, Help map) and a link to **All tools**; and a footer (about, areas, emergency numbers, privacy and accessibility, and the note that NariPath is general information, not medical or legal advice).
+- **Area pages** (`#area-1`, `#health`, `#area-3` to `#area-6`): the same layout for each, with a title and intro, the area's guides and tools, "Not sure where to start?" questions (the old situation navigator), the first services with a link to all of them, and *Need a real person?*. The Health hub keeps its own page.
+- **All tools** (`#tools`): every NariPath tool in one list, grouped as Find help, Plan and track, Learn, and Money and documents.
+- Nothing was removed: everything that used to sit on the home screen (service tiles, everyday strip, period banner, situations, featured listings) is one tap away from an area page or All tools. Every route still opens, and links, saved data, language, Quick Exit and offline use work as before.
+
+The illustrated journey keeps its motion when she taps it on larger screens; all motion stops with the phone's "reduce motion" setting or NariPath's own Animations setting.
 
 ## Privacy
 

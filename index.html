@@ -627,14 +627,14 @@ html[data-simple="on"] .svc{grid-template-columns:repeat(2,1fr)}
    marigold, river teal, paddy green. Motion is gentle and optional.
    ===================================================================== */
 :root,:root[data-theme="light"]{
-  --bg:#fcf7fb; --surface:#ffffff; --text:#2b1d3f; --muted:#6c6182; --line:#f0e4ef;
-  --primary:#5a3fd1; --accent:#e23a7a; --accent-text:#c41f63; --night:#2b1d3f; --night-2:#43306a;
-  --ok:#17703f; --warn:#a85d00; --bad:#c42b3a;
-  --p1:#5056e6; --p2:#c41f63; --p3:#8f45d6; --p4:#08736f; --p5:#946000; --p6:#1d7a45;
+  --bg:#faf9fc; --surface:#ffffff; --text:#292433; --muted:#6b6577; --line:#e9e4f1;
+  --primary:#7656a6; --primary-deep:#49366f; --lav:#eee8f6; --accent:#7656a6; --accent-text:#5e4390; --night:#292433; --night-2:#49366f;
+  --ok:#3f6f55; --green:#54866b; --warn:#9a5b00; --bad:#b4232f;
+  --p1:#4f5bb0; --p2:#a63e68; --p3:#7656a6; --p4:#2b7169; --p5:#8a5f16; --p6:#3f6f55;
   --t1:#7b7bff; --t2:#ff6fa3; --t3:#c38bff; --t4:#2fd0c1; --t5:#ffbb3d; --t6:#5fd18a;
-  --grad:linear-gradient(135deg,#7b4dff 0%,#e23a7a 100%);
-  --grad-soft:linear-gradient(135deg,#efe8ff,#ffe6f0);
-  --shadow:0 10px 28px -18px rgba(90,63,209,.45);
+  --grad:linear-gradient(#7656a6,#7656a6);
+  --grad-soft:linear-gradient(#eee8f6,#eee8f6);
+  --shadow:0 1px 2px rgba(41,36,51,.06),0 6px 16px -10px rgba(73,54,111,.18);
   --r:18px;
 }
 body{background:var(--bg)}
@@ -961,12 +961,12 @@ html[data-theme] .aa.gear:hover svg{animation:none}
 
 /* =================== Dark mode: "monsoon night" =================== */
 :root[data-theme="dark"]{
-  --bg:#150f24; --surface:#211936; --text:#f3eefb; --muted:#bcb0d3; --line:#362b52;
-  --primary:#b9a6ff; --accent:#ff7fb1; --accent-text:#ff9cc4; --night:#150f24; --night-2:#2a2046;
-  --ok:#74d8a8; --warn:#f4b860; --bad:#ff8f86;
-  --p1:#a9adff; --p2:#ff8fbd; --p3:#d6a6ff; --p4:#5fd6c8; --p5:#f6c35c; --p6:#86d99b;
-  --grad:linear-gradient(135deg,#7b4dff 0%,#e23a7a 100%);
-  --grad-soft:linear-gradient(135deg,#2a2046,#3a1f3a);
+  --bg:#17131f; --surface:#221c2e; --text:#f1edf7; --muted:#b9b0c9; --line:#372e48;
+  --primary:#bba5e6; --primary-deep:#d9ccf2; --lav:#2e2640; --accent:#bba5e6; --accent-text:#cdb9f2; --night:#17131f; --night-2:#2e2640;
+  --ok:#86c9a2; --green:#86c9a2; --warn:#f4b860; --bad:#ff8f86;
+  --p1:#aab2ff; --p2:#f29abd; --p3:#cdb6f5; --p4:#78d2c6; --p5:#e9c06a; --p6:#93d2ab;
+  --grad:linear-gradient(#5e4390,#5e4390);
+  --grad-soft:linear-gradient(#2e2640,#2e2640);
   --shadow:0 12px 30px -18px rgba(0,0,0,.8);
   color-scheme:dark;
 }
@@ -1572,6 +1572,109 @@ nav.tabs a[aria-current="page"] svg{background:color-mix(in srgb,var(--primary) 
 @keyframes cr-slide{0%{margin-left:-35%}100%{margin-left:100%}}
 @media (prefers-reduced-motion:reduce){.cr-indet span{animation:none;width:100%!important;opacity:.5}}
 :root[data-motion="reduce"] .cr-indet span{animation:none;width:100%!important;opacity:.5}
+/* =====================================================================
+   NariPath 3 · design system and homepage
+   Palette: deep purple #49366F, primary #7656A6, lavender #EEE8F6,
+   off-white #FAF9FC, text #292433, muted #6B6577, green #54866B.
+   Solid colours, one radius scale (12 / 16 / 20), restrained shadows.
+   ===================================================================== */
+.app,:root[data-theme="dark"] .app{background-image:none!important}
+.btn.primary,.bl-go,.lang button[aria-pressed="true"]{background:var(--primary)!important;background-image:none!important;color:#fff!important;border-color:var(--primary)!important;box-shadow:none!important}
+:root[data-theme="dark"] .btn.primary,:root[data-theme="dark"] .bl-go,:root[data-theme="dark"] .lang button[aria-pressed="true"]{background:#5e4390!important;border-color:#5e4390!important}
+.btn.primary:hover,.bl-go:hover{background:var(--primary-deep)!important}
+:root[data-theme="dark"] .btn.primary:hover{background:#6c4fa3!important}
+.brand b span{background:none!important;color:var(--primary)!important;-webkit-text-fill-color:currentColor}
+main h1,.ez-hero h1{color:var(--primary-deep)!important}
+:root[data-theme="dark"] main h1,:root[data-theme="dark"] .ez-hero h1{color:var(--text)!important}
+a{color:var(--primary)}
+/* header search */
+header.top .hd-search{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:color-mix(in srgb,var(--primary) 10%,var(--surface));color:var(--primary);flex:none}
+header.top .hd-search svg{width:20px;height:20px}
+header.top .hd-search:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+@media (max-width:380px){ header.top .top-right{gap:5px!important} header.top .qx{padding-inline:10px!important} }
+/* hero */
+.t3-hero{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--lav);border-radius:20px;padding:24px 18px 0;overflow:hidden;border:1px solid color-mix(in srgb,var(--primary) 14%,transparent)}
+.t3-greet{margin:0;color:var(--primary);font-weight:600;font-size:.95rem}
+.t3-hero h1{font-size:1.7rem!important;line-height:1.22!important;margin:0;max-width:20ch}
+.t3-lede{margin:0;color:var(--text);font-size:1.02rem;max-width:46ch}
+.t3-hero .bl-home{margin:6px 0 0}
+.t3-hero .bl-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.t3-hero .bl-ex .chip{background:var(--surface)}
+.t3-art{margin:4px -18px 0;line-height:0}
+.t3-art .stitch{display:block;width:100%;height:auto;max-height:150px}
+.t3-art .knot{display:none}
+/* section heads */
+.t3-sec{gap:12px}
+.t3-head h2{display:flex;align-items:center;gap:8px;margin:0}
+.t3-head h2 svg{width:22px;height:22px;color:var(--bad)}
+.t3-head p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+.t3-head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.t3-all{display:inline-flex;align-items:center;gap:2px;font-weight:600;white-space:nowrap;text-decoration:none;padding:6px 0}
+.t3-all svg,.t3-link svg,.t3-cat-go svg{width:16px;height:16px}
+/* support areas */
+.t3-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.t3-cat{display:flex;flex-direction:column;gap:6px;padding:16px 14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;color:var(--text);text-decoration:none;box-shadow:var(--sh1,none);min-height:150px}
+.t3-cat:hover{border-color:color-mix(in srgb,var(--primary) 45%,var(--line))}
+.t3-cat:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.t3-cat-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--lav);color:var(--primary)}
+.t3-cat-ico svg{width:24px;height:24px}
+.t3-cat-t{font-weight:600;font-size:1.02rem;line-height:1.3}
+.t3-cat-d{color:var(--muted);font-size:.86rem;line-height:1.4;flex:1}
+.t3-cat-go{display:inline-flex;align-items:center;gap:2px;color:var(--primary);font-weight:600;font-size:.88rem}
+/* essential support */
+.t3-sos{background:color-mix(in srgb,var(--bad) 5%,var(--surface));border:1px solid color-mix(in srgb,var(--bad) 28%,var(--line));border-radius:16px;padding:16px}
+.t3-sos .helpline{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+.t3-sos .helpline .num{color:var(--bad)}
+.t3-sos .callbtn{background:var(--bad)!important;color:#fff!important;border-color:var(--bad)!important}
+:root[data-theme="dark"] .t3-sos .callbtn{background:#9c2a33!important;border-color:#9c2a33!important}
+.t3-link{display:inline-flex;align-items:center;gap:4px;font-weight:600;text-decoration:none}
+/* tool rows */
+.t3-tools{display:grid;grid-template-columns:1fr;gap:8px}
+.t3-row{display:grid;grid-template-columns:44px 1fr 18px;gap:12px;align-items:center;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:var(--text);text-decoration:none;font:inherit;text-align:left;width:100%;cursor:pointer}
+.t3-row:hover{border-color:color-mix(in srgb,var(--primary) 45%,var(--line))}
+.t3-row:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.t3-row .pic{width:44px!important;height:44px!important;background:var(--lav)!important}
+.t3-row .pic svg{width:28px!important;height:28px!important}
+.t3-row b{display:block;font-weight:600;line-height:1.3}
+.t3-row small{display:block;color:var(--muted);font-size:.86rem;line-height:1.35;margin-top:2px}
+.t3-row .chev{color:var(--muted);width:18px;height:18px}
+/* footer */
+.t3-foot{display:grid;grid-template-columns:1fr;gap:20px;background:var(--primary-deep);color:#f4effb;border-radius:20px;padding:24px 20px;margin-top:8px}
+:root[data-theme="dark"] .t3-foot{background:#2a2238;color:var(--text)}
+.t3-foot h2{font-size:1rem!important;color:#fff!important;margin:0 0 6px}
+:root[data-theme="dark"] .t3-foot h2{color:var(--text)!important}
+.t3-foot p{margin:0 0 6px;font-size:.9rem;line-height:1.5;color:#e2d9f0}
+:root[data-theme="dark"] .t3-foot p{color:var(--muted)}
+.t3-foot a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+:root[data-theme="dark"] .t3-foot a{color:var(--primary)}
+.t3-foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.t3-foot-note{grid-column:1/-1;font-size:.82rem!important;border-top:1px solid rgba(255,255,255,.18);padding-top:14px;margin:0!important}
+/* area hubs */
+.t3-area-hero .pic{background:color-mix(in srgb,var(--gc) 12%,var(--surface))!important}
+/* larger screens */
+@media (min-width:600px){
+  .t3-cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .t3-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .t3-hero{padding:32px 32px 0}
+  .t3-art{margin:4px -32px 0}
+  .t3-foot{grid-template-columns:repeat(2,minmax(0,1fr));padding:28px}
+}
+@media (min-width:960px){
+  .t3-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:32px;padding:40px 40px 0;align-items:end}
+  .t3-hero>*:not(.t3-art){grid-column:1}
+  .t3-art{grid-column:2;grid-row:1/span 4;margin:0 -40px 0 0;align-self:end}
+  .t3-art .stitch{max-height:none}
+  .t3-hero h1{font-size:2.3rem!important}
+  .t3-foot{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.t3-sos .helpline{display:grid!important;grid-template-columns:auto 1fr;column-gap:12px;row-gap:2px;align-items:center;padding:10px 12px!important}
+.t3-sos .helpline .num{grid-row:1/span 3;font-size:1.35rem;min-width:3.2ch}
+.t3-sos .helpline .hl-name b{font-weight:600;font-size:.98rem}
+.t3-sos .helpline>.small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.84rem}
+.t3-sos .hl-actions{display:flex;gap:6px;margin-top:4px}
+@media (min-width:760px){ .t3-sos-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .t3-sos .helpline{margin:0!important} }
+.ez-link{color:color-mix(in srgb,var(--gc,var(--primary)) 72%,var(--text))}
+:root[data-theme="dark"] .ez-link{color:color-mix(in srgb,var(--gc,var(--primary)) 40%,#fff)!important}
 </style>
 </head>
 <body>
@@ -1583,6 +1686,7 @@ nav.tabs a[aria-current="page"] svg{background:color-mix(in srgb,var(--primary) 
       <b>Nari<span>Path</span></b>
     </a>
     <div class="top-right">
+      <a class="hd-search" href="#explore" data-reset="1" data-focus-search="1" aria-label="Search" data-label-bn="খুঁজুন" data-label-en="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
       <button id="listen" class="listen" type="button" aria-pressed="false"></button>
       <button type="button" class="qx" id="qx" aria-label="Quick exit: leave NariPath now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>বের হোন</span></button>
 
@@ -2637,9 +2741,7 @@ function steps(r){
 }
 
 /* ---------------- Views ---------------- */
-function viewHome(){
-  const counts = PILLARS.map(p=>R.filter(r=>r.p===p.id).length);
-  const recent = ["pcsw","sicip1","bbwomen"].map(byId);
+function homeArt(){
   const KN=[[30,118],[90,56],[150,116],[210,54],[270,114],[330,52]];
   const SHORT={1:["Study & work","শিক্ষা ও কাজ"],2:["Health","স্বাস্থ্য"],3:["Rights","অধিকার"],4:["Safety","নিরাপত্তা"],5:["Money","অর্থ"],6:["Community","কমিউনিটি"]};
   const d="M -6 136 C 10 132, 18 118, 30 118 C 55 118, 65 56, 90 56 S 125 116, 150 116 S 185 54, 210 54 S 245 114, 270 114 S 305 52, 330 52 C 342 52, 352 44, 366 34";
@@ -2653,13 +2755,7 @@ function viewHome(){
   const greet = S.lang==="bn"
     ? (h<5?"শুভ রাত্রি":h<12?"শুভ সকাল":h<16?"শুভ দুপুর":h<18?"শুভ বিকেল":h<20?"শুভ সন্ধ্যা":"শুভ রাত্রি")
     : (h<5?"Good night":h<12?"Good morning":h<18?"Good afternoon":"Good evening");
-  return `
-  <section class="band">
-    <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span><span class="blob b3" aria-hidden="true"></span>
-    <p class="greet">${greet}</p>
-    <h1>${S.lang==="bn"?"নিজের পথ খুঁজে নিন, এক পা এক পা করে।":"Find your way, one step at a time."}</h1>
-    <p class="lede">${t("helloSub")}</p>
-    <svg class="stitch ${S.sewn?"done":""}" viewBox="0 0 360 160" role="group" aria-label="${t("pillarsTitle")}">
+  return `<svg class="stitch hero-art ${S.sewn?"done":""}" viewBox="0 0 360 160" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="threadGrad" x1="0" x2="1" y1="0" y2="0">
           <stop offset="0" style="stop-color:var(--t1)"/><stop offset=".2" style="stop-color:var(--t2)"/><stop offset=".4" style="stop-color:var(--t3)"/>
@@ -2695,37 +2791,102 @@ function viewHome(){
         ${S.sewn||reduceMotion()?"":`<animateMotion dur="2.4s" begin="0.25s" fill="freeze" calcMode="spline" keyPoints="0;0.975" keyTimes="0;1" keySplines=".6 .05 .3 1"><mpath href="#walkPath"/></animateMotion>`}
       </g>
 
-    </svg>
+    </svg>`;
+}
+/* =====================================================================
+   NariPath 3 · homepage and category hubs
+   Home: hero with the "Just say it" search, six support areas, essential help,
+   a few tools, footer. Everything that used to sit on the homepage is still
+   reachable from an area hub or the All tools page.
+   ===================================================================== */
+const CATS=[
+  {id:1,r:"#area-1",icon:"book",p:"book",t:K("Study & Work","পড়াশোনা ও কাজ"),d:K("Textbooks, a tutor, languages, jobs and work abroad","পাঠ্যবই, শিক্ষক, ভাষা, চাকরি ও বিদেশে কাজ"),
+   intro:K("Keep studying, learn a skill or a language, and find work at home or abroad safely.","পড়াশোনা চালিয়ে যান, দক্ষতা বা ভাষা শিখুন, আর দেশে বা বিদেশে নিরাপদে কাজ খুঁজুন।"),
+   tools:[["#study","book",K("Textbooks, class 1 to 10","পাঠ্যবই, ১ম থেকে ১০ম শ্রেণি"),K("Read NCTB books, even without internet","ইন্টারনেট ছাড়াও এনসিটিবির বই পড়ুন")],["#tutor","board",K("Tutor: practise every subject","শিক্ষক: প্রতিটি বিষয়ে অনুশীলন"),K("Questions with step-by-step answers","ধাপে ধাপে উত্তরসহ প্রশ্ন")],["#migrate","plane",K("Work abroad safely","নিরাপদে বিদেশে কাজ"),K("Before you go, while abroad, coming home","যাওয়ার আগে, বিদেশে থাকাকালীন, ফেরার পর")],["#lang","bubbles",K("Learn a language","ভাষা শিখুন"),K("Arabic, Japanese, English, Chinese, French","আরবি, জাপানি, ইংরেজি, চীনা, ফরাসি")],["#camread","camera",K("Read with camera","ছবি তুলে পড়ুন"),K("Photo foreign writing, get it in Bangla","বিদেশি লেখার ছবি তুলুন, বাংলায় জানুন")],["#wages","factory",K("Wages and leave","মজুরি ও ছুটি"),K("What the law says about pay and time off","বেতন আর ছুটি নিয়ে আইন কী বলে")],["#g-career","list",K("Get ready for work","কাজের জন্য প্রস্তুত হোন"),K("CV, interview and first job","সিভি, ইন্টারভিউ ও প্রথম চাকরি")]],
+   sits:["edu","job"]},
+  {id:2,r:"#health",icon:"heart",p:"heart",t:K("Health","স্বাস্থ্য"),d:K("Illness, periods, pregnancy, mind and nearby care","অসুখ, পিরিয়ড, গর্ভাবস্থা, মন ও কাছের চিকিৎসা")},
+  {id:3,r:"#area-3",icon:"scale",p:"law",t:K("Rights & Legal Support","অধিকার ও আইনি সহায়তা"),d:K("Know your rights and get free legal help","নিজের অধিকার জানুন, বিনামূল্যে আইনি সাহায্য নিন"),
+   intro:K("Your rights at home, at work and in public, and where to get free legal help.","ঘরে, কাজে ও বাইরে আপনার অধিকার, আর কোথায় বিনামূল্যে আইনি সাহায্য পাবেন।"),
+   tools:[["#g-rights","law",K("Know your basic rights","মৌলিক অধিকার জানুন"),K("Marriage, property, work and safety","বিয়ে, সম্পত্তি, কাজ ও নিরাপত্তা")],["#people","talk",K("Talk to a real person","একজন মানুষের সাথে কথা বলুন"),K("Legal aid, women's affairs and crisis centres","আইনি সহায়তা, মহিলা বিষয়ক অফিস ও সংকট কেন্দ্র")],["#wages","factory",K("Wages and leave","মজুরি ও ছুটি"),K("Your rights as a worker","শ্রমিক হিসেবে আপনার অধিকার")],["#words","dict",K("Hard words explained","কঠিন শব্দের সহজ মানে"),K("Legal and official words in plain Bangla","আইনি ও সরকারি শব্দ সহজ বাংলায়")]],
+   sits:["rights"]},
+  {id:4,r:"#area-4",icon:"shield",p:"shield",t:K("Safety","নিরাপত্তা"),d:K("Violence, online safety, scams and disasters","সহিংসতা, অনলাইন নিরাপত্তা, প্রতারণা ও দুর্যোগ"),
+   intro:K("Help if you are in danger, and simple ways to stay safe online, with money and in disasters.","বিপদে পড়লে সাহায্য, আর অনলাইনে, টাকার ব্যাপারে ও দুর্যোগে নিরাপদ থাকার সহজ উপায়।"),
+   tools:[["#online","shield",K("Stay safe online","অনলাইনে নিরাপদ থাকুন"),K("Accounts, photos and harassment","অ্যাকাউন্ট, ছবি ও হয়রানি")],["#scam","phone",K("Is it a scam?","প্রতারণা কিনা?"),K("Check a strange call or message","অচেনা কল বা মেসেজ যাচাই করুন")],["#disaster","storm",K("Cyclone and flood","ঘূর্ণিঝড় ও বন্যা"),K("Signals, what to pack, where to go","সংকেত, কী সাথে নেবেন, কোথায় যাবেন")],["#people","talk",K("Talk to a real person","একজন মানুষের সাথে কথা বলুন"),K("Crisis centres and helplines","সংকট কেন্দ্র ও হেল্পলাইন")],["#g-digital","laptop",K("Online safety guide","অনলাইন নিরাপত্তা গাইড"),K("Five habits that protect you","পাঁচটি অভ্যাস যা আপনাকে রক্ষা করে")]],
+   sits:["online"]},
+  {id:5,r:"#area-5",icon:"coin",p:"coins",t:K("Money & Benefits","টাকা ও ভাতা"),d:K("Allowances, applications, bank accounts and loans","ভাতা, আবেদন, ব্যাংক অ্যাকাউন্ট ও ঋণ"),
+   intro:K("Government allowances you may get, how to apply and keep track, and keeping your money safe.","যে সরকারি ভাতা পেতে পারেন, কীভাবে আবেদন ও খোঁজ রাখবেন, আর টাকা নিরাপদে রাখা।"),
+   tools:[["#allowances","wallet",K("Allowance finder","ভাতা খুঁজুন"),K("Which allowances may suit you","কোন ভাতা আপনার জন্য হতে পারে")],["#check","check",K("Check what you may get","কী পেতে পারেন যাচাই করুন"),K("A few questions, then a list","কয়েকটি প্রশ্ন, তারপর তালিকা")],["#apps","payslip",K("Track your applications","আবেদন ট্র্যাক করুন"),K("Allowances, scholarships and forms","ভাতা, বৃত্তি ও ফর্ম")],["#money","piggy",K("Keep money safe","টাকা নিরাপদ রাখুন"),K("Mobile banking and savings","মোবাইল ব্যাংকিং ও সঞ্চয়")],["#g-account","idcard",K("Open a bank or mobile account","ব্যাংক বা মোবাইল অ্যাকাউন্ট খুলুন"),K("Papers and steps","কাগজপত্র ও ধাপ")],["#g-tradelicence","shop",K("Trade licence","ট্রেড লাইসেন্স"),K("Start a small business","ছোট ব্যবসা শুরু করুন")],["#g-money","coins",K("Managing money","টাকা সামলানো"),K("Budget, savings and loans","বাজেট, সঞ্চয় ও ঋণ")]],
+   sits:["money"]},
+  {id:6,r:"#area-6",icon:"home",p:"house",t:K("Community","কমিউনিটি"),d:K("Local offices, documents and your district","স্থানীয় অফিস, কাগজপত্র ও আপনার জেলা"),
+   intro:K("Offices and services near you, everyday papers, and support in your district.","আপনার কাছের অফিস ও সেবা, দৈনন্দিন কাগজপত্র, আর আপনার জেলার সহায়তা।"),
+   tools:[["#map","map",K("Support map, 64 districts","সহায়তার মানচিত্র, ৬৪ জেলা"),K("Offices near you, with directions","কাছের অফিস, পথনির্দেশসহ")],["#district","mappin",K("Services in your district","আপনার জেলার সেবা"),K("Pick a district to see local help","জেলা বাছুন, স্থানীয় সাহায্য দেখুন")],["#digital","udc",K("Union Digital Centre","ইউনিয়ন ডিজিটাল সেন্টার"),K("Get online services done near home","বাড়ির কাছে অনলাইন সেবা নিন")],["#g-birthreg","cert",K("Birth registration","জন্মনিবন্ধন"),K("Papers and steps","কাগজপত্র ও ধাপ")],["#g-nid","idcard",K("National ID card","জাতীয় পরিচয়পত্র"),K("Papers and steps","কাগজপত্র ও ধাপ")],["#daily","hands",K("Everyday help","প্রতিদিনের সাহায্য"),K("Money, wages, scams, mind and more","টাকা, মজুরি, প্রতারণা, মন ও আরও")]],
+   sits:["local"]}
+];
+const TOOL_GROUPS=[
+  {h:K("Find help","সাহায্য খুঁজুন"),items:[["#bolo","mic",K("Just say it","বলুন"),K("Write or say your problem, get the right help","সমস্যা লিখুন বা বলুন, ঠিক সাহায্য পান")],["#explore","shop",K("All services","সব সেবা"),K("Search and filter every listing","প্রতিটি সেবা খুঁজুন ও বাছুন")],["#map","map",K("Support map","সহায়তার মানচিত্র"),K("Offices in all 64 districts","৬৪ জেলার অফিস")],["#people","talk",K("Talk to a real person","একজন মানুষের সাথে কথা বলুন"),K("Offices and helplines with people","মানুষ আছেন এমন অফিস ও হেল্পলাইন")],["#camread","camera",K("Read with camera","ছবি তুলে পড়ুন"),K("Foreign writing in Bangla","বিদেশি লেখা বাংলায়")]]},
+  {h:K("Plan and keep track","পরিকল্পনা ও খোঁজ রাখা"),items:[["#path","list",K("My Path","আমার পথ"),K("Saved plans and services","সেভ করা পরিকল্পনা ও সেবা")],["#apps","payslip",K("Applications","আবেদন"),K("Track allowances, scholarships and forms","ভাতা, বৃত্তি ও ফর্মের খোঁজ")],["#check","check",K("What you may get","কী পেতে পারেন"),K("A few questions, then a list","কয়েকটি প্রশ্ন, তারপর তালিকা")],["#allowances","wallet",K("Allowance finder","ভাতা খুঁজুন"),K("Government allowances","সরকারি ভাতা")]]},
+  {h:K("Learn","শিখুন"),items:[["#study","book",K("Textbooks","পাঠ্যবই"),K("Class 1 to 10, offline","১ম থেকে ১০ম শ্রেণি, অফলাইনে")],["#tutor","board",K("Tutor","শিক্ষক"),K("Practise every subject","প্রতিটি বিষয়ে অনুশীলন")],["#lang","bubbles",K("Languages","ভাষা"),K("Five languages for work abroad","বিদেশে কাজের জন্য পাঁচটি ভাষা")],["#words","dict",K("Hard words","কঠিন শব্দ"),K("Official words made simple","সরকারি শব্দের সহজ মানে")],["#learn","book",K("Guides","গাইড"),K("Papers, rights, money, safety","কাগজপত্র, অধিকার, টাকা, নিরাপত্তা")]]},
+  {h:K("Health and wellbeing","স্বাস্থ্য ও সুস্থতা"),items:[["#period","drop",K("Period Shikkha","পিরিয়ড শিক্ষা"),K("Lessons and a quiz","পাঠ ও কুইজ")],["#period-cal","cal",K("Period calendar","পিরিয়ড ক্যালেন্ডার"),K("Know your next date","পরের তারিখ জানুন")],["#mother","mother",K("Mother and baby","মা ও শিশু"),K("Check-ups and vaccine dates","চেকআপ ও টিকার তারিখ")],["#calm","breathe",K("Feel better","মন ভালো রাখা"),K("Breathing and support","শ্বাসের অনুশীলন ও সহায়তা")],["#sick","thermo",K("Feeling sick?","অসুখ হলে"),K("Fever, cough, diarrhoea, dengue, measles","জ্বর, কাশি, ডায়রিয়া, ডেঙ্গু, হাম")]]},
+  {h:K("Everyday life","দৈনন্দিন জীবন"),items:[["#daily","hands",K("Everyday help","প্রতিদিনের সাহায্য"),K("Eight common problems","আটটি সাধারণ সমস্যা")],["#migrate","plane",K("Work abroad","বিদেশে কাজ"),K("Safe migration, step by step","ধাপে ধাপে নিরাপদ অভিবাসন")],["#disaster","storm",K("Cyclone and flood","ঘূর্ণিঝড় ও বন্যা"),K("Be ready","প্রস্তুত থাকুন")],["#ask","ask",K("Ask an expert","বিশেষজ্ঞকে জিজ্ঞেসা"),K("Free advice lines","বিনামূল্যে পরামর্শ")]]}
+];
+function toolRow([h,p,t,d]){ return `<a class="t3-row" href="${h}">${pic(p,"var(--primary)")}<span><b>${esc(raw(t))}</b><small>${esc(raw(d))}</small></span>${icon("chev","chev")}</a>`; }
+function catCard(c){
+  return `<a class="t3-cat" href="${c.r}"><span class="t3-cat-ico">${icon(c.icon)}</span><span class="t3-cat-t">${esc(raw(c.t))}</span><span class="t3-cat-d">${esc(raw(c.d))}</span><span class="t3-cat-go">${tx("Open","দেখুন")} ${icon("chev","chev")}</span></a>`;
+}
+function homeFooter(){
+  const yr=new Date().getFullYear();
+  return `<footer class="t3-foot" aria-label="${tx("About NariPath and help","নারীপথ সম্পর্কে ও সাহায্য")}">
+    <div class="t3-foot-col"><h2>${tx("About NariPath","নারীপথ সম্পর্কে")}</h2><p>${tx("A free guide for women in Bangladesh: trusted information, services and support for every stage of life, in Bangla and English. It works without internet.","বাংলাদেশের নারীদের জন্য বিনামূল্যের গাইড: জীবনের প্রতিটি ধাপের জন্য নির্ভরযোগ্য তথ্য, সেবা ও সহায়তা, বাংলায় ও ইংরেজিতে। ইন্টারনেট ছাড়াও চলে।")}</p><a href="#about">${tx("About, sources and contact","সম্পর্কে, তথ্যসূত্র ও যোগাযোগ")}</a></div>
+    <div class="t3-foot-col"><h2>${tx("Support areas","সহায়তার বিষয়")}</h2><ul>${CATS.map(c=>`<li><a href="${c.r}">${esc(raw(c.t))}</a></li>`).join("")}<li><a href="#tools">${tx("All tools","সব টুল")}</a></li></ul></div>
+    <div class="t3-foot-col"><h2>${tx("Important support","জরুরি সহায়তা")}</h2><ul><li><a href="tel:999" target="_top">999</a> · ${esc(raw(byId("s01").name))}</li><li><a href="tel:109" target="_top">109</a> · ${esc(raw(byId("r01").name))}</li><li><a href="#people">${tx("Talk to a real person","একজন মানুষের সাথে কথা বলুন")}</a></li></ul></div>
+    <div class="t3-foot-col"><h2>${tx("Privacy and access","গোপনীয়তা ও ব্যবহার সহজ করা")}</h2><p>${tx("What you save stays on this phone. The red Exit button leaves NariPath at once.","যা সেভ করেন তা এই ফোনেই থাকে। লাল বের হোন বোতাম চাপলে নারীপথ সাথে সাথে বন্ধ হয়ে যায়।")}</p><a href="#settings">${tx("Text size, dark mode and voice","লেখার আকার, ডার্ক মোড ও কণ্ঠ")}</a></div>
+    <p class="t3-foot-note">${tx("General information, not medical or legal advice. Facts are checked against official sources; each page shows when.","সাধারণ তথ্য, চিকিৎসা বা আইনি পরামর্শ নয়। তথ্য সরকারি উৎসের সাথে মিলিয়ে দেখা; প্রতিটি পাতায় তারিখ দেওয়া আছে।")} © ${bnNum(String(yr))} ${tx("NariPath","নারীপথ")}</p>
+  </footer>`;
+}
+function viewHome(){
+  const h=new Date().getHours();
+  const greet=S.lang==="bn"?(h<5?"শুভ রাত্রি":h<12?"শুভ সকাল":h<16?"শুভ দুপুর":h<18?"শুভ বিকেল":h<20?"শুভ সন্ধ্যা":"শুভ রাত্রি"):(h<5?"Good night":h<12?"Good morning":h<18?"Good afternoon":"Good evening");
+  const feat=[["#path","list",K("My Path","আমার পথ"),K("Your saved plans and services","আপনার সেভ করা পরিকল্পনা ও সেবা")],["#daily","hands",K("Everyday help","প্রতিদিনের সাহায্য"),K("Money, wages, scams, mind and more","টাকা, মজুরি, প্রতারণা, মন ও আরও")],["#camread","camera",K("Read with camera","ছবি তুলে পড়ুন"),K("Photo foreign writing, get it in Bangla","বিদেশি লেখার ছবি তুলুন, বাংলায় জানুন")],["#map","map",K("Support map","সহায়তার মানচিত্র"),K("Offices in all 64 districts","৬৪ জেলার অফিস")]];
+  return `
+  <section class="t3-hero band" aria-labelledby="hero-h">
+    <p class="t3-greet">${greet}</p>
+    <h1 id="hero-h">${tx("Your path. Your support. Your possibilities.","আপনার পথ। আপনার সহায়তা। আপনার সম্ভাবনা।")}</h1>
+    <p class="t3-lede">${tx("Explore trusted information, discover available services and find guidance for different stages of life.","নির্ভরযোগ্য তথ্য জানুন, কাছের সেবা খুঁজে নিন, আর জীবনের প্রতিটি ধাপে পথ দেখুন।")}</p>
+    ${blHome()}
+    <div class="t3-art">${homeArt()}</div>
   </section>
-  ${blHome()}
-
   ${continueCard()}
-  ${servicesGrid()}
-  ${dailyStrip()}
-  ${periodBanner()}
-
-  <section class="section" aria-labelledby="nav-h">
-    <div><h2 id="nav-h">${t("navTitle")}</h2><p class="muted small">${t("navSub")}</p></div>
-    <div class="sit-list">
-      ${SITUATIONS.filter(s=>s.id!=="local").map(s=>`<button class="sit" type="button" data-sit="${s.id}" ${pc(s.pillars[0])}>
-        <span class="ico" ${pc(s.pillars[0])}>${icon(s.id==="job"?"list":pillar(s.pillars[0]).icon)}</span>
-        <span class="t">${L(s)}</span>${icon("chev","chev")}</button>`).join("")}
-    </div>
+  <section class="section t3-sec" aria-labelledby="cat-h">
+    <div class="t3-head"><h2 id="cat-h">${tx("Support areas","সহায়তার বিষয়")}</h2><p>${tx("Choose an area to see guides, tools and services.","একটি বিষয় বেছে নিন: গাইড, টুল আর সেবা দেখুন।")}</p></div>
+    <div class="t3-cats">${CATS.map(catCard).join("")}</div>
   </section>
-
-  ${peopleBanner()}
-  <section class="section card" aria-labelledby="help-h">
-    <h2 id="help-h">${t("helpTitle")}</h2>
-    <div>
-      ${[["999","s01","h999"],["109","r01","h109"],["01320000888","pcsw","pcswShort","PCSW"],["16699","nlaso","h16699"]].map(([n,id,k,lab])=>helpline(n,id,k,lab)).join("")}
-    </div>
-    <p class="note">${t("helpNote")}</p>
+  <section class="section t3-sec t3-sos" aria-labelledby="help-h">
+    <div class="t3-head"><h2 id="help-h">${icon("callh")}${tx("Essential support","জরুরি সহায়তা")}</h2><p>${t("helpNote")}</p></div>
+    <div class="t3-sos-list">${[["999","s01","h999"],["109","r01","h109"],["01320000888","pcsw","pcswShort","PCSW"],["16699","nlaso","h16699"]].map(([n,id,k,lab])=>helpline(n,id,k,lab)).join("")}</div>
+    <a class="t3-link" href="#people">${tx("Prefer to talk to someone in person? Find an office near you","সামনাসামনি কারও সাথে কথা বলতে চান? কাছের অফিস খুঁজুন")} ${icon("chev","chev")}</a>
   </section>
-
-  <section class="section opt-hide" aria-labelledby="rec-h">
-    <div class="section-head"><h2 id="rec-h">${t("recent")}</h2><a href="#explore" class="small" data-reset="1">${t("seeAll")}</a></div>
-    <div class="list">${recent.map(r=>resCard(r)).join("")}</div>
-  </section>`;
+  <section class="section t3-sec" aria-labelledby="tools-h">
+    <div class="t3-head t3-head-row"><div><h2 id="tools-h">${tx("Your tools","আপনার টুল")}</h2><p>${tx("Plan, keep track and get things done.","পরিকল্পনা করুন, খোঁজ রাখুন, কাজ সেরে ফেলুন।")}</p></div><a class="t3-all" href="#tools">${tx("All tools","সব টুল")} ${icon("chev","chev")}</a></div>
+    <div class="t3-tools">${feat.map(toolRow).join("")}</div>
+  </section>
+  ${homeFooter()}`;
+}
+function viewArea(r){
+  const c=CATS.find(x=>"#"+r===x.r); if(!c) return viewHome();
+  const all=R.filter(x=>x.p===c.id&&!x.office), top=all.slice(0,4);
+  return `${backLink("#home",t("back"))}
+  <section class="ez-hero t3-area-hero" style="--gc:var(--p${c.id})">${pic(c.p,`var(--p${c.id})`)}<div><h1>${esc(raw(c.t))}</h1><p>${esc(raw(c.intro))}</p></div></section>
+  <section class="section t3-sec"><h2>${tx("Guides and tools","গাইড ও টুল")}</h2><div class="t3-tools">${c.tools.map(toolRow).join("")}</div></section>
+  ${c.sits&&c.sits.length?`<section class="section t3-sec"><h2>${tx("Not sure where to start?","কোথা থেকে শুরু করবেন বুঝছেন না?")}</h2><div class="t3-tools">${c.sits.map(id=>{ const st=SITUATIONS.find(x=>x.id===id); return st?`<button type="button" class="t3-row" data-sit="${id}">${pic("check","var(--primary)")}<span><b>${esc(raw(st))}</b><small>${tx("Answer two quick questions and see matching services","দুটি ছোট প্রশ্নের উত্তর দিন, মানানসই সেবা দেখুন")}</small></span>${icon("chev","chev")}</button>`:""; }).join("")}</div></section>`:""}
+  <section class="section t3-sec"><div class="t3-head t3-head-row"><h2>${tx("Services","সেবা")}</h2><a class="t3-all" href="#explore" data-pillar="${c.id}">${tx(`All ${all.length}`,`সব ${bnNum(String(all.length))}টি`)} ${icon("chev","chev")}</a></div>
+    <div class="list">${top.map(x=>resCard(x)).join("")}</div>
+    <a class="btn" href="#explore" data-pillar="${c.id}">${tx(`See all ${all.length} services in ${raw(c.t)}`,`${raw(c.t)}-এর সব ${bnNum(String(all.length))}টি সেবা দেখুন`)}</a></section>
+  ${peopleBanner()}`;
+}
+function viewTools(){
+  return `${backLink("#home",t("back"))}
+  <section class="ez-hero" style="--gc:var(--primary)">${pic("hands","var(--primary)")}<div><h1>${tx("All tools","সব টুল")}</h1><p>${tx("Everything NariPath can do, in one place.","নারীপথ যা যা পারে, এক জায়গায়।")}</p></div></section>
+  ${TOOL_GROUPS.map(g=>`<section class="section t3-sec"><h2>${esc(raw(g.h))}</h2><div class="t3-tools">${g.items.map(toolRow).join("")}</div></section>`).join("")}`;
 }
 
 function filtered(){
@@ -5807,12 +5968,12 @@ const blSR=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
 function blComposer(where){
   const sr=!!blSR();
   return `<form class="bl-box" id="bl-form" role="search" data-where="${where}">
-    <label for="bl-q" class="bl-label">${pic("mic","#e23a7a")}<span><b>${tx("What's going on? Just say it.","কী হয়েছে? নিজের মতো করে বলুন।")}</b><small>${tx("In Bangla, English or Banglish. NariPath finds the right help.","বাংলায়, ইংরেজিতে বা বাংলিশে। নারীপথ ঠিক সাহায্যটা খুঁজে দেবে।")}</small></span></label>
+    <label for="bl-q" class="bl-label">${pic(where==="home"?"ask":"mic","var(--primary)")}<span><b>${where==="home"?tx("What are you looking for today?","আজ আপনি কী খুঁজছেন?"):tx("What's going on? Just say it.","কী হয়েছে? নিজের মতো করে বলুন।")}</b><small>${tx("In Bangla, English or Banglish. NariPath finds the right help.","বাংলায়, ইংরেজিতে বা বাংলিশে। নারীপথ ঠিক সাহায্যটা খুঁজে দেবে।")}</small></span></label>
     <div class="bl-row">
       <textarea id="bl-q" rows="2" maxlength="400" placeholder="${tx("e.g. My husband takes my salary and beats me","যেমন: স্বামী আমার বেতন নিয়ে নেয়, মারধর করে")}" enterkeyhint="search">${esc(S.bl.q)}</textarea>
       ${sr?`<button type="button" class="bl-mic ${S.bl.listening?"on":""}" id="bl-mic" aria-pressed="${S.bl.listening}" aria-label="${tx("Speak instead of typing","লেখার বদলে বলুন")}">${pic("mic","#fff")}</button>`:""}
     </div>
-    <button type="submit" class="btn primary bl-go">${tx("Show my path","আমার পথ দেখান")} →</button>
+    <button type="submit" class="btn primary bl-go">${where==="home"?tx("Find help","সাহায্য খুঁজুন"):tx("Show my path","আমার পথ দেখান")} →</button>
     <p class="bl-priv small">${icon("shield")}<span>${tx("What you write stays on this phone. It is not saved or sent anywhere.","যা লিখবেন তা এই ফোনেই থাকে। কোথাও সংরক্ষণ বা পাঠানো হয় না।")}${sr?" "+tx("If you use the microphone, your phone's browser turns speech into text.","মাইক ব্যবহার করলে ফোনের ব্রাউজার কথাকে লেখায় রূপ দেয়।"):""}</span></p>
   </form>`;
 }
@@ -6092,6 +6253,8 @@ document.addEventListener("click",e=>{
 
 /* ---- Hooks run after every page render ---- */
 function v2AfterRender(){
+  const hs=document.querySelector(".hd-search"); if(hs) hs.setAttribute("aria-label",tx("Search services","সেবা খুঁজুন"));
+  if(S.focusSearch&&route()==="explore"){ S.focusSearch=false; const i=document.querySelector("#ex-search input"); if(i) setTimeout(()=>i.focus(),60); }
   const q=document.getElementById("qx");
   if(q){ q.hidden=S.a11y.qx==="off"; q.querySelector("span").textContent=tx("Exit","বের হোন"); q.setAttribute("aria-label",tx("Quick exit: leave NariPath now","দ্রুত বের হোন: এখনই নারীপথ ছেড়ে যান")); }
   glAnnotate(document.getElementById("view"));
@@ -7923,6 +8086,8 @@ function render(){
   else if(r==="tutor"||r.startsWith("tutor-")) html=viewTutor(r);
   else if(r==="lang"||r.startsWith("lang-")) html=viewLang(r);
   else if(r==="camread") html=viewCamRead();
+  else if(/^area-[13456]$/.test(r)) html=viewArea(r);
+  else if(r==="tools") html=viewTools();
   else if(r==="sick") html=viewSick();
   else if(r==="dengue") html=viewDengue();
   else if(r==="measles") html=viewMeasles();
@@ -7955,6 +8120,7 @@ window.addEventListener("hashchange",()=>{
 
 /* ---------------- Events ---------------- */
 document.addEventListener("click",e=>{
+  if(e.target.closest("[data-focus-search]")) S.focusSearch=true;
   const el=e.target.closest("[data-lang],[data-sit],[data-pillar],[data-stage],[data-reset],[data-fp],[data-clearstage],[data-save],[data-startpath],[data-rmpath],#clear-btn,#nav-go,#nav-restart");
   if(!el) return;
   if(el.dataset.lang){S.lang=el.dataset.lang;store.set("lang",S.lang);render();return;}
