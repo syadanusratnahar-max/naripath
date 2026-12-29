@@ -7204,11 +7204,11 @@ const CR_SIGNS=[
 ];
 /* Concepts that mean she should get a person to check before acting */
 const CR_CHECK=new Set(["contract","sign","dose","expiry","fee","fine","court","permit","visa","passport","salary"]);
-const CR_LANGS={ar:{tess:"ara",n:"العربية",t:K("Arabic","আরবি"),rtl:true,mb:1.7},ja:{tess:"jpn",n:"日本語",t:K("Japanese","জাপানি"),mb:2.0},zh:{tess:"chi_sim",n:"中文",t:K("Chinese","চীনা"),mb:1.7},en:{tess:"eng",n:"English",t:K("English","ইংরেজি"),mb:3.0},fr:{tess:"fra",n:"Français",t:K("French","ফরাসি"),mb:0.7}};
+const CR_LANGS={ar:{tess:"ara",n:"العربية",t:K("Arabic","আরবি"),rtl:true,mb:1.7},ja:{tess:"jpn",tessV:"jpn_vert",n:"日本語",t:K("Japanese","জাপানি"),mb:2.0},zh:{tess:"chi_sim",tessV:"chi_sim_vert",n:"中文",t:K("Chinese","চীনা"),mb:1.7},en:{tess:"eng",n:"English",t:K("English","ইংরেজি"),mb:3.0},fr:{tess:"fra",n:"Français",t:K("French","ফরাসি"),mb:0.7}};
 function crNorm(s,lang){
   s=String(s||"").normalize("NFKC");
   if(lang==="ar") return " "+s.replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^\u0621-\u064A]+/g," ").trim()+" ";
-  if(lang==="ja"||lang==="zh") return s.replace(/[\s\u3000]+/g,"").replace(/[ー－]/g,"ー");
+  if(lang==="ja"||lang==="zh") return s.replace(/[\s\u3000]+/g,"").replace(/[ー－]/g,"ー").replace(/(?<=[\u3400-\u9fff])[ロ]/g,"口").replace(/(?<=[\u3400-\u9fff])[エ]/g,"工").replace(/(?<=[\u3400-\u9fff])[カ]/g,"力");
   return " "+s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()+" ";
 }
 const CR_RX={};
@@ -7222,7 +7222,7 @@ function crForm(f,lang){
     test=T=>rx.test(T);
   } else if(lang==="ja"||lang==="zh"){
     // one-character words (女, 男, 毒) only count when the whole text is that short
-    test=F.length===1?(T=>T.length<=6&&T.includes(F)):(T=>T.includes(F));
+    test=F.length===1?(T=>T.length<=2&&T.includes(F)):(T=>T.includes(F));
   } else test=T=>T.includes(F);
   return CR_RX[key]={F,test};
 }
@@ -7245,10 +7245,12 @@ function crSettle(hits){
 function crMatch(text,lang){ return crSettle(crHits(text,lang)); }
 
 /* Shared image clean-up for sign photos: gray pixels in, list of cleaned variants out. */
-function crPrep(src){ // src:{w,h,g:Uint8Array gray}
-  const out=[];
+function crPrep(src,lang){ // src:{w,h,g:Uint8Array gray}
+  const out=[], raws=[];
   const resize=(im,W)=>{ const s=W/im.w, H=Math.max(1,Math.round(im.h*s)), g=new Uint8Array(W*H);
-    for(let y=0;y<H;y++){ const sy=Math.min(im.h-1,Math.floor(y/s)); for(let x=0;x<W;x++){ g[y*W+x]=im.g[sy*im.w+Math.min(im.w-1,Math.floor(x/s))]; } }
+    for(let y=0;y<H;y++){ const fy=Math.min(im.h-1,Math.max(0,(y+.5)/s-.5)), y0=Math.floor(fy), y1=Math.min(im.h-1,y0+1), wy=fy-y0;
+      for(let x=0;x<W;x++){ const fx=Math.min(im.w-1,Math.max(0,(x+.5)/s-.5)), x0=Math.floor(fx), x1=Math.min(im.w-1,x0+1), wx=fx-x0;
+        g[y*W+x]=(im.g[y0*im.w+x0]*(1-wx)+im.g[y0*im.w+x1]*wx)*(1-wy)+(im.g[y1*im.w+x0]*(1-wx)+im.g[y1*im.w+x1]*wx)*wy; } } // smooth when enlarging
     if(s<1){ // box filter when shrinking: average the source block
       for(let y=0;y<H;y++)for(let x=0;x<W;x++){ let a=0,n=0; const y0=Math.floor(y/s),y1=Math.min(im.h,Math.floor((y+1)/s)),x0=Math.floor(x/s),x1=Math.min(im.w,Math.floor((x+1)/s));
         for(let yy=y0;yy<y1;yy+=1)for(let xx=x0;xx<x1;xx+=1){a+=im.g[yy*im.w+xx];n++;} g[y*W+x]=n?a/n:g[y*W+x]; } }
@@ -7275,6 +7277,10 @@ function crPrep(src){ // src:{w,h,g:Uint8Array gray}
     let mean=0; for(let i=0;i<g.length;i++){ g[i]=Math.max(0,Math.min(255,(im.g[i]-lo)*k)); mean+=g[i]; }
     if(mean/g.length<110) for(let i=0;i<g.length;i++) g[i]=255-g[i]; // mostly dark: light text on a dark sign
     return {w:im.w,h:im.h,g}; };
+  const padRep=im=>{ // widen the picture by repeating its edge pixels, so writing never touches the border
+    const p=Math.round(Math.max(im.w,im.h)*0.12), w=im.w+2*p, h=im.h+2*p, g=new Uint8Array(w*h);
+    for(let y=0;y<h;y++){ const sy=Math.min(im.h-1,Math.max(0,y-p)); for(let x=0;x<w;x++) g[y*w+x]=im.g[sy*im.w+Math.min(im.w-1,Math.max(0,x-p))]; }
+    return {w,h,g}; };
   const pad=(im,p)=>{ const w=im.w+2*p,h=im.h+2*p,g=new Uint8Array(w*h).fill(255); for(let y=0;y<im.h;y++) g.set(im.g.subarray(y*im.w,(y+1)*im.w),(y+p)*w+p); return {w,h,g}; };
   let im=src.w>1400||src.h>1400?resize(src,Math.round(src.w*1400/Math.max(src.w,src.h))):src;
   // find the sign: area that differs from the border colour
@@ -7291,12 +7297,15 @@ function crPrep(src){ // src:{w,h,g:Uint8Array gray}
     const cw=c-a, ch=d-b, ix=Math.round(cw*0.06), iy=Math.round(ch*0.08);
     const parts=[crop(im,a,b,c,d)]; if(cw>60&&ch>40) parts.push(crop(im,a+ix,b+iy,c-ix,d-iy));
     for(const p of parts){ if(p.w<60) continue;
+      const rw=padRep(resize(p,Math.min(1100,Math.max(p.w,600)))); // the photo as it is, with room round it: the reader's own clean-up is often best
+      if(p===parts[0]&&a===0&&b===0&&c===w&&d===h) raws.unshift(rw); else raws.push(rw); // her whole box first
       for(const W of [900,450]) out.push(pad(binar(resize(p,Math.min(W,Math.max(p.w,W/2)))),16));
       const r=resize(p,Math.min(1000,Math.max(p.w,500)));
       out.push(pad(local(r),16)); // uneven light and shadows
       out.push(pad(stretch(r),16)); // let the reader do its own thresholding
     }
   }
+  out.unshift(...raws);
   return out;
 }
 
@@ -7317,7 +7326,6 @@ PIC.camera='<rect x="5" y="13" width="38" height="27" rx="5" fill="currentColor"
 const CR_SAMPLES=[["ar","ocr/samples/ar-exit.jpg",K("Arabic sign","আরবি সাইন")],["ja","ocr/samples/ja-nomix.jpg",K("Japanese cleaner label","জাপানি ক্লিনারের লেবেল")],["zh","ocr/samples/zh-noentry.jpg",K("Chinese sign","চীনা সাইন")],["en","ocr/samples/en-med.jpg",K("Medicine label","ওষুধের লেবেল")],["fr","ocr/samples/fr-water.jpg",K("French sign","ফরাসি সাইন")]];
 const CR={full:"",stage:"",busy:false,step:0,steps:0,img:"",cv:null,box:null,text:"",hits:null,lang:"",tr:null,err:"",online:null,via:"",note:"",word:null};
 const CR_DICT={};
-let CR_W=null, CR_WL="";
 function crLangNow(){ return S.crLang||store.get("crLang","ar"); }
 function crSaved(){ return store.get("ocrSaved",[]); }
 function crURL(){ return (store.get("translateUrl","")||TRANSLATE_URL||"").replace(/\/+$/,""); }
@@ -7328,14 +7336,17 @@ function crScript(){
   return new Promise((ok,bad)=>{ if(window.Tesseract) return ok();
     const s=document.createElement("script"); s.src="ocr/tesseract.min.js"; s.onload=ok; s.onerror=()=>bad(new Error("engine")); document.head.appendChild(s); });
 }
-async function crWorker(lang){
+const CR_WS={};
+async function crWorker(lang,vertical){
+  // one reader per language pack; top-to-bottom Chinese and Japanese use their own "_vert" packs
   await crScript();
-  if(CR_W&&CR_WL===lang) return CR_W;
-  if(CR_W){ try{ await CR_W.terminate(); }catch(e){} CR_W=null; CR_WL=""; }
+  const pack=vertical&&CR_LANGS[lang].tessV||CR_LANGS[lang].tess;
+  if(CR_WS[pack]) return CR_WS[pack];
+  for(const k of Object.keys(CR_WS)) if(Object.keys(CR_WS).length>=2){ try{ await CR_WS[k].terminate(); }catch(e){} delete CR_WS[k]; }
   const u=p=>new URL(p,location.href).href;
-  const w=await Tesseract.createWorker(CR_LANGS[lang].tess,1,{workerPath:u("ocr/worker.min.js"),corePath:u("ocr/core"),langPath:u("ocr/lang"),gzip:true,workerBlobURL:false});
-  await w.setParameters({tessedit_pageseg_mode:"6"});
-  CR_W=w; CR_WL=lang;
+  const w=await Tesseract.createWorker(pack,1,{workerPath:u("ocr/worker.min.js"),corePath:u("ocr/core"),langPath:u("ocr/lang"),gzip:true,workerBlobURL:false});
+  await w.setParameters({tessedit_pageseg_mode:vertical?"5":"6"});
+  CR_WS[pack]=w;
   const sv=crSaved(); if(!sv.includes(lang)){ sv.push(lang); store.set("ocrSaved",sv); }
   return w;
 }
@@ -7379,7 +7390,7 @@ function crAutoBox(c){
   const span=(a,lim)=>{ let i0=0,i1=a.length-1; while(i0<a.length&&a[i0]<lim) i0++; while(i1>i0&&a[i1]<lim) i1--; return [i0,i1+1]; };
   const [y0,y1]=span(rows,W*0.05), [x0,x1]=span(cols,H*0.05);
   if(x1-x0<W*0.1||y1-y0<H*0.06||(x1-x0)*(y1-y0)>0.9*W*H) return {x:0.04,y:0.04,w:0.92,h:0.92};
-  const m=0.04, bx=Math.max(0,x0/W-m), by=Math.max(0,y0/H-m);
+  const m=0.08, bx=Math.max(0,x0/W-m), by=Math.max(0,y0/H-m);
   return {x:bx,y:by,w:Math.min(1-bx,(x1-x0)/W+2*m),h:Math.min(1-by,(y1-y0)/H+2*m)};
 }
 function crTidy(t,lang){
@@ -7403,29 +7414,37 @@ async function crPost(path,body,ms){
   } finally { clearTimeout(tm); }
 }
 async function crOffline(gray,lang){
-  const w=await crWorker(lang);
-  const vars=crPrep(gray); CR.steps=vars.length; crDraw();
+  const vars=crPrep(gray,lang);
+  // tall boxes of Chinese or Japanese are usually written top to bottom: read those with the vertical pack first
+  const tall=(lang==="ja"||lang==="zh")&&gray.h>gray.w*1.3;
+  const passes=tall?[true,false]:[false];
+  CR.steps=vars.length*passes.length; CR.step=0; crDraw();
   let best=null, shown=null; const pool=[];
-  for(let i=0;i<vars.length;i++){
-    CR.step=i+1; crDraw();
-    const {data}=await w.recognize(crCanvas(vars[i]));
-    const hits=crHits(data.text,lang), conf=data.confidence||0;
-    const score=hits.length*100+conf*Math.min(1,data.text.replace(/\s/g,"").length/4);
-    if(conf>=50) pool.push(...hits);
-    if(!best||score>best.score) best={score,conf,hits,text:data.text};
-    const tq=conf*Math.min(1,data.text.replace(/\s/g,"").length/4);
-    if(conf>=30&&(!shown||tq>shown.q)) shown={q:tq,conf,text:data.text}; // the cleanest reading is the one we show
-    if(i>=3&&best.hits.length&&best.conf>=80) break; // clear enough: stop early to save time
+  for(const vertical of passes){
+    const w=await crWorker(lang,vertical);
+    for(let i=0;i<vars.length;i++){
+      CR.step++; crDraw();
+      const {data}=await w.recognize(crCanvas(vars[i]));
+      const hits=crHits(data.text,lang), conf=data.confidence||0;
+      const score=hits.length*100+conf*Math.min(1,data.text.replace(/\s/g,"").length/4);
+      if(conf>=50) pool.push(...hits.filter(h=>conf>=75||[...crNorm(h.found,lang)].length>1||lang==='en'||lang==='fr'||lang==='ar'));
+      if(!best||score>best.score) best={score,conf,hits,text:data.text};
+      const tq=data.text.replace(/[^\p{L}\p{N}]/gu,"").length?conf:0; // most confident reading, however short
+      if(conf>=30&&(!shown||tq>shown.q)) shown={q:tq,conf,text:data.text}; // the cleanest reading is the one we show
+      if(i>=3&&best.hits.length&&best.conf>=80) break; // clear enough: stop early to save time
+    }
+    if(best&&(best.hits.length||best.conf>=75)){ CR.steps=CR.step; break; }
   }
   CR.hits=crSettle(pool.concat(best?best.hits:[]));
   CR.text=shown&&(CR.hits.length||shown.conf>=60)?crTidy(shown.text,lang):""; // unsure readings with no known word are noise
 }
-async function crRun(full){
+async function crRun(full,forceOnline){
   if(CR.busy||!CR.cv) return;
   const lang=crLangNow(), box=full?{x:0,y:0,w:1,h:1}:(CR.box||{x:0,y:0,w:1,h:1});
   Object.assign(CR,{stage:"",busy:true,step:0,steps:0,lang,text:"",hits:null,tr:null,err:"",online:null,via:"",note:"",word:null});
   CR.img=crJPEG(CR.cv,box); crDraw();
-  if(crOnlineOK()){
+  CR.box=box; CR.fullRun=!!full;
+  if(crOnlineOK()||(forceOnline&&crURL()&&navigator.onLine!==false)){
     CR.via="online"; crDraw();
     try{
       const j=await crPost("/read",{image:crJPEG(CR.cv,box),lang});
@@ -7564,9 +7583,12 @@ function crOut(){
   }
   const hits=CR.hits||[], check=hits.some(h=>CR_CHECK.has(h.id)), bn=CR.online&&CR.online.bangla;
   let h=img;
+  h+=`<p class="small cr-via">${CR.via==="online"?tx("Read and translated online.","অনলাইনে পড়া ও অনুবাদ করা হয়েছে।"):tx("Read on this phone (offline).","এই ফোনেই পড়া হয়েছে (অফলাইন)।")}</p>`;
+  const tryOnline=CR.via!=="online"&&crURL()&&navigator.onLine!==false?`<button type="button" class="btn primary" data-cr="tryonline">${tx("Try again online (reads handwriting and any writing)","অনলাইনে আবার চেষ্টা করুন (হাতের লেখা সহ সব পড়ে)")}</button>`:"";
+  if(tryOnline&&(CR.text||hits.length)) h+=`<div class="cr-row">${tryOnline}</div>`;
   if(CR.note==="fallback") h+=`<p class="small cr-via" role="status">${tx("The online translation could not be reached, so the phone read it offline.","অনলাইন অনুবাদে পৌঁছানো যায়নি, তাই ফোনেই পড়া হলো।")}</p>`;
   if(!CR.text&&!hits.length&&!bn){
-    return h+`<div class="cr-card cr-warn" role="status"><b>${tx("No writing found","কোনো লেখা পাওয়া যায়নি")}</b><ul class="cr-tips"><li>${tx(`Is the writing ${raw(L.t)}? Change the language above if not.`,`লেখাটা কি ${raw(L.t)}? না হলে ওপরে ভাষা বদলান।`)}</li><li>${tx("Put the box tightly round the writing.","বক্সটা লেখার চারপাশে কাছাকাছি দিন।")}</li><li>${tx("Take the photo in good light, straight on, from close.","ভালো আলোতে, সোজা করে, কাছ থেকে ছবি তুলুন।")}</li></ul><div class="cr-row"><button type="button" class="btn" data-cr="recrop">${tx("Change the box","বক্স বদলান")}</button></div></div>`;
+    return h+`<div class="cr-card cr-warn" role="status"><b>${tx("No writing found","কোনো লেখা পাওয়া যায়নি")}</b><ul class="cr-tips"><li>${tx(`Is the writing ${raw(L.t)}? Change the language above if not.`,`লেখাটা কি ${raw(L.t)}? না হলে ওপরে ভাষা বদলান।`)}</li><li>${tx("Put the box tightly round the writing.","বক্সটা লেখার চারপাশে কাছাকাছি দিন।")}</li><li>${tx("Take the photo in good light, straight on, from close.","ভালো আলোতে, সোজা করে, কাছ থেকে ছবি তুলুন।")}</li></ul><div class="cr-row">${tryOnline}<button type="button" class="btn" data-cr="recrop">${tx("Change the box","বক্স বদলান")}</button></div></div>`;
   }
   if(bn) h+=`<section class="cr-sec"><div class="cr-head"><h2>${tx("In Bangla","বাংলায়")}</h2>${ezSayBtn(bn)}</div><div class="cr-text cr-bn" lang="bn">${esc(bn)}</div><p class="small">${tx("Machine translation: it can be wrong, especially numbers and names.","যন্ত্রের অনুবাদ: ভুল হতে পারে, বিশেষ করে সংখ্যা আর নাম।")}</p></section>`;
   if(hits.length){
@@ -7666,12 +7688,13 @@ document.addEventListener("click",e=>{
   else if(a==="pick") document.getElementById("cr-file").click();
   else if(a==="run") crRun(false);
   else if(a==="full") crRun(true);
+  else if(a==="tryonline"){ if(CR.cv){ const b0=CR.box; CR.stage="crop"; CR.box=b0; crRun(!!CR.fullRun,true); } }
   else if(a==="recrop"){ if(CR.cv){ CR.stage="crop"; CR.hits=null; CR.word=null; crDraw(); } }
   else if(a==="translate") crTranslate();
   else if(a==="onlinetext") crOnlineText();
   else if(a==="wordonline") crWordOnline();
   else if(a==="save"){ b.disabled=true; b.textContent=tx("Saving…","সেভ হচ্ছে…");
-    Promise.all([crWorker(crLangNow()),crDictLoad(crLangNow())]).then(()=>{ toast(tx("Saved. Reading now works without internet.","সেভ হয়েছে। এখন ইন্টারনেট ছাড়াও পড়া যাবে।")); crDraw(); })
+    Promise.all([crWorker(crLangNow()),crLangNow()==="ja"||crLangNow()==="zh"?crWorker(crLangNow(),true):0,crDictLoad(crLangNow())]).then(()=>{ toast(tx("Saved. Reading now works without internet.","সেভ হয়েছে। এখন ইন্টারনেট ছাড়াও পড়া যাবে।")); crDraw(); })
       .catch(()=>{ toast(tx("Could not save. Check the internet and try again.","সেভ হলো না। ইন্টারনেট দেখে আবার চেষ্টা করুন।")); crDraw(); }); }
   else if(a==="copy"){ const t=CR.text+(CR.online&&CR.online.bangla?"\n\n"+CR.online.bangla:""); try{ navigator.clipboard.writeText(t).then(()=>toast(tx("Copied","কপি হয়েছে")),()=>prompt("",t)); }catch(err){ prompt("",t); } }
   else if(a==="share"){ const t=CR.text+"\n\n"+tx("(Please tell me what this says. Sent from NariPath)","(এখানে কী লেখা আছে বলবেন? নারীপথ থেকে পাঠানো)");
