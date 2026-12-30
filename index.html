@@ -1820,6 +1820,141 @@ main#view .dchip2{font-size:var(--fs-lab)!important;min-height:44px;display:inli
 main#view .fact-src,main#view .mig-facts span,main#view .seg button{font-size:var(--fs-lab)!important;line-height:1.45!important}
 main#view .seg button{min-height:44px}
 header.top .brand{min-width:44px;justify-content:center}
+
+/* NariPath visual refresh
+   Shared colors and spacing, with a compact home screen for small phones. */
+:root[data-theme="light"]{
+  --bg:#faf7f2; --surface:#fffdf9; --text:#292333; --muted:#615969;
+  --line:#e5dfe6; --primary:#58377d; --primary-deep:#43275f;
+  --accent:#b65164; --accent-text:#58377d; --lav:#f0e9f5;
+  --grad:linear-gradient(#58377d,#58377d); --grad-soft:linear-gradient(#f0e9f5,#f0e9f5);
+  --p1:#405d99; --p2:#a23e63; --p3:#684993; --p4:#126b64; --p5:#805815; --p6:#376d4b;
+  --shadow:0 2px 5px rgba(52,35,65,.05),0 12px 28px -18px rgba(52,35,65,.23);
+}
+:root{--sec-gap:28px}
+body{background:var(--bg)}
+header.top{background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .brand{gap:8px}
+header.top .brand b{font-family:var(--body)!important;letter-spacing:-.035em;font-size:1.35rem}
+header.top .brand b span{color:var(--primary)!important}
+nav.tabs a{font-weight:600}
+nav.tabs a[aria-current="page"] svg{border-radius:12px;background:var(--lav);padding:3px;box-sizing:content-box;width:21px;height:21px}
+@media (min-width:960px){
+  nav.tabs{background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow);padding:10px!important}
+  nav.tabs a[aria-current="page"],:root[data-theme="dark"] nav.tabs a[aria-current="page"]{
+    background:var(--lav)!important;color:var(--primary)!important;box-shadow:none!important
+  }
+  nav.tabs a[aria-current="page"] svg{background:transparent;padding:0;width:24px;height:24px}
+}
+@media (min-width:370px) and (max-width:420px){
+  header.top:not(.has-pb) .brand b{display:inline!important;font-size:1.15rem}
+}
+@media (max-width:369px){
+  header.top:not(.has-pb) .brand b{display:inline!important;font-size:1rem}
+  header.top .brand{gap:4px}
+  header.top .brand .logo{width:26px;height:26px}
+  header.top .top-right{gap:4px!important}
+}
+.t3-hero.np-hero{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,32%);
+  align-items:center;gap:16px!important;padding:20px!important;overflow:visible;
+  background:color-mix(in srgb,var(--lav) 65%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--primary) 16%,var(--line));
+  border-radius:24px;box-shadow:var(--shadow)
+}
+.np-hero>.np-intro{grid-column:1;grid-row:1;min-width:0}
+.np-hero>.np-scene{grid-column:2;grid-row:1;width:100%;height:auto;display:block;align-self:center}
+.np-intro .np-eyebrow{color:var(--primary);font-size:.85rem;font-weight:700;line-height:1.35;letter-spacing:.025em}
+.np-intro h1{margin:6px 0!important;font-size:clamp(1.65rem,4vw,2.5rem)!important;line-height:1.18!important;color:var(--primary-deep);text-wrap:balance}
+.np-intro .np-lede{margin:0;color:var(--muted);font-size:1rem;line-height:1.5!important;max-width:42ch}
+.np-hero>.bl-home{grid-column:1/-1;grid-row:2;margin:0!important;max-width:none;width:100%;min-width:0}
+.np-hero .bl-box{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px!important;
+  background:var(--surface)!important;border:1px solid var(--line)!important;
+  border-radius:18px!important;padding:14px!important;box-shadow:none!important
+}
+.np-hero .bl-label{grid-column:1/-1;display:block}
+.np-hero .bl-label>.pic{display:none}
+.np-hero .bl-label b{font-size:1.08rem}
+.np-hero .bl-label small{margin-top:0}
+.np-hero .bl-row{min-width:0}
+.np-hero .bl-row textarea{min-height:58px!important;resize:vertical;background:var(--bg)!important;border-radius:12px;padding:10px 12px}
+.np-hero .bl-mic{width:50px;min-height:50px;border-radius:12px;box-shadow:none}
+.np-hero .bl-mic .pic,.np-hero .bl-mic .pic svg{width:28px;height:28px}
+.np-hero .bl-go{width:auto;min-height:48px;padding:0 20px;border-radius:12px;box-shadow:none;align-self:stretch}
+.np-hero .bl-priv{grid-column:1/-1;margin:0!important;font-size:.875rem!important;line-height:1.45!important}
+.np-hero .bl-ex{margin:10px 0 0;padding:0;overflow:visible;flex-wrap:wrap!important;gap:8px}
+.np-hero .bl-ex .chip{white-space:normal;min-height:40px;background:var(--surface);border-color:var(--line)}
+.np-quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.np-quick-link{
+  display:grid;grid-template-columns:42px minmax(0,1fr) 16px;align-items:center;gap:10px;
+  padding:14px 12px;min-height:78px;background:var(--surface);color:var(--text);
+  text-decoration:none;border:1px solid var(--line);border-radius:16px
+}
+.np-quick-link>.pic,.t3-cat-ico{
+  display:grid;place-items:center;background:color-mix(in srgb,var(--cat,var(--primary)) 13%,var(--surface));
+  color:var(--cat,var(--primary));border-radius:13px
+}
+.np-quick-link>.pic{width:42px;height:42px}
+.np-quick-link>.pic svg{width:27px;height:27px}
+.np-quick-link b,.np-quick-link small{display:block;line-height:1.4}
+.np-quick-link b{font-size:1rem;font-weight:700}
+.np-quick-link small{color:var(--muted);font-size:.875rem}
+.np-quick-link>.chev{width:16px;height:16px;color:var(--muted)}
+.t3-cat{border-radius:18px!important;background:var(--surface);box-shadow:none;position:relative}
+.t3-cat-ico{width:46px;height:46px}
+.t3-cat-ico svg{width:25px;height:25px}
+.t3-cat-go{color:var(--cat,var(--primary))}
+.t3-cat:hover,.np-quick-link:hover{border-color:var(--cat,var(--primary))}
+.t3-sosbar{border-radius:16px}
+main#view .btn.primary{background:var(--primary)!important;border-color:var(--primary)!important;color:var(--surface)!important}
+:root[data-theme="dark"] main#view .btn.primary{background:#5e4390!important;border-color:#5e4390!important;color:#fff!important}
+@media (min-width:760px){
+  .t3-cats{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .t3-cat{min-height:158px!important}
+  .np-hero{padding:28px!important}
+  .np-hero>.np-scene{max-width:320px;justify-self:end}
+}
+@media (max-width:959px){
+  .np-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:599px){
+  :root{--sec-gap:22px}
+  .t3-hero.np-hero{padding:14px!important;gap:12px!important;grid-template-columns:minmax(0,1fr) minmax(82px,29%);border-radius:20px}
+  .np-intro h1{font-size:1.55rem!important;text-wrap:pretty}
+  .np-intro .np-lede{font-size:.925rem;line-height:1.45!important}
+  .np-hero .bl-box{grid-template-columns:minmax(0,1fr);padding:12px!important;gap:8px!important}
+  .np-hero .bl-go{width:100%}
+  .np-hero .bl-priv{font-size:.85rem!important}
+  .np-hero .bl-ex .chip{font-size:.875rem!important;padding:6px 10px}
+  .np-quick-grid{gap:8px}
+  .np-quick-link{grid-template-columns:32px minmax(0,1fr);gap:8px;padding:10px;min-height:62px}
+  .np-quick-link>.pic{width:32px;height:32px;border-radius:10px}
+  .np-quick-link>.pic svg{width:22px;height:22px}
+  .np-quick-link>.chev,.np-quick-link small{display:none}
+  .np-quick-link b{font-size:.94rem}
+}
+@media (max-width:340px){
+  .t3-hero.np-hero{grid-template-columns:minmax(0,1fr)}
+  .np-hero>.np-scene{display:none}
+  .np-quick-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .np-quick-link,html:not([data-motion="reduce"]) .t3-cat{transition:border-color .18s ease,box-shadow .18s ease}
+}
+
+
+/* Keep the search and urgent support close together on small screens. */
+main#view .np-intro h1{font-size:clamp(1.8rem,3.4vw,2.5rem)!important}
+.np-examples{margin-top:6px;color:var(--muted)}
+.np-examples summary{cursor:pointer;min-height:36px;display:list-item;align-content:center;font-weight:600;font-size:.9rem}
+.np-examples summary:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.np-hero .bl-row textarea{height:54px}
+@media (max-width:599px){
+  main#view .np-intro h1{font-size:1.55rem!important}
+  .np-intro .np-eyebrow{display:none}
+  .np-hero .bl-row textarea{height:68px;min-height:68px!important}
+}
 </style>
 </head>
 <body>
@@ -2977,7 +3112,7 @@ const TOOL_GROUPS=[
 ];
 function toolRow([h,p,t,d]){ return `<a class="t3-row" href="${h}">${pic(p,"var(--primary)")}<span><b>${esc(raw(t))}</b><small>${esc(raw(d))}</small></span>${icon("chev","chev")}</a>`; }
 function catCard(c){
-  return `<a class="t3-cat" href="${c.r}"><span class="t3-cat-ico">${icon(c.icon)}</span><span class="t3-cat-t">${esc(raw(c.t))}</span><span class="t3-cat-d">${esc(raw(c.d))}</span><span class="t3-cat-go">${tx("Open","দেখুন")} ${icon("chev","chev")}</span></a>`;
+  return `<a class="t3-cat" href="${c.r}" style="--cat:var(--p${c.id})"><span class="t3-cat-ico">${icon(c.icon)}</span><span class="t3-cat-t">${esc(raw(c.t))}</span><span class="t3-cat-d">${esc(raw(c.d))}</span><span class="t3-cat-go">${tx("Open","দেখুন")} ${icon("chev","chev")}</span></a>`;
 }
 function homeFooter(){
   const yr=new Date().getFullYear();
@@ -2989,22 +3124,76 @@ function homeFooter(){
     <p class="t3-foot-note">${tx("General information, not medical or legal advice. Facts are checked against official sources; each page shows when.","সাধারণ তথ্য, চিকিৎসা বা আইনি পরামর্শ নয়। তথ্য সরকারি উৎসের সাথে মিলিয়ে দেখা; প্রতিটি পাতায় তারিখ দেওয়া আছে।")} © ${bnNum(String(yr))} ${tx("NariPath","নারীপথ")}</p>
   </footer>`;
 }
+function homeScene(){
+  return `<svg class="np-scene" viewBox="0 0 320 190" aria-hidden="true" focusable="false" data-noread>
+    <defs><clipPath id="npSceneClip"><rect width="320" height="190" rx="24"/></clipPath></defs>
+    <g clip-path="url(#npSceneClip)">
+    <rect width="320" height="190" fill="#f6e3ca"/>
+    <circle cx="247" cy="43" r="26" fill="#f3b45d"/>
+    <path d="M0 117 Q48 81 96 105 T199 98 T320 92 V190 H0Z" fill="#b9c9a6"/>
+    <path d="M0 135 Q55 111 115 128 T224 121 T320 115 V190 H0Z" fill="#79a99c"/>
+    <path d="M0 156 Q71 131 128 151 T242 146 T320 143 V190 H0Z" fill="#458b82"/>
+    <path d="M205 107h62v27h-62z" fill="#e5ae70"/>
+    <path d="M197 108l39-28 39 28z" fill="#925548"/>
+    <path d="M229 115h13v19h-13z" fill="#755044"/>
+    <path d="M211 115h10v9h-10z" fill="#f8d69e"/>
+    <g fill="#427c67"><path d="M286 125l4-42 4 42z"/><path d="M290 84q-16-8-22 1 14-2 22 4-15 1-20 12 14-8 21-9-6-12 4-19 1 9-2 17 12-12 23-7-11 3-22 11 14-4 23 5-12-2-25-4z"/></g>
+    <g fill="none" stroke="#a6c9bb" stroke-width="2" stroke-linecap="round"><path d="M195 164q15-5 29 0m21 9q15-5 30 0m-82 9q9-3 18 0"/></g>
+    <g>
+      <path d="M49 165q4-39 28-53l37 1q27 14 34 52z" fill="#69458a"/>
+      <path d="M64 115q-11-26-3-50 8-27 34-30 29 0 38 27 8 22-2 57l-22 20-32-12z" fill="#9a527a"/>
+      <path d="M74 70q4-23 23-25 24 0 31 23l-5 21-47 5z" fill="#493345"/>
+      <path d="M78 68q12-2 23-13 8 10 24 15l-3 19q-4 19-22 24-18-5-22-23z" fill="#c98b63"/>
+      <path d="M89 105v14q11 12 23-1v-15q-12 14-23 2z" fill="#b87a56"/>
+      <path d="M82 77q5-3 10 0m15 0q5-3 10 0" fill="none" stroke="#5b3940" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="88" cy="81" r="1.8" fill="#493345"/><circle cx="112" cy="81" r="1.8" fill="#493345"/>
+      <path d="M96 96q5 4 10-1" fill="none" stroke="#8b5049" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="78" cy="91" r="3" fill="#f3bd63"/><circle cx="124" cy="91" r="3" fill="#f3bd63"/>
+      <path d="M65 114q8 22 29 40l-13 12H47q4-34 18-52z" fill="#b65c85"/>
+      <path d="M65 119q10 24 30 38" fill="none" stroke="#e3a079" stroke-width="3"/>
+      <path d="M66 139l36 9 36-12 13 28-46 14-45-16z" fill="#e7b86e"/>
+      <path d="M69 137q17 0 34 10v27q-17-9-38-11z" fill="#fff2d7"/>
+      <path d="M103 147q16-13 35-13l8 27q-25 2-43 13z" fill="#f7ddaa"/>
+      <path d="M103 147v27m-30-29q13 2 23 8m-25-2q12 2 24 8m15-8q12-8 23-9m-22 16q12-7 23-9" fill="none" stroke="#b78058" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M56 151q7-2 16 4l10 8q-7 6-17 1l-12-5zM143 148q9 0 12 6l-9 7-9 2q-5-4 1-9z" fill="#c98b63"/>
+    </g>
+    <g fill="none" stroke="#987252" stroke-width="2" stroke-linecap="round"><path d="M150 40q5-5 10 0 5-5 10 0m13-12q4-4 8 0 4-4 8 0"/></g>
+    <path d="M0 179q39-8 73 2t72-1 76 0 99-4v14H0z" fill="#356f68" opacity=".7"/>
+    </g>
+  </svg>`;
+}
+
+function quickHome(){
+  const links=[
+    ["#map","pin",K("Nearby services","কাছের সেবা"),K("Find offices","অফিস খুঁজুন")],
+    ["#allowances","piggy",K("Allowances","ভাতা"),K("Check options","কোন ভাতা পাবেন")],
+    ["#health","heart",K("Health","স্বাস্থ্য"),K("Care and guidance","যত্ন ও তথ্য")],
+    ["#area-3","law",K("Legal help","আইনি সহায়তা"),K("Know your rights","অধিকার জানুন")]
+  ];
+  return `<section class="section np-quick" aria-labelledby="quick-h">
+    <div class="t3-head"><h2 id="quick-h">${tx("Quick access","দ্রুত খুঁজুন")}</h2></div>
+    <div class="np-quick-grid">${links.map(([href,art,title,desc],i)=>`<a class="np-quick-link" href="${href}" style="--cat:var(--p${[4,5,2,3][i]})">
+      ${pic(art,"var(--cat)")}<span><b>${L(title)}</b><small>${L(desc)}</small></span>${icon("chev","chev")}</a>`).join("")}</div>
+  </section>`;
+}
+
 function viewHome(){
-  const h=new Date().getHours();
-  const greet=S.lang==="bn"?(h<5?"শুভ রাত্রি":h<12?"শুভ সকাল":h<16?"শুভ দুপুর":h<18?"শুভ বিকেল":h<20?"শুভ সন্ধ্যা":"শুভ রাত্রি"):(h<5?"Good night":h<12?"Good morning":h<18?"Good afternoon":"Good evening");
   const feat=[["#path","list",K("My Path","আমার পথ"),K("Your saved plans and services","আপনার সেভ করা পরিকল্পনা ও সেবা")],["#daily","hands",K("Everyday help","প্রতিদিনের সাহায্য"),K("Money, wages, scams, mind and more","টাকা, মজুরি, প্রতারণা, মন ও আরও")],["#camread","camera",K("Read with camera","ছবি তুলে পড়ুন"),K("Photo foreign writing, get it in Bangla","বিদেশি লেখার ছবি তুলুন, বাংলায় জানুন")],["#map","map",K("Support map","সহায়তার মানচিত্র"),K("Offices in all 64 districts","৬৪ জেলার অফিস")]];
   return `
-  <section class="t3-hero band" aria-labelledby="hero-h">
-    <p class="t3-greet">${greet}</p>
-    <h1 id="hero-h">${tx("Your path. Your support. Your possibilities.","আপনার পথ। আপনার সহায়তা। আপনার সম্ভাবনা।")}</h1>
-    <p class="t3-lede">${tx("Explore trusted information, discover available services and find guidance for different stages of life.","নির্ভরযোগ্য তথ্য জানুন, কাছের সেবা খুঁজে নিন, আর জীবনের প্রতিটি ধাপে পথ দেখুন।")}</p>
+  <section class="t3-hero np-hero" aria-labelledby="hero-h">
+    <div class="np-intro">
+      <p class="np-eyebrow">${tx("NariPath for Bangladesh","বাংলাদেশের নারীপথ")}</p>
+      <h1 id="hero-h">${tx("Find support, your way.","আপনার সহায়তা খুঁজুন")}</h1>
+      <p class="np-lede">${tx("Find trusted services and guidance in your own words.","নিজের ভাষায় নির্ভরযোগ্য সেবা ও তথ্য খুঁজে নিন।")}</p>
+    </div>
+    ${homeScene()}
     ${blHome()}
-    <div class="t3-art">${homeArt()}</div>
   </section>
   <div class="t3-sosbar" role="note"><span>${icon("callh")}<b>${tx("In danger right now?","এখনই বিপদে আছেন?")}</b></span><span class="t3-sosbar-btns"><a class="callbtn" href="tel:999" target="_top">${tx("Call","কল")} ${bnNum("999")}</a><button type="button" class="t3-jump" data-jump="help-h">${tx("All numbers","সব নম্বর")}</button></span></div>
   ${continueCard()}
+  ${quickHome()}
   <section class="section t3-sec" aria-labelledby="cat-h">
-    <div class="t3-head"><h2 id="cat-h">${tx("Support areas","সহায়তার বিষয়")}</h2><p>${tx("Choose an area to see guides, tools and services.","একটি বিষয় বেছে নিন: গাইড, টুল আর সেবা দেখুন।")}</p></div>
+    <div class="t3-head"><h2 id="cat-h">${tx("Explore support areas","সহায়তার বিষয় দেখুন")}</h2><p>${tx("Browse guides, tools and services by topic.","বিষয় অনুযায়ী গাইড, টুল ও সেবা দেখুন।")}</p></div>
     <div class="t3-cats">${CATS.map(catCard).join("")}</div>
   </section>
   <section class="section t3-sec t3-sos" aria-labelledby="help-h">
@@ -5207,7 +5396,7 @@ function startTour(force){
   if(TR.on) return;
   if(!force&&store.get("tour",0)) return;
   if(route()!=="home"){ location.hash="home"; }
-  TR.on=true; TR.i=0; TR.ret=document.activeElement; stopSpeech();
+  TR.on=true; TR.full=!!force; TR.i=0; TR.ret=document.activeElement; stopSpeech();
   let ov=document.getElementById("tour");
   if(!ov){ ov=document.createElement("div"); ov.id="tour"; ov.innerHTML=`<div class="tour-dim"></div><div class="tour-spot" aria-hidden="true"></div><div class="tour-bub" role="dialog" aria-modal="true" aria-labelledby="tour-h" aria-describedby="tour-b"></div>`; document.body.appendChild(ov); }
   ov.hidden=false; document.querySelector(".app").setAttribute("inert",""); document.documentElement.classList.add("touring");
@@ -5222,16 +5411,16 @@ function tourEnd(){
   window.scrollTo(0,0);
 }
 function tourShow(i){
-  const steps=TOUR.filter(s=>tourVisible(s.sel)); TR.steps=steps;
+  const steps=TR.full?TOUR.filter(s=>tourVisible(s.sel)):[TOUR[0]]; TR.steps=steps;
   i=Math.max(0,Math.min(i,steps.length-1)); TR.i=i; const s=steps[i], n=steps.length;
   const ov=document.getElementById("tour"), bub=ov.querySelector(".tour-bub"), spot=ov.querySelector(".tour-spot");
-  bub.innerHTML=`<div class="tour-top"><span class="small muted">${tx(`Step ${i+1} of ${n}`,`${num(n)}টির মধ্যে ${num(i+1)} নম্বর ধাপ`)}</span>
+  bub.innerHTML=`<div class="tour-top"><span class="small muted">${TR.full?tx(`Step ${i+1} of ${n}`,`${num(n)}টির মধ্যে ${num(i+1)} নম্বর ধাপ`):tx("Welcome","স্বাগতম")}</span>
       <button type="button" class="tour-say" data-tour="say" aria-label="${tx("Listen","শুনুন")}">${icon("speaker")}</button></div>
-    <h2 id="tour-h">${L(s.t)}</h2><p id="tour-b">${L(s.b)}</p>
+    <h2 id="tour-h">${L(s.t)}</h2><p id="tour-b">${TR.full?L(s.b):tx("Find support in Bangla or English. Use Exit to leave quickly, or open the full guide whenever you need it.","বাংলা বা ইংরেজিতে সহায়তা খুঁজুন। দ্রুত বের হতে ‘বের হোন’ চাপুন। প্রয়োজনে পুরো গাইড দেখুন।")}</p>
     ${s.lang?`<div class="set-seg tour-lang" role="group" aria-label="${tx("Language","ভাষা")}"><button type="button" data-tourlang="bn" aria-pressed="${S.lang==="bn"}">বাংলা</button><button type="button" data-tourlang="en" aria-pressed="${S.lang==="en"}">English</button></div>`:""}
     <div class="tour-dots" aria-hidden="true" data-noread>${steps.map((_,k)=>`<span class="${k===i?"on":""}"></span>`).join("")}</div>
-    <div class="tour-btns">${i>0?`<button type="button" class="btn ghost" data-tour="back">${tx("Back","আগের")}</button>`:`<button type="button" class="btn ghost" data-tour="skip">${tx("Skip","বাদ দিন")}</button>`}
-      <button type="button" class="btn primary" data-tour="${i===n-1?"done":"next"}">${i===0?tx("Start the guide","গাইড শুরু করুন"):i===n-1?tx("Start using NariPath","নারীপথ ব্যবহার শুরু করুন"):tx("Next","পরের")}</button></div>
+    <div class="tour-btns">${i>0?`<button type="button" class="btn ghost" data-tour="back">${tx("Back","আগের")}</button>`:`<button type="button" class="btn ghost" data-tour="${TR.full?"skip":"full"}">${TR.full?tx("Skip","বাদ দিন"):tx("Full guide","পুরো গাইড")}</button>`}
+      <button type="button" class="btn primary" data-tour="${i===n-1?"done":"next"}">${!TR.full?tx("Get started","শুরু করুন"):i===0?tx("Start the guide","গাইড শুরু করুন"):i===n-1?tx("Start using NariPath","নারীপথ ব্যবহার শুরু করুন"):tx("Next","পরের")}</button></div>
     ${i>0&&i<n-1?`<button type="button" class="tour-skip" data-tour="skip">${tx("Skip the guide","গাইড বাদ দিন")}</button>`:""}`;
   const el=s.sel&&document.querySelector(s.sel);
   if(el){ const fixed=getComputedStyle(el).position==="fixed"||el.closest("nav.tabs,header");
@@ -5259,7 +5448,7 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("[data-tour]"); const lg=e.target.closest("[data-tourlang]");
   if(lg&&TR.on){ S.lang=lg.dataset.tourlang; store.set("lang",S.lang); document.documentElement.lang=S.lang; render(); tourShow(TR.i); const f=document.querySelector(`[data-tourlang="${S.lang}"]`); if(f) f.focus(); return; }
   if(!b||!TR.on) return; const a=b.dataset.tour;
-  if(a==="next"){ stopSpeech(); tourShow(TR.i+1); } else if(a==="back"){ stopSpeech(); tourShow(TR.i-1); }
+  if(a==="full"){ TR.full=true; stopSpeech(); tourShow(0); } else if(a==="next"){ stopSpeech(); tourShow(TR.i+1); } else if(a==="back"){ stopSpeech(); tourShow(TR.i-1); }
   else if(a==="skip"||a==="done") tourEnd();
   else if(a==="say"){ const s=TR.steps[TR.i]; speakChunks(speechChunks(raw(s.t)+"।\n"+raw(s.b)),S.lang==="bn"?"bn":"en"); }
 });
@@ -6121,18 +6310,20 @@ const blSR=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
 function blComposer(where){
   const sr=!!blSR();
   return `<form class="bl-box" id="bl-form" role="search" data-where="${where}">
-    <label for="bl-q" class="bl-label">${pic(where==="home"?"ask":"mic","var(--primary)")}<span><b>${where==="home"?tx("What are you looking for today?","আজ আপনি কী খুঁজছেন?"):tx("What's going on? Just say it.","কী হয়েছে? নিজের মতো করে বলুন।")}</b><small>${tx("In Bangla, English or Banglish. NariPath finds the right help.","বাংলায়, ইংরেজিতে বা বাংলিশে। নারীপথ ঠিক সাহায্যটা খুঁজে দেবে।")}</small></span></label>
+    <label for="bl-q" class="bl-label">${pic(where==="home"?"ask":"mic","var(--primary)")}<span><b>${where==="home"?tx("Describe your situation","আপনার পরিস্থিতি লিখুন"):tx("What's going on? Just say it.","কী হয়েছে? নিজের মতো করে বলুন।")}</b><small>${where==="home"?tx("In Bangla, English or Banglish","বাংলায়, ইংরেজিতে বা বাংলিশে"):tx("In Bangla, English or Banglish. NariPath finds the right help.","বাংলায়, ইংরেজিতে বা বাংলিশে। নারীপথ ঠিক সাহায্যটা খুঁজে দেবে।")}</small></span></label>
     <div class="bl-row">
-      <textarea id="bl-q" rows="2" maxlength="400" placeholder="${tx("e.g. My husband takes my salary and beats me","যেমন: স্বামী আমার বেতন নিয়ে নেয়, মারধর করে")}" enterkeyhint="search">${esc(S.bl.q)}</textarea>
+      <textarea id="bl-q" rows="2" maxlength="400" placeholder="${where==="home"?tx("e.g. How do I apply for an allowance?","যেমন: কীভাবে ভাতার জন্য আবেদন করব?"):tx("e.g. My husband takes my salary and beats me","যেমন: স্বামী আমার বেতন নিয়ে নেয়, মারধর করে")}" enterkeyhint="search">${esc(S.bl.q)}</textarea>
       ${sr?`<button type="button" class="bl-mic ${S.bl.listening?"on":""}" id="bl-mic" aria-pressed="${S.bl.listening}" aria-label="${tx("Speak instead of typing","লেখার বদলে বলুন")}">${pic("mic","#fff")}</button>`:""}
     </div>
     <button type="submit" class="btn primary bl-go">${where==="home"?tx("Find help","সাহায্য খুঁজুন"):tx("Show my path","আমার পথ দেখান")} →</button>
-    <p class="bl-priv small">${icon("shield")}<span>${tx("What you write stays on this phone. It is not saved or sent anywhere.","যা লিখবেন তা এই ফোনেই থাকে। কোথাও সংরক্ষণ বা পাঠানো হয় না।")}${sr?" "+tx("If you use the microphone, your phone's browser turns speech into text.","মাইক ব্যবহার করলে ফোনের ব্রাউজার কথাকে লেখায় রূপ দেয়।"):""}</span></p>
+    <p class="bl-priv small">${icon("shield")}<span>${where==="home"?tx("Typed text stays on this device and is not saved.","লেখা এই ডিভাইসেই থাকে, সংরক্ষণ করা হয় না।"):tx("What you write stays on this phone. It is not saved or sent anywhere.","যা লিখবেন তা এই ফোনেই থাকে। কোথাও সংরক্ষণ বা পাঠানো হয় না।")}${sr?" "+(where==="home"?tx("Your browser may send microphone audio for transcription.","মাইকের কথা লেখায় রূপ দিতে ব্রাউজার অডিও পাঠাতে পারে।"):tx("If you use the microphone, your phone's browser turns speech into text.","মাইক ব্যবহার করলে ফোনের ব্রাউজার কথাকে লেখায় রূপ দেয়।")):""}</span></p>
   </form>`;
 }
 function blHome(){
   return `<div class="band-search bl-home">${blComposer("home")}
-    <div class="bl-ex" role="group" aria-label="${tx("Examples","উদাহরণ")}">${BL_EX.slice(0,4).map((e,i)=>`<button type="button" class="chip" data-blex="${i}">${L(e)}</button>`).join("")}</div>
+    <details class="np-examples"><summary>${tx("Try an example","উদাহরণ দেখুন")}</summary>
+      <div class="bl-ex" role="group" aria-label="${tx("Examples","উদাহরণ")}">${[2,4].map(i=>`<button type="button" class="chip" data-blex="${i}">${L(BL_EX[i])}</button>`).join("")}</div>
+    </details>
   </div>`;
 }
 function blTool(tl){
