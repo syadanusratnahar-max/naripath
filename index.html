@@ -7893,13 +7893,36 @@ async function crWorker(lang,vertical){
   const sv=crSaved(); if(!sv.includes(lang)){ sv.push(lang); store.set("ocrSaved",sv); }
   return w;
 }
+function crLanguage(value){
+  const key=String(value||"").trim().toLowerCase().split(/[-_ ]/)[0];
+  if(/^ar(?:abic|abi)?$/.test(key)) return "ar";
+  if(/^ja(?:panese|pan)?$/.test(key)) return "ja";
+  if(/^(?:zh|chinese|mandarin)$/.test(key)) return "zh";
+  if(/^(?:en|eng|english)$/.test(key)) return "en";
+  if(/^(?:fr|fra|fre|french)$/.test(key)) return "fr";
+  return "";
+}
+async function crDecode(blob){
+  if(typeof createImageBitmap==="function"){
+    try{ return await createImageBitmap(blob,{imageOrientation:"from-image"}); }catch(e){}
+    try{ return await createImageBitmap(blob); }catch(e){}
+  }
+  const url=URL.createObjectURL(blob);
+  try{
+    return await new Promise((resolve,reject)=>{
+      const img=new Image(); img.onload=()=>resolve(img); img.onerror=()=>reject(new Error("photo")); img.src=url;
+    });
+  } finally { URL.revokeObjectURL(url); }
+}
 async function crLoad(src){
   // a File/Blob from the camera or gallery, or a sample's address → colour canvas, then the crop step
   try{
-    const blob=typeof src==="string"?await (await fetch(src)).blob():src;
-    let bmp; try{ bmp=await createImageBitmap(blob,{imageOrientation:"from-image"}); }catch(e){ bmp=await createImageBitmap(blob); }
+    const response=typeof src==="string"?await fetch(src):null;
+    if(response&&!response.ok) throw new Error("photo");
+    const blob=response?await response.blob():src;
+    const bmp=await crDecode(blob);
     const s=Math.min(1,1600/Math.max(bmp.width,bmp.height)), w=Math.round(bmp.width*s), h=Math.round(bmp.height*s);
-    const c=document.createElement("canvas"); c.width=w; c.height=h; c.getContext("2d").drawImage(bmp,0,0,w,h);
+    const c=document.createElement("canvas"); c.width=w; c.height=h; c.getContext("2d").drawImage(bmp,0,0,w,h); if(bmp.close) bmp.close();
     const pv=document.createElement("canvas"), ps=Math.min(1,900/Math.max(w,h)); pv.width=Math.round(w*ps); pv.height=Math.round(h*ps);
     pv.getContext("2d").drawImage(c,0,0,pv.width,pv.height);
     const full=pv.toDataURL("image/jpeg",0.8);
@@ -7981,22 +8004,25 @@ async function crOffline(gray,lang){
   CR.hits=crSettle(pool.concat(best?best.hits:[]));
   CR.text=shown&&(CR.hits.length||shown.conf>=60)?crTidy(shown.text,lang):""; // unsure readings with no known word are noise
 }
-async function crRun(full,forceOnline){
+async function crRun(full,useOnline){
   if(CR.busy||!CR.cv) return;
   const lang=crLangNow(), box=full?{x:0,y:0,w:1,h:1}:(CR.box||{x:0,y:0,w:1,h:1});
   Object.assign(CR,{stage:"",busy:true,step:0,steps:0,lang,text:"",hits:null,tr:null,err:"",online:null,via:"",note:"",word:null});
   CR.img=crJPEG(CR.cv,box); crDraw();
   CR.box=box; CR.fullRun=!!full;
-  if(crOnlineOK()||(forceOnline&&crURL()&&navigator.onLine!==false)){
+  if(useOnline&&crOnlineOK()){
     CR.via="online"; crDraw();
     try{
-      const j=await crPost("/read",{image:crJPEG(CR.cv,box),lang});
-      const src=CR_LANGS[j.lang]?j.lang:lang;
-      CR.lang=src; CR.text=crTidy(j.original||"",src); CR.online={bangla:String(j.bangla||"").trim(),english:String(j.english||"").trim()};
+      const j=await crPost("/read",{image:crJPEG(CR.cv,box),lang},25000);
+      if(!j||typeof j.original!=="string"||!j.original.trim()) throw new Error("empty reading");
+      const src=crLanguage(j.lang)||lang;
+      CR.lang=src; CR.text=crTidy(j.original,src); CR.online={bangla:String(j.bangla||"").trim(),english:String(j.english||"").trim()};
+      if(!CR.text) throw new Error("empty reading");
+      if(!CR.online.bangla) CR.note="translation";
       CR.hits=crMatch(CR.text,src);
       if(!CR.text&&!CR.online.bangla) CR.hits=[];
       CR.busy=false; crDone(); return;
-    }catch(e){ CR.note="fallback"; CR.online=null; }
+    }catch(e){ CR.note="fallback"; CR.online=null; CR.lang=lang; CR.text=""; CR.hits=null; }
   }
   CR.via="offline"; crDraw();
   try{ await crOffline(crGray(CR.cv,box),lang); }catch(e){ CR.err=String(e&&e.message||e); }
@@ -8118,8 +8144,9 @@ function crCropHTML(){
   return `<section class="cr-sec"><h2>${tx("3. Put the box round the writing","৩. লেখার চারপাশে বক্স দিন")}</h2>
   <p class="small">${tx("Drag the box or its corners so it holds only the writing you want. A tight box reads much better.","বক্স বা তার কোণ টেনে শুধু যে লেখাটা চান সেটার চারপাশে রাখুন। ঠিকমতো বক্স দিলে অনেক ভালো পড়া যায়।")}</p>
   <div class="cr-crop" id="cr-crop"><img src="${CR.full||CR.img}" alt="${tx("Your photo","আপনার ছবি")}" draggable="false"><div class="cr-box" id="cr-box" style="left:${pc(b.x)};top:${pc(b.y)};width:${pc(b.w)};height:${pc(b.h)}">${["nw","ne","sw","se"].map(k=>`<span class="cr-h cr-${k}" data-h="${k}"></span>`).join("")}</div></div>
-  <div class="cr-row"><button type="button" class="btn primary cr-big" data-cr="run">${tx("Read this part","এই অংশটা পড়ুন")}</button><button type="button" class="btn" data-cr="full">${tx("Read the whole photo","পুরো ছবি পড়ুন")}</button><button type="button" class="btn" data-cr="newphoto">${tx("New photo","নতুন ছবি")}</button></div>
-  <p class="small cr-via">${crOnlineOK()?tx("Online: the box is sent to NariPath's translation service and comes back in Bangla. It is not kept.","অনলাইন: বক্সের অংশটা নারীপথের অনুবাদ সেবায় যাবে, বাংলা হয়ে ফিরবে। কোথাও রাখা হয় না।"):tx("Offline: read on this phone.","অফলাইন: এই ফোনেই পড়া হবে।")}</p></section>`;
+  <div class="cr-row"><button type="button" class="btn primary cr-big" data-cr="run">${crOnlineOK()?tx("Read this part online","এই অংশ অনলাইনে পড়ুন"):tx("Read this part","এই অংশটা পড়ুন")}</button><button type="button" class="btn" data-cr="full">${crOnlineOK()?tx("Read whole photo online","পুরো ছবি অনলাইনে পড়ুন"):tx("Read the whole photo","পুরো ছবি পড়ুন")}</button><button type="button" class="btn" data-cr="newphoto">${tx("New photo","নতুন ছবি")}</button></div>
+  ${crOnlineOK()?`<div class="cr-row"><button type="button" class="btn" data-cr="device">${tx("Read this part on this device","এই অংশ এই ডিভাইসে পড়ুন")}</button><button type="button" class="btn" data-cr="devicefull">${tx("Read whole photo on this device","পুরো ছবি এই ডিভাইসে পড়ুন")}</button></div>`:""}
+  <p class="small cr-via">${crOnlineOK()?tx("Online reading sends the selected photo area to NariPath’s translation service. Whole-photo reading sends the entire image. Choose on-device reading to keep the photo here.","অনলাইনে পড়লে নির্বাচিত অংশ নারীপথের অনুবাদ সেবায় যাবে। পুরো ছবি পড়লে সম্পূর্ণ ছবিটি যাবে। ছবি এখানে রাখতে ডিভাইসে পড়ুন বাছুন।"):tx("Offline: read on this phone.","অফলাইন: এই ফোনেই পড়া হবে।")}</p></section>`;
 }
 function crOut(){
   if(CR.err&&!CR.busy) return `<div class="cr-card cr-warn" role="alert"><b>${tx("Could not read the photo","ছবিটা পড়া গেল না")}</b><p>${CR.err==="photo"?tx("This file could not be opened as a photo. Try another one.","এই ফাইলটা ছবি হিসেবে খোলা গেল না। অন্য একটা দিন।"):CR.err==="engine"||/fetch|network|load/i.test(CR.err)?tx("The reading files are not on this phone yet. Connect to the internet once and tap “Save for reading without internet”.","পড়ার ফাইল এখনও ফোনে নেই। একবার ইন্টারনেট চালু করে “ইন্টারনেট ছাড়া পড়ার জন্য সেভ করুন” চাপুন।"):tx("Please try again with another photo.","অন্য একটা ছবি দিয়ে আবার চেষ্টা করুন।")}</p></div>`;
@@ -8137,6 +8164,7 @@ function crOut(){
   h+=`<p class="small cr-via">${CR.via==="online"?tx("Read and translated online.","অনলাইনে পড়া ও অনুবাদ করা হয়েছে।"):tx("Read on this phone (offline).","এই ফোনেই পড়া হয়েছে (অফলাইন)।")}</p>`;
   const tryOnline=CR.via!=="online"&&crURL()&&navigator.onLine!==false?`<button type="button" class="btn primary" data-cr="tryonline">${tx("Try again online (reads handwriting and any writing)","অনলাইনে আবার চেষ্টা করুন (হাতের লেখা সহ সব পড়ে)")}</button>`:"";
   if(tryOnline&&(CR.text||hits.length)) h+=`<div class="cr-row">${tryOnline}</div>`;
+  if(CR.note==="translation") h+=`<p class="small cr-via" role="status">${tx("The service read the text but did not return a Bangla translation. You can try translating the text again.","সেবা লেখাটি পড়েছে, তবে বাংলা অনুবাদ দেয়নি। লেখাটি আবার অনুবাদ করে দেখতে পারেন।")}</p>`;
   if(CR.note==="fallback") h+=`<p class="small cr-via" role="status">${tx("The online translation could not be reached, so the phone read it offline.","অনলাইন অনুবাদে পৌঁছানো যায়নি, তাই ফোনেই পড়া হলো।")}</p>`;
   if(!CR.text&&!hits.length&&!bn){
     return h+`<div class="cr-card cr-warn" role="status"><b>${tx("No writing found","কোনো লেখা পাওয়া যায়নি")}</b><ul class="cr-tips"><li>${tx(`Is the writing ${raw(L.t)}? Change the language above if not.`,`লেখাটা কি ${raw(L.t)}? না হলে ওপরে ভাষা বদলান।`)}</li><li>${tx("Put the box tightly round the writing.","বক্সটা লেখার চারপাশে কাছাকাছি দিন।")}</li><li>${tx("Take the photo in good light, straight on, from close.","ভালো আলোতে, সোজা করে, কাছ থেকে ছবি তুলুন।")}</li></ul><div class="cr-row">${tryOnline}<button type="button" class="btn" data-cr="recrop">${tx("Change the box","বক্স বদলান")}</button></div></div>`;
@@ -8177,7 +8205,7 @@ function viewCamRead(){
   <section class="section"><h2>${tx("1. Which language is it?","১. লেখাটা কোন ভাষায়?")}</h2>
     <div class="cr-langs" role="radiogroup" aria-label="${tx("Language of the writing","লেখার ভাষা")}">${Object.entries(CR_LANGS).map(([k,L])=>`<button type="button" role="radio" aria-checked="${k===l}" class="cr-lang${k===l?" on":""}" data-crlang="${k}"><b lang="${k}">${L.n}</b><span>${esc(raw(L.t))}</span></button>`).join("")}</div>
     <p id="cr-pack" class="cr-pack">${crPack()}</p>
-    ${crURL()?`<p class="small cr-via">${tx("With internet, NariPath translates the photo online (best). Without internet, it reads it on this phone. The photo is not kept.","ইন্টারনেট থাকলে নারীপথ ছবিটা অনলাইনে অনুবাদ করে (সবচেয়ে ভালো)। ইন্টারনেট না থাকলে এই ফোনেই পড়ে। ছবি কোথাও রাখা হয় না।")}</p>`:""}
+    ${crURL()?`<p class="small cr-via">${tx("Choose online reading to send the photo to the translation service, or read on this device. On-device reading may need an initial download.","ইন্টারনেট থাকলে নারীপথ ছবিটা অনলাইনে অনুবাদ করে (সবচেয়ে ভালো)। ইন্টারনেট না থাকলে এই ফোনেই পড়ে। ছবি কোথাও রাখা হয় না।")}</p>`:""}
   </section>
   <section class="section"><h2>${tx("2. Take a photo","২. ছবি তুলুন")}</h2>
     <div class="cr-row"><button type="button" class="btn primary cr-big" data-cr="camera">${icon("camera")}${tx("Take a photo","ছবি তুলুন")}</button><button type="button" class="btn" data-cr="pick">${tx("Choose from gallery","গ্যালারি থেকে নিন")}</button></div>
@@ -8237,8 +8265,10 @@ document.addEventListener("click",e=>{
   const a=b.dataset.cr;
   if(a==="camera"||a==="newphoto") document.getElementById("cr-cam").click();
   else if(a==="pick") document.getElementById("cr-file").click();
-  else if(a==="run") crRun(false);
-  else if(a==="full") crRun(true);
+  else if(a==="run") crRun(false,crOnlineOK());
+  else if(a==="full") crRun(true,crOnlineOK());
+  else if(a==="device") crRun(false,false);
+  else if(a==="devicefull") crRun(true,false);
   else if(a==="tryonline"){ if(CR.cv){ const b0=CR.box; CR.stage="crop"; CR.box=b0; crRun(!!CR.fullRun,true); } }
   else if(a==="recrop"){ if(CR.cv){ CR.stage="crop"; CR.hits=null; CR.word=null; crDraw(); } }
   else if(a==="translate") crTranslate();
