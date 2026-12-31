@@ -2419,6 +2419,106 @@ main#view .np-guide-heading{min-height:clamp(170px,22vw,270px);padding:24px clam
   .np-dash-side nav{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
+/* Responsive navigation and reading width */
+.app{display:flex!important;flex-direction:column;align-items:stretch!important;max-width:none!important;width:100%;border:0!important;min-width:0}
+main#view{width:100%;max-width:1200px!important;margin:0 auto;min-width:0;padding:24px clamp(16px,3vw,36px) 96px!important}
+header.top{width:100%;min-width:0;gap:12px}
+.np-topnav a{display:inline-flex;align-items:center;gap:6px}
+.np-topnav a svg{width:18px;height:18px;flex:none}
+.ia-heading{margin:0 0 16px}
+.ia-heading h1{margin:0 0 6px!important}
+.ia-heading p{color:var(--muted);margin:0}
+.ia-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ia-card{display:flex;flex-direction:column;gap:5px;min-width:0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);text-decoration:none;text-align:left;font:inherit;cursor:pointer}
+.ia-card:hover,.ia-card:focus-visible{border-color:var(--primary)}
+.ia-card b{color:var(--primary);font-size:1.05rem}
+.ia-card span{color:var(--muted);font-size:.92rem;line-height:1.5}
+@media(min-width:1100px){
+ header.top{display:flex!important;flex-wrap:nowrap!important;padding:10px max(20px,calc((100vw - 1200px)/2 + 24px))!important}
+ header.top .np-topnav{display:flex!important;align-items:center;gap:3px;margin:0 auto}
+ header.top .np-topnav a{padding:9px 8px;font-size:.93rem}
+ header.top .top-right{margin-left:0!important}
+ nav.tabs{display:none!important}
+}
+@media(max-width:1099px){
+ header.top .np-topnav{display:none!important}
+ nav.tabs{display:grid!important;position:fixed!important;top:auto!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;transform:none!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;padding:4px 4px calc(4px + env(safe-area-inset-bottom))!important}
+ nav.tabs a{min-width:0;min-height:52px}
+ nav.tabs a svg{width:22px;height:22px}
+ main#view{padding-bottom:96px!important}
+}
+@media(min-width:1100px) and (max-width:1199px){
+ header.top{gap:8px!important;padding-inline:12px!important}
+ header.top .np-topnav a{padding:8px 6px;font-size:.88rem}
+ header.top .np-topnav a svg{display:none}
+}
+@media(max-width:700px){
+ .ia-cards{grid-template-columns:minmax(0,1fr)}
+ main#view{padding-top:16px!important}
+}
+
+.ia-welcome{max-width:780px;width:100%;display:flex;flex-direction:column;gap:9px}
+.ia-welcome h1,.ia-welcome p,.ia-block h2,.ia-block p{margin:0!important}
+.ia-welcome>p:not(.ia-kicker),.ia-block>p{color:var(--muted)}
+.ia-kicker{font-size:.85rem;font-weight:700;color:var(--primary);letter-spacing:.035em}
+.ia-home-search{width:100%;margin:10px 0 0!important;display:flex;align-items:center;gap:10px}
+.ia-home-search input{min-width:0;flex:1;width:0!important}
+.ia-home-search .btn{flex:none}
+.ia-block{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ia-topics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.ia-topic{display:flex;align-items:center;gap:10px;min-height:76px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);text-decoration:none;min-width:0}
+.ia-topic svg{width:27px;height:27px;color:var(--primary);flex:none}
+.ia-topic:hover,.ia-card:hover{border-color:var(--primary)}
+.ia-task-grid,.ia-split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ia-task,.ia-action,.ia-links a{font:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--primary);font-weight:600;text-decoration:none;cursor:pointer;text-align:center}
+.ia-action{background:var(--primary);border-color:var(--primary);color:var(--surface)}
+.ia-links,.ia-section-title,.ia-urgent{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.ia-section-title,.ia-urgent{justify-content:space-between}
+.ia-split{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ia-split>section,.ia-urgent,.ia-progress{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surface)}
+.ia-split .ia-action{align-self:flex-start}
+.ia-progress{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.ia-progress .btn{margin-left:auto}
+@media(max-width:900px){
+ .ia-topics{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ia-task-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .ia-topics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ia-split{grid-template-columns:minmax(0,1fr)}
+ .ia-topic{min-height:60px;padding:9px;gap:7px;font-size:.9rem}
+ .ia-home-search{gap:5px;padding:6px!important}
+ .ia-home-search .btn{padding:7px 10px}
+ .ia-task{font-size:.9rem;padding:8px}
+}
+.ia-breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:7px;color:var(--muted);font-size:.9rem;line-height:1.5}
+.ia-breadcrumb a{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.ia-breadcrumb [aria-current]{overflow-wrap:anywhere}
+.ia-related{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:16px}
+.ia-related .ia-back{align-self:flex-start;color:var(--primary);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+main#view:has(.ia-breadcrumb) a.back[data-bk]{display:none!important}
+.ia-page-summary{color:var(--muted);line-height:1.6}
+main#view .btn.primary{background:var(--primary)!important;border-color:var(--primary)!important;color:var(--surface)!important}
+.ia-journey-links{padding:10px 0;border-bottom:1px solid var(--line)}
+main#view[data-ia-type="article"]{max-width:820px!important}
+main#view[data-ia-type="tool"]{max-width:940px!important}
+main#view[data-ia-type="learning"]{max-width:1050px!important}
+main#view[data-ia-type="support"]{max-width:1100px!important}
+main#view[data-ia-type="resource"]{max-width:940px!important}
+main#view[data-ia-type="article"] .guide-steps{display:flex;flex-direction:column;gap:12px}
+main#view[data-ia-type="article"] .np-guide-heading{min-height:0}
+main#view [id^="set-"],main#view [id^="path-"],main#view [id^="plan-"]{scroll-margin-top:90px}
+@media(min-width:1100px){
+ main#view[data-ia-type="directory"] .np-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ main#view .ia-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+ header.top .np-profile-link{display:none!important}
+}
+@media(max-width:600px){
+ .ia-breadcrumb{font-size:.82rem}
+ .ia-journey-links a{flex:1 1 40%;font-size:.9rem}
+ .ia-related .ia-links a{flex:1 1 auto}
+}
+
 </style>
 </head>
 <body>
@@ -3516,11 +3616,11 @@ function npBotanical(){ return `<svg class="np-botanical" viewBox="0 0 100 100" 
   const items=progressItems(), total=items.reduce((n,x)=>n+x.total,0), done=items.reduce((n,x)=>n+x.done,0), pct=total?Math.round(done/total*100):0;
   const name=S.hide&&!S.revealed?"":npName;
   const path=S.hide&&!S.revealed?null:Object.keys(S.paths).map(byId).find(Boolean), cat=path?CATS.find(c=>c.id===path.p):null;
-  const href=cat?cat.r:"#health", label=cat?raw(PILLARS.find(p=>p.id===cat.id)):tx("Health & wellbeing","স্বাস্থ্য ও সুস্থতা");
-  return `<section class="np-dash-welcome"><div><p class="np-eyebrow">${tx("My Pathway","আমার পথ")}</p><h1>${name?esc(tx("Hello, ","স্বাগতম, ")+name):tx("Your pathway","আপনার পথ")}</h1><p class="muted">${tx("Keep your resources and next steps together.","দরকারি সেবা ও পরবর্তী ধাপ একসঙ্গে রাখুন।")}</p></div><div class="np-progress"><b>${tx("Your progress","আপনার অগ্রগতি")}</b><span>${num(done)} / ${num(total)} ${tx("steps","ধাপ")} · ${num(pct)}%</span><span class="progress"><i style="width:${pct}%"></i></span></div></section>
-   <section class="np-path-feature"><div><p class="np-eyebrow">${tx("Explore your pathway","আপনার পথ দেখুন")}</p><h2>${esc(label)}</h2><p>${tx("Find guidance and support for this area.","এই বিষয়ে তথ্য ও সহায়তা খুঁজুন।")}</p><a class="np-solid" href="${href}">${tx("View details","বিস্তারিত দেখুন")} ${icon("chev","chev")}</a></div>${npArtwork("dashboard","np-feature-img")}</section>
+  const href=cat?cat.r:"#navigator", label=cat?raw(PILLARS.find(p=>p.id===cat.id)):tx("Choose a starting point","শুরু করার বিষয় বেছে নিন");
+  return `<section class="np-dash-welcome"><div><p class="np-eyebrow">${tx("My Journey","আমার যাত্রা")}</p><h1>${name?esc(tx("Hello, ","স্বাগতম, ")+name):tx("My Journey","আমার যাত্রা")}</h1><p class="muted">${tx("Keep your resources and next steps together.","দরকারি সেবা ও পরবর্তী ধাপ একসঙ্গে রাখুন।")}</p></div><div class="np-progress"><b>${tx("Your progress","আপনার অগ্রগতি")}</b><span>${num(done)} / ${num(total)} ${tx("steps","ধাপ")} · ${num(pct)}%</span><span class="progress"><i style="width:${pct}%"></i></span></div></section>
+   <section class="np-path-feature"><div><p class="np-eyebrow">${tx("Explore your pathway","আপনার পথ দেখুন")}</p><h2>${esc(label)}</h2><p>${(cat?tx("Find guidance and support for this area.","এই বিষয়ে তথ্য ও সহায়তা খুঁজুন।"):tx("Choose a situation to find relevant steps and services.","প্রাসঙ্গিক ধাপ ও সেবা খুঁজতে একটি পরিস্থিতি বেছে নিন।"))}</p><a class="np-solid" href="${href}">${(cat?tx("View details","বিস্তারিত দেখুন"):tx("Find a plan","পরিকল্পনা খুঁজুন"))} ${icon("chev","chev")}</a></div>${npArtwork("dashboard","np-feature-img")}</section>
    <section class="np-dash-section"><h2>${tx("Quick actions","দ্রুত কাজ")}</h2><div class="np-quick-actions">${[["explore","search",tx("Explore resources","সেবা খুঁজুন")],["check","check",tx("Check options","সুযোগ যাচাই")],["library","book",tx("My Library","আমার লাইব্রেরি")],["people","callh",tx("Find support","সহায়তা খুঁজুন")]].map(([r,ic,l])=>`<a href="#${r}">${icon(ic)}<span>${l}</span></a>`).join("")}</div></section>
-   <section class="np-dash-section"><div class="np-section-head"><h2>${tx("Recommended guides","প্রস্তাবিত গাইড")}</h2><a href="#stories">${tx("See all","সব দেখুন")} ${icon("chev","chev")}</a></div><div class="np-card-grid">${["health","career","rights"].map(guideById).filter(Boolean).map(npGuideCard).join("")}</div></section>`;
+   <section class="np-dash-section"><div class="np-section-head"><h2>${tx("Recommended guides","প্রস্তাবিত গাইড")}</h2><a href="#guides">${tx("See all","সব দেখুন")} ${icon("chev","chev")}</a></div><div class="np-card-grid">${["health","career","rights"].map(guideById).filter(Boolean).map(npGuideCard).join("")}</div></section>`;
  }
  function npLibrary(onlyResources=false){
   const guides=npSavedGuides.map(guideById).filter(Boolean), resources=S.saved.map(byId).filter(Boolean);
@@ -3552,7 +3652,7 @@ function npBotanical(){ return `<svg class="np-botanical" viewBox="0 0 100 100" 
  function npGuideMatches(){
   if(S.district||S.cost||S.status||S.stage)return [];
   const q=S.q.trim().toLowerCase();
-  return GUIDES.filter(g=>(!S.pillar||g.p===S.pillar)&&(!q||[g.title.en,g.title.bn,g.intro.en,g.intro.bn].join(" ").toLowerCase().includes(q)));
+  return GUIDES.filter(g=>(!S.pillar||g.p===S.pillar)&&(!q||iaMatch(q,[g.title.en,g.title.bn,g.intro.en,g.intro.bn])));
  }
  function viewWarmExplore(){
   const list=filtered(), guides=npGuideMatches();
@@ -3562,7 +3662,7 @@ function npBotanical(){ return `<svg class="np-botanical" viewBox="0 0 100 100" 
    <form class="search" id="ex-search" role="search">${icon("search")}<input id="ex-q" type="search" value="${esc(S.q)}" placeholder="${t("searchPh")}" aria-label="${t("searchPh")}"></form>
    <div class="np-filter-tabs" role="group">${[["all",tx("All","সব")],["guides",tx("Guides","গাইড")],["services",tx("Services","সেবা")]].map(([k,l])=>`<button type="button" data-np-dir-tab="${k}" aria-pressed="${npDirTab===k}">${l}</button>`).join("")}</div></div>${npBotanical()}</section>
    <details class="np-mobile-categories" ${S.pillar?"open":""}><summary>${tx("Categories","বিষয়")}</summary><div class="np-category-side">${categories.map(([id,l,ic])=>`<button type="button" data-fp="${id}" aria-pressed="${S.pillar===id}">${icon(ic)}<span>${l}</span></button>`).join("")}</div></details><div class="np-directory-layout"><aside class="np-category-side"><h2>${tx("Categories","বিষয়")}</h2>${categories.map(([id,l,ic])=>`<button type="button" data-fp="${id}" aria-pressed="${S.pillar===id}">${icon(ic)}<span>${l}</span></button>`).join("")}</aside>
-   <div class="np-directory-results">
+   <div class="np-directory-results">${iaSearchExtras()}
     <details class="np-filter-details" ${S.district||S.cost||S.status||S.stage?"open":""}><summary>${tx("Filter services","সেবা বাছাই")}</summary><div class="sel-row">
      <label for="f-district">${t("district")}<select id="f-district"><option value="">${t("anyDistrict")}</option>${districtOptions(S.district,true)}</select></label>
      <label for="f-cost">${t("costL")}<select id="f-cost"><option value="">${t("anyCost")}</option>${["free","paid","unknown"].map(c=>`<option value="${c}" ${S.cost===c?"selected":""}>${t(c)}</option>`).join("")}</select></label>
@@ -3571,7 +3671,7 @@ function npBotanical(){ return `<svg class="np-botanical" viewBox="0 0 100 100" 
     ${S.pillar===2?periodBanner()+ezBanner("calm")+ezBanner("iron"):""}${S.pillar===4?ezBanner("online"):""}${S.pillar===5?ezBanner("money")+ezBanner("wages"):""}
     ${S.district&&S.district!=="nationwide"&&!LOCAL_COUNT[S.district]?`<p class="note">${t("noLocal").replace("{d}",L(DISTRICTS[S.district]))}</p>`:""}
     ${showG&&guides.length?`<section class="np-result-section"><h2>${tx("Guides","গাইড")}</h2><div class="np-card-grid">${guides.map(npGuideCard).join("")}</div></section>`:""}
-    ${showR?`<section class="np-result-section"><h2 id="res-count">${num(list.length)} ${t("results")}</h2>${list.length?`<div class="np-card-grid">${list.map(npResourceCard).join("")}</div>`:`<div class="card"><p>${t("noResults")}</p><button type="button" class="btn" data-reset="1">${t("clearFilters")}</button></div>`}</section>`:""}
+    ${showR?`<section class="np-result-section"><h2 id="res-count">${num(list.length)} ${t("results")}</h2>${list.length?`<div class="np-card-grid">${list.map(npResourceCard).join("")}</div>`:`<div class="card"><p>${t("noResults")}</p><p>${tx("Try a shorter search or clear the filters to browse all services.","ছোট করে খুঁজুন অথবা সব সেবা দেখতে ফিল্টার সরান।")}</p><button type="button" class="btn" data-reset="1">${t("clearFilters")}</button></div>`}</section>`:""}
     ${showG&&!showR&&!guides.length?`<div class="card"><p>${t("noResults")}</p><button type="button" class="btn" data-reset="1">${t("clearFilters")}</button></div>`:""}
    </div></div>`;
  }
@@ -3747,12 +3847,12 @@ function filtered(){
   const q=S.q.trim().toLowerCase();
   return R.filter(r=>
     (!S.pillar || r.p===S.pillar) &&
-    (!r.office || (S.district && r.loc===S.district)) &&
+    (!r.office || !!q || (S.district && r.loc===S.district)) &&
     (!S.district || r.loc===S.district || (S.district!=="nationwide" && r.loc==="nationwide")) &&
     (!S.cost || r.cost===S.cost) &&
     (!S.status || statusOf(r)===S.status) &&
     (!S.stage || r.stages.includes(S.stage)) &&
-    (!q || [r.name.en,r.name.bn,r.org.en,r.org.bn,r.desc.en,r.desc.bn].join(" ").toLowerCase().includes(q))
+    (!q || iaMatch(q,[r.name.en,r.name.bn,r.org.en,r.org.bn,r.desc.en,r.desc.bn]))
   );
 }
 
@@ -3907,6 +4007,7 @@ function viewPath(){
   const saved=S.saved.map(byId).filter(Boolean);
   return `
   ${npPathIntro()}
+  ${iaJourneyLinks()}
   ${S.flash?`<p class="card small" role="status">${S.flash}</p>`:""}
   ${(()=>{ const it=progressItems(); const tot=it.reduce((a,x)=>a+x.total,0), dn=it.reduce((a,x)=>a+x.done,0);
     return `<section class="tiles dash">
@@ -4109,7 +4210,7 @@ function planBlock(sit){
 }
 function viewNavigator(){
   const N=S.nav, sit=SITUATIONS.find(s=>s.id===N.sit);
-  if(!sit){ try{ history.replaceState(null,"","#home"); }catch(e){} return viewHome(); }
+  if(!sit)return iaNavigator();
   const head=backLink("#home",t("back"));
   if(!N.done){
     return `<section class="section">${head}
@@ -8911,7 +9012,7 @@ function pageBar(){
   pb.hidden=false;
 }
 function afterRender(r,fk){
-  navTitle(); pageBar();
+  navTitle();
   const view=document.getElementById("view"), h1=view.querySelector("h1");
   document.title=(h1?h1.innerText.trim()+" · ":"")+"NariPath";
   const sk=document.getElementById("skip"); if(sk) sk.textContent=S.lang==="bn"?"মূল অংশে যান":"Skip to main content";
@@ -8937,23 +9038,19 @@ function render(){
   if(fn){ let framed=false; try{framed=window.self!==window.top}catch(e){framed=true}
     if(framed){ fn.hidden=false; fn.innerHTML=`<span>${S.lang==="bn"?"কল ও বাংলা ভয়েস ঠিকমতো চালাতে ফোনের ব্রাউজারে খুলুন:":"For calling and Bangla voice, open NariPath in your phone browser:"} <b>syadanusratnahar-max.github.io/naripath</b> ${copyBtn("https://syadanusratnahar-max.github.io/naripath/").replace(t("copyNum")+"</button>",(S.lang==="bn"?"লিংক কপি":"Copy link")+"</button>")}</span><button type="button" id="frame-close" aria-label="${t("dismiss")}">✕</button>`; } }
   setListenUI();
-  const tab = (r==="path"||r==="apps"||r==="library"||r==="saved"||r==="profile") ? "path" : (r==="more"||r==="tools"||r==="learn"||r==="words"||r==="study"||r==="tutor"||r.startsWith("tutor-")||r.startsWith("g-")||r==="lang"||r.startsWith("lang-")||r==="about"||r==="gaps"||r==="settings") ? "more" : r==="home"||r==="bolo" ? "home" : "explore";
-  const TABS=[["home","home"],["explore","search"],["path","list"],["more","more"]];
-  const ti=Math.max(0,TABS.findIndex(([k])=>k===tab));
-  const prevTi = typeof window.__ti==="number" ? window.__ti : ti;
-  document.getElementById("tabs").innerHTML = `<span class="pill" style="transform:translateX(${prevTi*100}%)"></span>` + TABS
-    .map(([k,ic])=>`<a href="#${k}" ${tab===k?'aria-current="page"':""}>${icon(ic)}<span>${k==="more"?tx("More","আরও"):k==="explore"?tx("Search","খুঁজুন"):t(k)}</span></a>`).join("");
-  window.__ti=ti;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{const p=document.querySelector("nav.tabs .pill"); if(p) p.style.transform=`translateX(${ti*100}%)`;}));
+  iaUpdateNav(r);
   let html;
-  if(r==="explore") html=viewWarmExplore();
-  else if(r==="path") html=npDashShell(viewPath(),"path");
-  else if(r==="library") html=npDashShell(npLibrary(),"library");
-  else if(r==="saved") html=npDashShell(npLibrary(true),"saved");
-  else if(r==="profile") html=npDashShell(npProfile(),"profile");
+  if(r==="home") html=iaHome();
+  else if(r==="learn") html=iaLearning();
+  else if(iaNewRoute(r)) html=iaPage(r);
+  else if(r==="explore") html=viewWarmExplore();
+  else if(r==="path") html=viewPath();
+  else if(r==="library") html=npLibrary();
+  else if(r==="saved") html=npLibrary(true);
+  else if(r==="profile") html=npProfile();
   else if(r==="stories") html=npStories();
   else if(r==="about") html=viewAbout();
-  else if(r==="settings") html=npDashShell(viewSettings(),"settings");
+  else if(r==="settings") html=viewSettings();
   else if(r==="more") html=viewMore();
   else if(r==="gaps") html=viewGaps();
   else if(r==="navigator") html=viewNavigator();
@@ -8997,11 +9094,13 @@ function render(){
   else if(r.startsWith("period-")) html=viewPeriodLesson(r.slice(7));
   else html=viewHome();
   if(["online","calm","ask","scam","migrate","wages","g-rights","mother","r-nlaso","r-dlao","r-occcells"].includes(r)) html+=peopleBanner();
+  html=iaWrap(r,html);
   const fk=focusKey(document.activeElement);
   document.getElementById("view").innerHTML=html;
   afterRender(r,fk);
   v2AfterRender();
-  if(r==="settings") settingsVoiceInfo();
+  iaAfter(r);
+  if(r==="settings"||r.startsWith("settings-")) settingsVoiceInfo();
   if(r==="home"&&!TR.on&&!TR.auto&&!store.get("tour",0)&&!navigator.webdriver){ TR.auto=true; setTimeout(()=>{ if(route()==="home") startTour(false); },reduceMotion()?300:1500); }
   if(r==="map") animateMap();
   const rv=document.querySelector(".stitch .reveal");
@@ -9026,7 +9125,7 @@ document.addEventListener("click",e=>{
   const el=e.target.closest("[data-lang],[data-sit],[data-pillar],[data-stage],[data-reset],[data-fp],[data-clearstage],[data-save],[data-startpath],[data-rmpath],#clear-btn,#nav-go,#nav-restart");
   if(!el) return;
   if(el.dataset.lang){S.lang=el.dataset.lang;store.set("lang",S.lang);render();return;}
-  if(el.dataset.sit){ if(el.dataset.sit==="local"){location.hash="district";return;} S.nav={sit:el.dataset.sit,district:"",freeFirst:true,done:false};location.hash="navigator";if(route()==="navigator")render();return;}
+  if(el.dataset.sit){ if(el.dataset.sit==="local"){location.hash="district";return;} S.nav={sit:el.dataset.sit,district:"",freeFirst:true,done:false};location.hash="navigator";if(route()==="navigator"){render();window.scrollTo(0,0);}return;}
   if(el.dataset.pillar){S.q="";S.district="";S.cost="";S.status="";S.stage="";S.pillar=+el.dataset.pillar;if(route()==="explore"){e.preventDefault();render();}return;}
   if(el.dataset.stage){S.q="";S.pillar=0;S.district="";S.cost="";S.status="";S.stage=el.dataset.stage;if(route()==="explore"){e.preventDefault();render();}return;}
   if(el.dataset.reset){npDirTab="all";S.q="";S.pillar=0;S.district="";S.cost="";S.status="";S.stage="";if(route()==="explore"){e.preventDefault();render();}return;}
@@ -9039,7 +9138,7 @@ document.addEventListener("click",e=>{
   if(el.id==="clear-btn"){ if(!S.clearArmed){S.clearArmed=true;render();return;}
     S.cls=0;S.booksSaved=[];S.langProg={};S.langOff={};S.tutorProg={};S.saved=[];S.paths={};S.plans={};S.reminders=[];S.apps=[];S.mig={before:[],abroad:[],home:[]};S.dis={before:[],during:[],after:[]};S.ps={done:[],card:0,check:null};S.pss=[];S.pcal={days:[],pin:null};S.pcalOpen=false;S.a11y=Object.assign({},A11Y_DEFAULT);applyA11y();S.reports=[];S.hide=false;S.revealed=false;S.clearArmed=false;store.clear();npSavedGuides=[];npName="";npDraft="";store.set("saved",[]);store.set("paths",{});S.flash=t("cleared");render();return;}
   if(el.id==="nav-go"){S.nav.district=document.getElementById("nav-district").value;S.nav.freeFirst=document.getElementById("nav-free").checked;S.nav.done=true;render();window.scrollTo(0,0);return;}
-  if(el.id==="nav-restart"){location.hash="home";return;}
+  if(el.id==="nav-restart"){S.nav={sit:null,district:"",freeFirst:true,done:false};location.hash="navigator";render();window.scrollTo(0,0);return;}
 });
 document.addEventListener("change",e=>{
   const id=e.target.id;
@@ -9076,7 +9175,359 @@ document.addEventListener("compositionend",e=>{
   if(e.target.id==="np-support-search"){npSupportQuery=e.target.value;npRefreshMobileSearch("support");}
 });
 
-if(route()==="navigator") location.hash="home";
+// Each route has one primary destination. Related routes remain available as secondary links.
+const IA_GROUPS=[
+ ["home","Home","হোম","home"],["discover","Discover","খুঁজুন","search"],
+ ["path","My Journey","আমার যাত্রা","list"],["support","Get Support","সহায়তা নিন","callh"],
+ ["learn","Learn","শিখুন","book"],["account","My Account","আমার অ্যাকাউন্ট","gear"]
+];
+const IA_TOPICS=[
+ K("Study & Work","পড়াশোনা ও কাজ"),K("Health","স্বাস্থ্য"),K("Rights","অধিকার"),
+ K("Safety","নিরাপত্তা"),K("Money","টাকা"),K("Community","কমিউনিটি")
+];
+function iaTopicLabel(id){return L(IA_TOPICS[id-1]);}
+const IA_ROWS=[];
+function iaRows(group,a){for(const [route,en,bn,desc,bdesc,related=[],topics=[]] of a)
+ IA_ROWS.push({route,group,title:K(en,bn),desc:K(desc,bdesc),related,topics});}
+iaRows("home",[
+ ["home","Home","হোম","Find resources, support and learning in Bangladesh.","বাংলাদেশে সেবা, সহায়তা ও শেখার উপায় খুঁজুন।",["discover","support","learn"]]
+]);
+iaRows("discover",[
+ ["discover","Discover","খুঁজুন","Browse topics and find resources or opportunities.","বিষয় অনুযায়ী সেবা ও সুযোগ খুঁজুন।",["explore","guides","opportunities"]],
+ ["explore","All resources","সব সেবা","Search and filter the resource directory.","সেবার তালিকায় খুঁজুন ও বাছাই করুন।",["guides","support","discover"]],
+ ["guides","Guides","গাইড","Read practical guides on everyday topics.","দৈনন্দিন বিষয়ে ব্যবহারিক গাইড পড়ুন।",["learn","explore"]],
+ ["opportunities","Opportunities","সুযোগ","Find scholarships and training in the directory.","তালিকায় বৃত্তি ও প্রশিক্ষণ খুঁজুন।",["explore","apps","study"],[1]],
+ ["stories","Stories & opportunities","গল্প ও সুযোগ","Browse guides and opportunities or prepare a story draft.","গাইড ও সুযোগ দেখুন অথবা গল্পের খসড়া লিখুন।",["opportunities","library"],[6]],
+ ["health","Health","স্বাস্থ্য","Find health education and care options.","স্বাস্থ্য শিক্ষা ও সেবার উপায় খুঁজুন।",["period","mother","people"],[2]],
+ ["mother","Mother and baby","মা ও শিশু","Explore pregnancy and infant-care information.","গর্ভাবস্থা ও শিশুর যত্নের তথ্য দেখুন।",["health","people"],[2]],
+ ["sick","Common illnesses","সাধারণ অসুখ-বিসুখ","Read care information and signs that need help.","যত্ন ও কখন সাহায্য নিতে হয় জানুন।",["dengue","measles","people"],[2]],
+ ["dengue","Dengue","ডেঙ্গু","Read about dengue symptoms and when to seek care.","ডেঙ্গুর লক্ষণ ও কখন চিকিৎসা নিতে হয় জানুন।",["sick","people"],[2]],
+ ["measles","Measles","হাম","Read about measles and vaccination information.","হাম ও টিকার তথ্য পড়ুন।",["sick","people"],[2]],
+ ["calm","Mental wellbeing","মানসিক সুস্থতা","Explore wellbeing exercises and support options.","মানসিক সুস্থতার অনুশীলন ও সহায়তা দেখুন।",["health","people"],[2]],
+ ["iron","Iron and anaemia","আয়রন ও রক্তস্বল্পতা","Read nutrition and anaemia guidance.","পুষ্টি ও রক্তস্বল্পতার তথ্য পড়ুন।",["health","people"],[2]],
+ ["daily","Everyday help","প্রতিদিনের সাহায্য","Browse practical help for everyday needs.","দৈনন্দিন প্রয়োজনের সহায়তা দেখুন।",["money","people","words"],[6]],
+ ["money","Money safety","টাকা নিরাপদ রাখা","Read guidance on savings and mobile banking.","সঞ্চয় ও মোবাইল ব্যাংকিংয়ের তথ্য পড়ুন।",["scam","g-account","allowances"],[5]],
+ ["allowances","Allowance finder","ভাতা খুঁজুন","Explore government allowance information.","সরকারি ভাতার তথ্য দেখুন।",["check","apps"],[5]],
+ ["wages","Wages and leave","মজুরি ও ছুটি","Read about pay and leave rights.","বেতন ও ছুটির অধিকার জানুন।",["g-rights","legal","money"],[3,5]]
+]);
+iaRows("path",[
+ ["path","My Path","আমার পথ","Keep your plans, steps and progress together.","পরিকল্পনা, ধাপ ও অগ্রগতি একসঙ্গে রাখুন।",["checklists","apps","progress","saved"]],
+ ["saved","Saved resources","সেভ করা সেবা","Open the services you saved on this device.","এই ডিভাইসে সেভ করা সেবা খুলুন।",["library","explore"]],
+ ["checklists","Checklists","চেকলিস্ট","Review steps in your saved plans.","সেভ করা পরিকল্পনার ধাপ দেখুন।",["path","progress","navigator"]],
+ ["apps","Application tracker","আবেদন ট্র্যাকার","Track allowances, scholarships and forms on this device.","এই ডিভাইসে ভাতা, বৃত্তি ও ফর্মের আবেদন রাখুন।",["opportunities","allowances","progress"]],
+ ["progress","Personal progress","নিজের অগ্রগতি","Review progress in your saved plans.","সেভ করা পরিকল্পনার অগ্রগতি দেখুন।",["path","checklists","apps"]],
+ ["check","Check your options","সুযোগ যাচাই","Answer questions to explore possible benefits.","সম্ভাব্য সুবিধা দেখতে প্রশ্নের উত্তর দিন।",["allowances","apps","navigator"]]
+]);
+iaRows("support",[
+ ["support","Get Support","সহায়তা নিন","Find contacts, local services and safety tools.","যোগাযোগ, স্থানীয় সেবা ও নিরাপত্তার টুল খুঁজুন।",["emergency","legal","district","navigator"]],
+ ["people","Support Centre","সহায়তা কেন্দ্র","Find helplines, offices and people who can help.","হেল্পলাইন, অফিস ও সাহায্য করতে পারেন এমন মানুষ খুঁজুন।",["emergency","legal","district","map"]],
+ ["emergency","Emergency contacts","জরুরি যোগাযোগ","Find urgent contact numbers and call when needed.","জরুরি নম্বর খুঁজুন ও প্রয়োজনে কল করুন।",["people","disaster"]],
+ ["legal","Legal assistance","আইনি সহায়তা","Find legal support services and rights information.","আইনি সহায়তা ও অধিকারের তথ্য খুঁজুন।",["g-rights","people","district"]],
+ ["district","District directory","জেলা নির্দেশিকা","Choose a district to find local services.","স্থানীয় সেবা দেখতে জেলা বেছে নিন।",["map","people","legal"]],
+ ["map","Support map","সহায়তার মানচিত্র","Find offices and services by district on the map.","মানচিত্রে জেলা অনুযায়ী অফিস ও সেবা খুঁজুন।",["district","people"]],
+ ["navigator","Safety and situation navigator","পরিস্থিতি অনুযায়ী পথনির্দেশ","Choose your situation to find relevant support and steps.","প্রাসঙ্গিক সহায়তা ও ধাপ পেতে পরিস্থিতি বেছে নিন।",["people","check","path"]],
+ ["disaster","Disaster support","দুর্যোগ সহায়তা","Read cyclone and flood guidance and prepare a checklist.","ঘূর্ণিঝড় ও বন্যার তথ্য পড়ুন এবং চেকলিস্ট তৈরি করুন।",["emergency","people","path"]],
+ ["migrate","Migration support","অভিবাসন সহায়তা","Explore safe work-abroad steps and contacts.","বিদেশে নিরাপদ কাজের ধাপ ও যোগাযোগ দেখুন।",["lang","camread","people"]],
+ ["online","Online safety","অনলাইন নিরাপত্তা","Learn how to protect accounts and handle harassment.","অ্যাকাউন্ট সুরক্ষা ও হয়রানি মোকাবিলার উপায় জানুন।",["scam","g-digital","people"]],
+ ["scam","Scam Checker","প্রতারণা যাচাই","Check warning signs in a message or call.","মেসেজ বা কলের প্রতারণার লক্ষণ যাচাই করুন।",["online","money","people"]],
+ ["ask","Ask an expert","বিশেষজ্ঞকে জিজ্ঞাসা","Find guidance on where to ask for help.","কোথায় সাহায্য চাইবেন জানুন।",["people","bolo"]],
+ ["bolo","Ask and Bolo","বলুন ও খুঁজুন","Describe a need in writing or speech to find relevant help.","লিখে বা বলে প্রয়োজন জানান এবং সহায়তা খুঁজুন।",["navigator","people"]],
+ ["digital","Union Digital Centre","ইউনিয়ন ডিজিটাল সেন্টার","Find help with local digital services.","স্থানীয় ডিজিটাল সেবার সহায়তা খুঁজুন।",["district","g-birthreg"]]
+]);
+iaRows("learn",[
+ ["learn","Learn","শিখুন","Choose a lesson, textbook or learning tool.","পাঠ, পাঠ্যবই বা শেখার টুল বেছে নিন।",["period","study","lang"]],
+ ["period","Period Shikkha","পিরিয়ড শিক্ষা","Learn about menstrual health through short lessons.","ছোট পাঠে মাসিক স্বাস্থ্য সম্পর্কে জানুন।",["period-check","period-group","period-cal","health"],[2]],
+ ["period-check","Period knowledge check","পিরিয়ড জ্ঞান যাচাই","Review menstrual-health learning with questions.","প্রশ্নে মাসিক স্বাস্থ্য সম্পর্কে শেখা যাচাই করুন।",["period","period-group"]],
+ ["period-group","Period group learning","দলীয় পিরিয়ড শিক্ষা","Use the group learning activities.","দলীয় শেখার কার্যক্রম ব্যবহার করুন।",["period","period-check"]],
+ ["period-cal","Period calendar","পিরিয়ড ক্যালেন্ডার","Record period days privately on this device.","এই ডিভাইসে ব্যক্তিগতভাবে মাসিকের দিন লিখুন।",["period","settings-privacy"]],
+ ["study","Textbooks","পাঠ্যবই","Choose a class and open its textbooks.","শ্রেণি বেছে পাঠ্যবই খুলুন।",["tutor","lang"]],
+ ["tutor","Tutor","শিক্ষক","Choose a class and practise subjects with explanations.","শ্রেণি বেছে ব্যাখ্যাসহ বিষয় অনুশীলন করুন।",["study","progress"]],
+ ["lang","Language learning","ভাষা শেখা","Choose a language and work through lessons.","ভাষা বেছে পাঠগুলো অনুশীলন করুন।",["camread","study","progress"]],
+ ["camread","Camera Reading","ছবি তুলে পড়ুন","Read writing from a photo with the camera or gallery.","ক্যামেরা বা গ্যালারির ছবি থেকে লেখা পড়ুন।",["lang","words"]],
+ ["words","Hard words","কঠিন শব্দ","Look up plain-language explanations of official terms.","সরকারি ও আইনি শব্দের সহজ ব্যাখ্যা দেখুন।",["g-rights","legal","learn"]]
+]);
+iaRows("account",[
+ ["account","My Account","আমার অ্যাকাউন্ট","Manage this device's profile, settings and privacy.","এই ডিভাইসের প্রোফাইল, সেটিংস ও গোপনীয়তা দেখুন।",["profile","settings","library"]],
+ ["profile","Device profile","ডিভাইসের প্রোফাইল","Set an optional name on this device.","এই ডিভাইসে চাইলে নাম দিন।",["settings","account"]],
+ ["settings","Settings","সেটিংস","Adjust display, voice and app preferences.","প্রদর্শন, কণ্ঠ ও অ্যাপের পছন্দ বদলান।",["settings-language","settings-accessibility","settings-privacy"]],
+ ["settings-language","Language","ভাষা","Choose Bangla or English.","বাংলা বা ইংরেজি বেছে নিন।",["settings","settings-accessibility"]],
+ ["settings-accessibility","Accessibility","সহজ ব্যবহার","Adjust text, contrast, motion and voice settings.","লেখা, কনট্রাস্ট, নড়াচড়া ও কণ্ঠের সেটিংস বদলান।",["settings","settings-language"]],
+ ["settings-privacy","Privacy and data","গোপনীয়তা ও তথ্য","Review local data and privacy controls.","স্থানীয় তথ্য ও গোপনীয়তার নিয়ন্ত্রণ দেখুন।",["settings","period-cal","path"]],
+ ["library","Saved library","সেভ করা লাইব্রেরি","Open saved guides and services.","সেভ করা গাইড ও সেবা খুলুন।",["saved","explore","path"]],
+ ["about","About NariPath","নারীপথ সম্পর্কে","Read how NariPath works and where information comes from.","নারীপথ কীভাবে কাজ করে ও তথ্যের উৎস জানুন।",["settings","gaps"]],
+ ["gaps","Coverage and limitations","তথ্যের সীমাবদ্ধতা","See which areas still need coverage.","কোন বিষয়ে আরও তথ্য দরকার দেখুন।",["about","explore"]]
+]);
+// Preserve earlier topic URLs and route families.
+function iaRecord(r){
+ const exact=IA_ROWS.find(x=>x.route===r);if(exact)return exact;
+ if(/^topic-[1-6]$/.test(r))return {group:"discover",title:IA_TOPICS[+r.slice(6)-1],desc:CATS.find(c=>c.id===+r.slice(6)).d,related:["discover","explore"]};
+ if(r.startsWith("g-")){const g=guideById(r.slice(2));return {group:"discover",title:g?.title||K(r,r),desc:g?.intro||K("",""),related:["guides","explore","support"]};}
+ if(r.startsWith("r-")){const x=byId(r.slice(2));return {group:"discover",title:x?.name||K(r,r),desc:x?.desc||K("",""),related:["explore","support"]};}
+ if(/^area-[13456]$/.test(r)){const c=CATS.find(x=>x.id===+r.slice(5));return {group:"discover",title:c.t,desc:c.d,related:["discover","explore","support"]};}
+ if(r.startsWith("tutor-")){
+  const [,sid,tid]=r.split("-"),s=TUTOR_SUBJECTS.find(x=>x.id===sid),t=s?.topics.find(x=>x.id===tid);
+  return {group:"learn",title:t?.t||s?.t||K("Tutor","শিক্ষক"),desc:K("Practise questions and review explanations.","প্রশ্ন অনুশীলন করে ব্যাখ্যা দেখুন।"),related:["tutor","study"]};
+ }
+ if(r.startsWith("lang-")){
+  const [,code,unit]=r.split("-"),l=LANGS.find(x=>x.code===code),u=LANG_UNITS[+unit-1];
+  return {group:"learn",title:u?K(u.en,u.bn):l?.name||K("Language learning","ভাষা শেখা"),desc:l?.note||K("Choose a language lesson.","ভাষার পাঠ বেছে নিন।"),related:["lang"]};
+ }
+ if(r.startsWith("period-")){const l=PS_LESSONS.find(x=>x.id===r.slice(7));return {group:"learn",title:l?.t||K("Period Shikkha","পিরিয়ড শিক্ষা"),desc:K("Read the lesson and review your learning.","পাঠ পড়ে শেখা ঝালিয়ে নিন।"),related:["period","period-check"]};}
+ if(r==="more"||r==="tools")return {group:"home",related:[]};
+ return null;
+}
+function iaGroup(r){return iaRecord(r)?.group||"home";}
+function iaTitle(r){const x=iaRecord(r);return x?.title?L(x.title):r;}
+
+function iaLink(r,label,cls=""){return `<a class="${cls}" href="#${esc(r)}">${label||iaTitle(r)}</a>`;}
+function iaCard(r){
+ const x=iaRecord(r);if(!x)return "";
+ return `<a class="ia-card" href="#${esc(r)}"><b>${L(x.title)}</b><span>${L(x.desc)}</span></a>`;
+}
+function iaCards(routes){return `<div class="ia-cards">${routes.map(iaCard).join("")}</div>`;}
+function iaUpdateNav(r){
+ const group=["more","tools"].includes(r)?"menu":iaGroup(r), top=document.querySelector(".np-topnav"), tabs=document.getElementById("tabs");
+ if(top)top.innerHTML=IA_GROUPS.map(([id,en,bn,ic])=>`<a href="#${id}" ${group===id?'aria-current="page"':""}>${icon(ic)}<span>${tx(en,bn)}</span></a>`).join("");
+ const mobile=IA_GROUPS.slice(0,3).concat([["more","Menu","মেনু","more"]]);
+ tabs.innerHTML=mobile.map(([id,en,bn,ic])=>`<a href="#${id}" ${(id==="more"?["support","learn","account","menu"].includes(group):group===id)?'aria-current="page"':""}>${icon(ic)}<span>${tx(en,bn)}</span></a>`).join("");
+}
+function iaHeading(r){const x=iaRecord(r);return `<header class="ia-heading"><h1>${L(x.title)}</h1><p>${L(x.desc)}</p></header>`;}
+function iaGroupPage(r,group){
+ return iaHeading(r)+iaCards(IA_ROWS.filter(x=>x.group===group&&x.route!==r&&!x.route.startsWith("settings-")).map(x=>x.route));
+}
+function iaNewRoute(r){return ["discover","support","account","more","guides","opportunities","legal","emergency","checklists","progress"].includes(r)||/^topic-[1-6]$/.test(r)||r.startsWith("settings-");}
+function iaPage(r){
+ if(typeof iaRichPage==="function")return iaRichPage(r);
+ if(r==="more")return `<header class="ia-heading"><h1>${tx("Menu","মেনু")}</h1></header>`+iaCards(["support","learn","account"]);
+ if(r.startsWith("settings-"))return viewSettings();
+ const group=iaRecord(r)?.group;return group?iaGroupPage(r,group):viewHome();
+}
+
+const IA_TASKS=[
+ ["scholarship","Find a scholarship","বৃত্তি খুঁজুন","scholarship",null],
+ ["language","Learn a language","ভাষা শিখুন",null,"lang"],
+ ["legal","Find legal assistance","আইনি সহায়তা খুঁজুন",null,"legal"],
+ ["local","Find local services","স্থানীয় সেবা খুঁজুন",null,"district"],
+ ["period","Explore menstrual health","মাসিক স্বাস্থ্য জানুন",null,"period"],
+ ["money","Find financial guidance","আর্থিক নির্দেশিকা খুঁজুন",null,"money"]
+];
+const IA_ALIASES={
+ period:"menstrual menstruation periods period পিরিয়ড মাসিক ঋতুস্রাব",
+ legal:"legal aid lawyer rights আইনি আইনজীবী অধিকার",
+ lang:"language languages course ভাষা কোর্স",
+ apps:"application tracker track আবেদন ট্র্যাক",
+ district:"nearby local district services স্থানীয় জেলা কাছের",
+ map:"map nearby offices মানচিত্র কাছের অফিস",
+ money:"finance financial savings banking অর্থ টাকা সঞ্চয় ব্যাংক",
+ allowances:"benefits allowance ভাতা সুবিধা",
+ opportunities:"scholarship scholarships training বৃত্তি প্রশিক্ষণ",
+ study:"textbooks school books পাঠ্যবই বই স্কুল",
+ tutor:"practice questions tutoring শিক্ষক অনুশীলন",
+ camread:"camera photo image scan OCR ক্যামেরা ছবি পড়া",
+ people:"helpline support contact সাহায্য সহায়তা হেল্পলাইন",
+ emergency:"urgent emergency 999 109 জরুরি বিপদ",
+ online:"online digital safety অনলাইন ডিজিটাল নিরাপত্তা",
+ scam:"fraud scam checker প্রতারণা জালিয়াতি",
+ migrate:"migration abroad work বিদেশ অভিবাসন কাজ"
+};
+const IA_TOPIC_LINKS={
+ 1:["study","tutor","lang","camread","opportunities","migrate","wages"],
+ 2:["health","period","mother","sick","dengue","measles","calm","iron","people"],
+ 3:["legal","wages","words","people","district"],
+ 4:["online","scam","disaster","emergency","navigator","bolo"],
+ 5:["money","allowances","check","apps","wages"],
+ 6:["daily","digital","district","map","people","stories"]
+};
+function iaNormalize(s){return String(s||"").normalize("NFKC").toLowerCase().replace(/[০-৯]/g,d=>String("০১২৩৪৫৬৭৮৯".indexOf(d))).trim();}
+function iaMatch(q,fields){
+ const words=iaNormalize(q).split(/\s+/).filter(Boolean);
+ const hay=iaNormalize(fields.filter(Boolean).join(" "));
+ return words.every(w=>hay.includes(w));
+}
+function iaSearchExtras(){
+ if(!S.q.trim()||S.district||S.cost||S.status||S.stage)return "";
+ const rows=IA_ROWS.filter(x=>!["home","discover","path","support","learn","account","explore"].includes(x.route)&&
+  (!S.pillar||x.topics.includes(S.pillar)||x.route==="period"&&S.pillar===2)&&
+  iaMatch(S.q,[x.title.en,x.title.bn,x.desc.en,x.desc.bn,IA_ALIASES[x.route]]));
+ const cats=PILLARS.filter(p=>(!S.pillar||S.pillar===p.id)&&iaMatch(S.q,[p.en,p.bn]));
+ if(!rows.length&&!cats.length)return "";
+ return `<section class="ia-block"><h2>${tx("Tools and topics","টুল ও বিষয়")}</h2>
+  ${cats.length?`<div class="ia-links">${cats.map(p=>iaLink("topic-"+p.id,L(p))).join("")}</div>`:""}
+  ${iaCards(rows.slice(0,12).map(x=>x.route))}</section>`;
+}
+function iaTasks(){
+ return `<section class="ia-block"><h2>${tx("Start with a task","কাজ দিয়ে শুরু করুন")}</h2>
+ <div class="ia-task-grid">${IA_TASKS.map(([id,en,bn,q,r])=>r?iaLink(r,tx(en,bn),"ia-task"):
+  `<button class="ia-task" type="button" data-ia-query="${esc(q)}">${tx(en,bn)}</button>`).join("")}</div></section>`;
+}
+function iaTopics(){
+ return `<section class="ia-block"><h2>${tx("Browse by topic","বিষয় অনুযায়ী দেখুন")}</h2>
+ <div class="ia-topics">${PILLARS.map(p=>`<a class="ia-topic" href="#topic-${p.id}">${icon(p.icon)}<b>${iaTopicLabel(p.id)}</b></a>`).join("")}</div></section>`;
+}
+function iaSearchForm(){
+ return `<form class="search ia-home-search" id="home-search" role="search">${icon("search")}<input id="home-q" type="search" required placeholder="${tx("Search resources, guides or tools","সেবা, গাইড বা টুল খুঁজুন")}" aria-label="${tx("Search NariPath","নারীপথে খুঁজুন")}"><button class="btn primary" type="submit">${tx("Search","খুঁজুন")}</button></form>`;
+}
+function iaHome(){
+ const picks=[byId("ugc1"),byId("hb16263"),guideById("rights"),guideById("career")].filter(Boolean);
+ return `<section class="ia-welcome"><p class="ia-kicker">${tx("Welcome to NariPath","নারীপথে স্বাগতম")}</p>
+ <h1>${tx("Find resources, learning and support","সেবা, শেখা ও সহায়তা খুঁজুন")}</h1>
+ <p>${tx("Explore practical information and services for your next step in Bangladesh.","বাংলাদেশে পরবর্তী পদক্ষেপের জন্য ব্যবহারিক তথ্য ও সেবা খুঁজুন।")}</p>
+ ${iaSearchForm()}<div class="ia-links">${iaLink("district",tx("Find support near you","কাছাকাছি সহায়তা খুঁজুন"))}</div></section>
+ ${iaTopics()}
+ <section class="ia-block"><div class="ia-section-title"><h2>${tx("Suggested resources","প্রস্তাবিত সেবা")}</h2>${iaLink("explore",tx("All resources","সব সেবা"))}</div>
+ <div class="ia-cards">${picks.map(x=>x.name?npResourceCard(x):npGuideCard(x)).join("")}</div></section>
+ <div class="ia-split"><section class="ia-block"><h2>${tx("Find support near you","কাছাকাছি সহায়তা খুঁজুন")}</h2>
+ <p>${tx("Choose your district to find offices and services.","অফিস ও সেবা দেখতে জেলা বেছে নিন।")}</p>${iaLink("district",tx("Find local services","স্থানীয় সেবা খুঁজুন"),"ia-action")}</section>
+ <section class="ia-block"><h2>${tx("Learning and opportunities","শেখা ও সুযোগ")}</h2>
+ <p>${tx("Explore lessons, scholarships and training.","পাঠ, বৃত্তি ও প্রশিক্ষণ দেখুন।")}</p><div class="ia-links">${iaLink("learn")}${iaLink("opportunities")}</div></section></div>
+ ${iaTasks()}`;
+}
+function iaTopicPage(id){
+ const p=PILLARS.find(x=>x.id===id);if(!p)return iaRichPage("discover");
+ const rows=(IA_TOPIC_LINKS[id]||[]).map(route=>({route}));
+ const gs=GUIDES.filter(g=>g.p===id);
+ return `<header class="ia-heading"><p class="ia-kicker">${tx("Discover","খুঁজুন")}</p><h1>${iaTopicLabel(id)}</h1><p>${L(CATS.find(c=>c.id===id).d)}</p></header>
+ <div class="ia-links"><button class="ia-action" type="button" data-ia-category="${id}">${tx("Browse resources in this topic","এই বিষয়ের সেবা দেখুন")}</button></div>
+ ${rows.length?`<section class="ia-block"><h2>${tx("Tools and guidance","টুল ও নির্দেশিকা")}</h2>${iaCards(rows.map(x=>x.route))}</section>`:""}
+ ${gs.length?`<section class="ia-block"><h2>${tx("Related guides","সম্পর্কিত গাইড")}</h2><div class="ia-cards">${gs.map(npGuideCard).join("")}</div></section>`:""}
+ <section class="ia-block"><h2>${tx("Other topics","অন্য বিষয়")}</h2><div class="ia-links">${PILLARS.filter(x=>x.id!==id).map(x=>iaLink("topic-"+x.id,iaTopicLabel(x.id))).join("")}</div></section>`;
+}
+function iaSupport(){
+ return iaHeading("support")+`<section class="ia-urgent"><div><h2>${tx("In immediate danger?","এখনই বিপদে আছেন?")}</h2>
+ <p>${tx("Call the national emergency service.","জাতীয় জরুরি সেবায় কল করুন।")}</p></div><a class="callbtn" href="tel:999" target="_top">${tx("Call","কল")} ${bnNum("999")}</a></section>
+ <section class="ia-block"><h2>${tx("Contacts and local help","যোগাযোগ ও স্থানীয় সহায়তা")}</h2>${iaCards(["people","emergency","legal","district","map"])}</section>
+ <section class="ia-block"><h2>${tx("Safety and guidance","নিরাপত্তা ও নির্দেশনা")}</h2>${iaCards(["navigator","disaster","migrate","online","scam","ask","bolo","digital"])}</section>`;
+}
+function iaLegal(){
+ const list=R.filter(r=>iaMatch("legal",[r.name.en,r.org.en,r.desc.en])||iaMatch("আইনি",[r.name.bn,r.org.bn,r.desc.bn]));
+ return iaHeading("legal")+`<div class="ia-links">${iaLink("people",tx("Open Support Centre","সহায়তা কেন্দ্র খুলুন"))}${iaLink("g-rights")}${iaLink("district")}</div>
+ <section class="ia-block"><h2>${tx("Legal services in the directory","তালিকায় আইনি সেবা")}</h2><div class="ia-cards">${list.slice(0,24).map(npResourceCard).join("")}</div>
+ <button type="button" class="ia-action" data-ia-query="legal aid">${tx("Search all legal aid","সব আইনি সহায়তা খুঁজুন")}</button></section>`;
+}
+function iaEmergency(){
+ return iaHeading("emergency")+`<section class="ia-block"><h2>${tx("Call a contact","যোগাযোগে কল করুন")}</h2>
+ <div class="t3-sos-list">${[["999","s01","h999"],["109","r01","h109"],["01320000888","pcsw","pcswShort","PCSW"],["16699","nlaso","h16699"]].map(([n,id,k,lab])=>helpline(n,id,k,lab)).join("")}</div></section>
+ <div class="ia-links">${iaLink("people")}${iaLink("disaster")}</div>`;
+}
+function iaNavigator(){
+ return `<header class="ia-heading"><h1>${tx("Safety and situation navigator","পরিস্থিতি অনুযায়ী পথনির্দেশ")}</h1>
+ <p>${tx("Choose the situation closest to yours to see relevant resources and steps.","প্রাসঙ্গিক সেবা ও ধাপ দেখতে আপনার কাছাকাছি পরিস্থিতি বেছে নিন।")}</p></header>
+ <section class="ia-block"><h2>${tx("What do you need help with?","কী বিষয়ে সাহায্য দরকার?")}</h2>
+ <div class="ia-cards">${SITUATIONS.map(s=>`<button class="ia-card" type="button" data-sit="${esc(s.id)}"><b>${L(s)}</b><span>${tx("See relevant steps and services","প্রাসঙ্গিক ধাপ ও সেবা দেখুন")}</span></button>`).join("")}</div></section>`;
+}
+function iaProgress(stepsOnly=false){
+ const route=stepsOnly?"checklists":"progress",items=progressItems();
+ const head=iaHeading(route)+`<div class="ia-links">${iaLink("path",tx("Open My Path","আমার পথ খুলুন"))}${iaLink("apps")}</div>`;
+ if(S.hide&&!S.revealed)return head+`<p class="note">${t("hiddenMsg")}</p>`;
+ return head+`<section class="ia-block"><h2>${stepsOnly?tx("Saved checklists","সেভ করা চেকলিস্ট"):tx("Plan progress","পরিকল্পনার অগ্রগতি")}</h2>
+ ${items.length?items.map(x=>`<article class="ia-progress"><b>${x.title}</b><span>${num(x.done)} / ${num(x.total)} ${tx("steps","ধাপ")}</span>
+ <button class="btn" type="button" data-ia-plan="${esc(x.href.slice(1))}">${tx("Open checklist","চেকলিস্ট খুলুন")}</button></article>`).join(""):`<p>${tx("No saved plans yet. Start with a situation or a resource.","এখনো সেভ করা পরিকল্পনা নেই। একটি পরিস্থিতি বা সেবা দিয়ে শুরু করুন।")}</p>`}
+ <div class="ia-links">${iaLink("navigator")}${iaLink("explore")}</div></section>`;
+}
+function iaLearning(){
+ return iaHeading("learn")+`<section class="ia-block"><h2>${tx("Lessons and practice","পাঠ ও অনুশীলন")}</h2>
+ ${iaCards(["period","study","tutor","lang","camread","words"])}</section>
+ <section class="ia-block"><div class="ia-section-title"><h2>${tx("Educational guides","শিক্ষামূলক গাইড")}</h2>${iaLink("guides")}</div>
+ <div class="ia-cards">${["health","rights","career"].map(guideById).filter(Boolean).map(npGuideCard).join("")}</div></section>`;
+}
+function iaRichPage(r){
+ if(r==="home")return iaHome();
+ if(r==="discover")return iaHeading(r)+iaSearchForm()+iaTopics()+iaTasks()+`<section class="ia-block"><h2>${tx("Resource collections","সেবার সংগ্রহ")}</h2>${iaCards(["explore","guides","opportunities","stories"])}</section>`;
+ if(/^topic-[1-6]$/.test(r))return iaTopicPage(+r.slice(6));
+ if(r==="support")return iaSupport();
+ if(r==="legal")return iaLegal();
+ if(r==="emergency")return iaEmergency();
+ if(r==="account")return iaHeading(r)+`<section class="ia-block"><h2>${tx("Profile and preferences","প্রোফাইল ও পছন্দ")}</h2>${iaCards(["profile","settings","settings-language","settings-accessibility","settings-privacy","library","about","gaps"])}</section>`;
+ if(r==="learn")return iaLearning();
+ if(r==="more")return `<header class="ia-heading"><h1>${tx("Menu","মেনু")}</h1></header>`+iaCards(["support","learn","account","discover","path"]);
+ if(r==="guides")return iaHeading(r)+`<div class="ia-cards">${GUIDES.map(npGuideCard).join("")}</div>`;
+ if(r==="opportunities"){
+  const list=R.filter(x=>/scholarship|stipend|training|বৃত্তি|উপবৃত্তি|প্রশিক্ষণ/i.test(x.name.en+" "+x.name.bn));
+  return iaHeading(r)+`<div class="ia-links"><button class="ia-action" type="button" data-ia-query="scholarship">${tx("Search scholarships","বৃত্তি খুঁজুন")}</button>${iaLink("apps")}</div>
+  <div class="ia-cards">${list.map(npResourceCard).join("")}</div>`;
+ }
+ if(r==="checklists"||r==="progress")return iaProgress(r==="checklists");
+ if(r.startsWith("settings-"))return viewSettings();
+ return viewHome();
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-ia-query],[data-ia-category],[data-ia-plan]");if(!b)return;
+ if(b.dataset.iaPlan){iaPendingTarget=b.dataset.iaPlan;location.hash="path";if(route()==="path")iaScrollPending();return;}
+ S.q=b.dataset.iaQuery||"";S.pillar=+(b.dataset.iaCategory||0);S.district="";S.cost="";S.status="";S.stage="";npDirTab="all";
+ if(route()==="explore"){e.preventDefault();render();window.scrollTo(0,0);}else location.hash="explore";
+});
+let iaPendingTarget="";
+function iaScrollPending(){
+ if(!iaPendingTarget)return;
+ const el=document.getElementById(iaPendingTarget);if(el){el.scrollIntoView({block:"start"});iaPendingTarget="";}
+}
+
+function iaParent(r){
+ if(r.startsWith("g-"))return "guides";
+ if(r.startsWith("r-"))return "explore";
+ if(r.startsWith("tutor-")){const parts=r.split("-");return parts.length>2?parts.slice(0,2).join("-"):"tutor";}
+ if(r.startsWith("lang-")){const parts=r.split("-");return parts.length>2?parts.slice(0,2).join("-"):"lang";}
+ if(r.startsWith("period-")&&!["period-check","period-group","period-cal"].includes(r))return "period";
+ const parent={explore:"discover",guides:"discover",opportunities:"discover",stories:"topic-6",
+  health:"topic-2",mother:"health",sick:"health",dengue:"sick",measles:"sick",calm:"health",iron:"health",
+  daily:"topic-6",money:"topic-5",allowances:"topic-5",wages:"topic-3",
+  saved:"path",checklists:"path",progress:"path",apps:"path",check:"path",
+  people:"support",emergency:"support",legal:"support",district:"support",map:"support",navigator:"support",
+  disaster:"support",migrate:"support",online:"support",scam:"support",ask:"support",bolo:"support",digital:"district",
+  period:"learn","period-check":"period","period-group":"period","period-cal":"period",
+  study:"learn",tutor:"learn",lang:"learn",camread:"learn",words:"learn",
+  profile:"account",settings:"account",library:"account",about:"account",gaps:"account",
+  "settings-language":"settings","settings-accessibility":"settings","settings-privacy":"settings"};
+ if(/^area-[13456]$/.test(r))return "discover";
+ return parent[r]||iaGroup(r);
+}
+function iaType(r){
+ if(r.startsWith("g-"))return "article";
+ if(r.startsWith("r-"))return "resource";
+ if(["explore","district","map","legal","guides","opportunities"].includes(r))return "directory";
+ if(["people","support","emergency","navigator","disaster","migrate"].includes(r))return "support";
+ if(["online","scam","ask","bolo","digital","check","apps","period-cal"].includes(r))return "tool";
+ if(iaGroup(r)==="learn")return "learning";
+ return "section";
+}
+function iaWrap(r,html){
+ if(["home","discover","path","support","learn","account","more","tools"].includes(r))return html;
+ const x=iaRecord(r);if(!x)return html;
+ const group=iaGroup(r),parent=iaParent(r),groupName=IA_GROUPS.find(g=>g[0]===group);
+ const name=groupName?tx(groupName[1],groupName[2]):tx("Home","হোম");
+ const crumbs=[iaLink("home",tx("Home","হোম")),group!=="home"?iaLink(group,name):""];
+ if(parent!==group&&parent!=="home"&&parent!==r)crumbs.push(iaLink(parent));
+ const current=x.title?L(x.title):iaTitle(r);
+ const nav=`<nav class="ia-breadcrumb" aria-label="${tx("Breadcrumb","পথ নির্দেশনা")}">
+  ${crumbs.filter(Boolean).join('<span aria-hidden="true">/</span>')}<span aria-current="page">${current}</span></nav>`;
+ let body=html;
+ if(x.desc&&raw(x.desc)&&/<\/h1>/.test(body)){
+  const end=body.indexOf("</h1>")+5,following=body.slice(end,end+300);
+  if(!/<p\b/.test(following))body=body.slice(0,end)+`<p class="ia-page-summary">${L(x.desc)}</p>`+body.slice(end);
+ }
+ const related=(x.related||[]).filter(id=>id!==r&&iaRecord(id)).slice(0,4);
+ const backName=iaTitle(parent);
+ return nav+body+`<footer class="ia-related">
+  ${iaLink(parent,tx("Back to ","ফিরে যান — ")+backName,"ia-back")}
+  ${related.length?`<section class="ia-block"><h2>${tx("Related next steps","সম্পর্কিত পরবর্তী ধাপ")}</h2>
+   <div class="ia-links">${related.map(id=>iaLink(id)).join("")}</div></section>`:""}</footer>`;
+}
+function iaJourneyLinks(){
+ return `<nav class="ia-links ia-journey-links" aria-label="${tx("Journey sections","যাত্রার বিভাগ")}">
+  ${["checklists","apps","progress","saved"].map(id=>iaLink(id)).join("")}</nav>`;
+}
+let iaLastSettings="";
+function iaAfter(r){
+ const view=document.getElementById("view");if(view)view.dataset.iaType=iaType(r);
+ if(r.startsWith("settings-")&&r!==iaLastSettings){
+  const id={"settings-language":"set-look","settings-accessibility":"set-disp","settings-privacy":"set-priv"}[r];
+  if(id)requestAnimationFrame(()=>{const h=document.getElementById(id);if(h){h.scrollIntoView({block:"start"});h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}});
+ }
+ iaLastSettings=r;
+ if(r==="path"&&iaPendingTarget)requestAnimationFrame(iaScrollPending);
+}
+
+
 render();
 </script>
 </body>
