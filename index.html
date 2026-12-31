@@ -2419,6 +2419,43 @@ main#view .np-guide-heading{min-height:clamp(170px,22vw,270px);padding:24px clam
   .np-dash-side nav{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
+/* Responsive navigation and reading width */
+.app{display:flex!important;flex-direction:column;align-items:stretch!important;max-width:none!important;width:100%;border:0!important;min-width:0}
+main#view{width:100%;max-width:1200px!important;margin:0 auto;min-width:0;padding:24px clamp(16px,3vw,36px) 96px!important}
+header.top{width:100%;min-width:0;gap:12px}
+.np-topnav a{display:inline-flex;align-items:center;gap:6px}
+.np-topnav a svg{width:18px;height:18px;flex:none}
+.ia-heading{margin:0 0 16px}
+.ia-heading h1{margin:0 0 6px!important}
+.ia-heading p{color:var(--muted);margin:0}
+.ia-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ia-card{display:flex;flex-direction:column;gap:5px;min-width:0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);text-decoration:none;text-align:left;font:inherit;cursor:pointer}
+.ia-card:hover,.ia-card:focus-visible{border-color:var(--primary)}
+.ia-card b{color:var(--primary);font-size:1.05rem}
+.ia-card span{color:var(--muted);font-size:.92rem;line-height:1.5}
+@media(min-width:1100px){
+ header.top{display:flex!important;flex-wrap:nowrap!important;padding:10px max(20px,calc((100vw - 1200px)/2 + 24px))!important}
+ header.top .np-topnav{display:flex!important;align-items:center;gap:3px;margin:0 auto}
+ header.top .np-topnav a{padding:9px 8px;font-size:.93rem}
+ header.top .top-right{margin-left:0!important}
+ nav.tabs{display:none!important}
+}
+@media(max-width:1099px){
+ header.top .np-topnav{display:none!important}
+ nav.tabs{display:grid!important;position:fixed!important;top:auto!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;transform:none!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;padding:4px 4px calc(4px + env(safe-area-inset-bottom))!important}
+ nav.tabs a{min-width:0;min-height:52px}
+ nav.tabs a svg{width:22px;height:22px}
+ main#view{padding-bottom:96px!important}
+}
+@media(min-width:1100px) and (max-width:1199px){
+ header.top{gap:8px!important;padding-inline:12px!important}
+ header.top .np-topnav a{padding:8px 6px;font-size:.88rem}
+ header.top .np-topnav a svg{display:none}
+}
+@media(max-width:700px){
+ .ia-cards{grid-template-columns:minmax(0,1fr)}
+ main#view{padding-top:16px!important}
+}
 </style>
 </head>
 <body>
@@ -8937,16 +8974,10 @@ function render(){
   if(fn){ let framed=false; try{framed=window.self!==window.top}catch(e){framed=true}
     if(framed){ fn.hidden=false; fn.innerHTML=`<span>${S.lang==="bn"?"কল ও বাংলা ভয়েস ঠিকমতো চালাতে ফোনের ব্রাউজারে খুলুন:":"For calling and Bangla voice, open NariPath in your phone browser:"} <b>syadanusratnahar-max.github.io/naripath</b> ${copyBtn("https://syadanusratnahar-max.github.io/naripath/").replace(t("copyNum")+"</button>",(S.lang==="bn"?"লিংক কপি":"Copy link")+"</button>")}</span><button type="button" id="frame-close" aria-label="${t("dismiss")}">✕</button>`; } }
   setListenUI();
-  const tab = (r==="path"||r==="apps"||r==="library"||r==="saved"||r==="profile") ? "path" : (r==="more"||r==="tools"||r==="learn"||r==="words"||r==="study"||r==="tutor"||r.startsWith("tutor-")||r.startsWith("g-")||r==="lang"||r.startsWith("lang-")||r==="about"||r==="gaps"||r==="settings") ? "more" : r==="home"||r==="bolo" ? "home" : "explore";
-  const TABS=[["home","home"],["explore","search"],["path","list"],["more","more"]];
-  const ti=Math.max(0,TABS.findIndex(([k])=>k===tab));
-  const prevTi = typeof window.__ti==="number" ? window.__ti : ti;
-  document.getElementById("tabs").innerHTML = `<span class="pill" style="transform:translateX(${prevTi*100}%)"></span>` + TABS
-    .map(([k,ic])=>`<a href="#${k}" ${tab===k?'aria-current="page"':""}>${icon(ic)}<span>${k==="more"?tx("More","আরও"):k==="explore"?tx("Search","খুঁজুন"):t(k)}</span></a>`).join("");
-  window.__ti=ti;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{const p=document.querySelector("nav.tabs .pill"); if(p) p.style.transform=`translateX(${ti*100}%)`;}));
+  iaUpdateNav(r);
   let html;
-  if(r==="explore") html=viewWarmExplore();
+  if(iaNewRoute(r)) html=iaPage(r);
+  else if(r==="explore") html=viewWarmExplore();
   else if(r==="path") html=npDashShell(viewPath(),"path");
   else if(r==="library") html=npDashShell(npLibrary(),"library");
   else if(r==="saved") html=npDashShell(npLibrary(true),"saved");
@@ -9075,6 +9106,134 @@ document.addEventListener("compositionend",e=>{
   if(e.target.id==="ex-q"){S.q=e.target.value;npRefreshMobileSearch("explore");}
   if(e.target.id==="np-support-search"){npSupportQuery=e.target.value;npRefreshMobileSearch("support");}
 });
+
+// Each route has one primary destination. Related routes remain available as secondary links.
+const IA_GROUPS=[
+ ["home","Home","হোম","home"],["discover","Discover","খুঁজুন","search"],
+ ["path","My Journey","আমার যাত্রা","list"],["support","Get Support","সহায়তা নিন","callh"],
+ ["learn","Learn","শিখুন","book"],["account","My Account","আমার অ্যাকাউন্ট","gear"]
+];
+const IA_TOPICS=[
+ K("Study & Work","পড়াশোনা ও কাজ"),K("Health","স্বাস্থ্য"),K("Rights","অধিকার"),
+ K("Safety","নিরাপত্তা"),K("Money","টাকা"),K("Community","কমিউনিটি")
+];
+function iaTopicLabel(id){return L(IA_TOPICS[id-1]);}
+const IA_ROWS=[];
+function iaRows(group,a){for(const [route,en,bn,desc,bdesc,related=[],topics=[]] of a)
+ IA_ROWS.push({route,group,title:K(en,bn),desc:K(desc,bdesc),related,topics});}
+iaRows("home",[
+ ["home","Home","হোম","Find resources, support and learning in Bangladesh.","বাংলাদেশে সেবা, সহায়তা ও শেখার উপায় খুঁজুন।",["discover","support","learn"]]
+]);
+iaRows("discover",[
+ ["discover","Discover","খুঁজুন","Browse topics and find resources or opportunities.","বিষয় অনুযায়ী সেবা ও সুযোগ খুঁজুন।",["explore","guides","opportunities"]],
+ ["explore","All resources","সব সেবা","Search and filter the resource directory.","সেবার তালিকায় খুঁজুন ও বাছাই করুন।",["guides","support","discover"]],
+ ["guides","Guides","গাইড","Read practical guides on everyday topics.","দৈনন্দিন বিষয়ে ব্যবহারিক গাইড পড়ুন।",["learn","explore"]],
+ ["opportunities","Opportunities","সুযোগ","Find scholarships and training in the directory.","তালিকায় বৃত্তি ও প্রশিক্ষণ খুঁজুন।",["explore","apps","study"],[1]],
+ ["stories","Stories & opportunities","গল্প ও সুযোগ","Browse guides and opportunities or prepare a story draft.","গাইড ও সুযোগ দেখুন অথবা গল্পের খসড়া লিখুন।",["opportunities","library"],[6]],
+ ["health","Health","স্বাস্থ্য","Find health education and care options.","স্বাস্থ্য শিক্ষা ও সেবার উপায় খুঁজুন।",["period","mother","people"],[2]],
+ ["mother","Mother and baby","মা ও শিশু","Explore pregnancy and infant-care information.","গর্ভাবস্থা ও শিশুর যত্নের তথ্য দেখুন।",["health","people"],[2]],
+ ["sick","Common illnesses","সাধারণ অসুখ-বিসুখ","Read care information and signs that need help.","যত্ন ও কখন সাহায্য নিতে হয় জানুন।",["dengue","measles","people"],[2]],
+ ["dengue","Dengue","ডেঙ্গু","Read about dengue symptoms and when to seek care.","ডেঙ্গুর লক্ষণ ও কখন চিকিৎসা নিতে হয় জানুন।",["sick","people"],[2]],
+ ["measles","Measles","হাম","Read about measles and vaccination information.","হাম ও টিকার তথ্য পড়ুন।",["sick","people"],[2]],
+ ["calm","Mental wellbeing","মানসিক সুস্থতা","Explore wellbeing exercises and support options.","মানসিক সুস্থতার অনুশীলন ও সহায়তা দেখুন।",["health","people"],[2]],
+ ["iron","Iron and anaemia","আয়রন ও রক্তস্বল্পতা","Read nutrition and anaemia guidance.","পুষ্টি ও রক্তস্বল্পতার তথ্য পড়ুন।",["health","people"],[2]],
+ ["daily","Everyday help","প্রতিদিনের সাহায্য","Browse practical help for everyday needs.","দৈনন্দিন প্রয়োজনের সহায়তা দেখুন।",["money","people","words"],[6]],
+ ["money","Money safety","টাকা নিরাপদ রাখা","Read guidance on savings and mobile banking.","সঞ্চয় ও মোবাইল ব্যাংকিংয়ের তথ্য পড়ুন।",["scam","g-account","allowances"],[5]],
+ ["allowances","Allowance finder","ভাতা খুঁজুন","Explore government allowance information.","সরকারি ভাতার তথ্য দেখুন।",["check","apps"],[5]],
+ ["wages","Wages and leave","মজুরি ও ছুটি","Read about pay and leave rights.","বেতন ও ছুটির অধিকার জানুন।",["g-rights","legal","money"],[3,5]]
+]);
+iaRows("path",[
+ ["path","My Path","আমার পথ","Keep your plans, steps and progress together.","পরিকল্পনা, ধাপ ও অগ্রগতি একসঙ্গে রাখুন।",["checklists","apps","progress","saved"]],
+ ["saved","Saved resources","সেভ করা সেবা","Open the services you saved on this device.","এই ডিভাইসে সেভ করা সেবা খুলুন।",["library","explore"]],
+ ["checklists","Checklists","চেকলিস্ট","Review steps in your saved plans.","সেভ করা পরিকল্পনার ধাপ দেখুন।",["path","progress","navigator"]],
+ ["apps","Application tracker","আবেদন ট্র্যাকার","Track allowances, scholarships and forms on this device.","এই ডিভাইসে ভাতা, বৃত্তি ও ফর্মের আবেদন রাখুন।",["opportunities","allowances","progress"]],
+ ["progress","Personal progress","নিজের অগ্রগতি","Review progress in your saved plans.","সেভ করা পরিকল্পনার অগ্রগতি দেখুন।",["path","checklists","apps"]],
+ ["check","Check your options","সুযোগ যাচাই","Answer questions to explore possible benefits.","সম্ভাব্য সুবিধা দেখতে প্রশ্নের উত্তর দিন।",["allowances","apps","navigator"]]
+]);
+iaRows("support",[
+ ["support","Get Support","সহায়তা নিন","Find contacts, local services and safety tools.","যোগাযোগ, স্থানীয় সেবা ও নিরাপত্তার টুল খুঁজুন।",["emergency","legal","district","navigator"]],
+ ["people","Support Centre","সহায়তা কেন্দ্র","Find helplines, offices and people who can help.","হেল্পলাইন, অফিস ও সাহায্য করতে পারেন এমন মানুষ খুঁজুন।",["emergency","legal","district","map"]],
+ ["emergency","Emergency contacts","জরুরি যোগাযোগ","Find urgent contact numbers and call when needed.","জরুরি নম্বর খুঁজুন ও প্রয়োজনে কল করুন।",["people","disaster"]],
+ ["legal","Legal assistance","আইনি সহায়তা","Find legal support services and rights information.","আইনি সহায়তা ও অধিকারের তথ্য খুঁজুন।",["g-rights","people","district"]],
+ ["district","District directory","জেলা নির্দেশিকা","Choose a district to find local services.","স্থানীয় সেবা দেখতে জেলা বেছে নিন।",["map","people","legal"]],
+ ["map","Support map","সহায়তার মানচিত্র","Find offices and services by district on the map.","মানচিত্রে জেলা অনুযায়ী অফিস ও সেবা খুঁজুন।",["district","people"]],
+ ["navigator","Safety and situation navigator","পরিস্থিতি অনুযায়ী পথনির্দেশ","Choose your situation to find relevant support and steps.","প্রাসঙ্গিক সহায়তা ও ধাপ পেতে পরিস্থিতি বেছে নিন।",["people","check","path"]],
+ ["disaster","Disaster support","দুর্যোগ সহায়তা","Read cyclone and flood guidance and prepare a checklist.","ঘূর্ণিঝড় ও বন্যার তথ্য পড়ুন এবং চেকলিস্ট তৈরি করুন।",["emergency","people","path"]],
+ ["migrate","Migration support","অভিবাসন সহায়তা","Explore safe work-abroad steps and contacts.","বিদেশে নিরাপদ কাজের ধাপ ও যোগাযোগ দেখুন।",["lang","camread","people"]],
+ ["online","Online safety","অনলাইন নিরাপত্তা","Learn how to protect accounts and handle harassment.","অ্যাকাউন্ট সুরক্ষা ও হয়রানি মোকাবিলার উপায় জানুন।",["scam","g-digital","people"]],
+ ["scam","Scam Checker","প্রতারণা যাচাই","Check warning signs in a message or call.","মেসেজ বা কলের প্রতারণার লক্ষণ যাচাই করুন।",["online","money","people"]],
+ ["ask","Ask an expert","বিশেষজ্ঞকে জিজ্ঞাসা","Find guidance on where to ask for help.","কোথায় সাহায্য চাইবেন জানুন।",["people","bolo"]],
+ ["bolo","Ask and Bolo","বলুন ও খুঁজুন","Describe a need in writing or speech to find relevant help.","লিখে বা বলে প্রয়োজন জানান এবং সহায়তা খুঁজুন।",["navigator","people"]],
+ ["digital","Union Digital Centre","ইউনিয়ন ডিজিটাল সেন্টার","Find help with local digital services.","স্থানীয় ডিজিটাল সেবার সহায়তা খুঁজুন।",["district","g-birthreg"]]
+]);
+iaRows("learn",[
+ ["learn","Learn","শিখুন","Choose a lesson, textbook or learning tool.","পাঠ, পাঠ্যবই বা শেখার টুল বেছে নিন।",["period","study","lang"]],
+ ["period","Period Shikkha","পিরিয়ড শিক্ষা","Learn about menstrual health through short lessons.","ছোট পাঠে মাসিক স্বাস্থ্য সম্পর্কে জানুন।",["period-check","period-group","period-cal","health"],[2]],
+ ["period-check","Period knowledge check","পিরিয়ড জ্ঞান যাচাই","Review menstrual-health learning with questions.","প্রশ্নে মাসিক স্বাস্থ্য সম্পর্কে শেখা যাচাই করুন।",["period","period-group"]],
+ ["period-group","Period group learning","দলীয় পিরিয়ড শিক্ষা","Use the group learning activities.","দলীয় শেখার কার্যক্রম ব্যবহার করুন।",["period","period-check"]],
+ ["period-cal","Period calendar","পিরিয়ড ক্যালেন্ডার","Record period days privately on this device.","এই ডিভাইসে ব্যক্তিগতভাবে মাসিকের দিন লিখুন।",["period","settings-privacy"]],
+ ["study","Textbooks","পাঠ্যবই","Choose a class and open its textbooks.","শ্রেণি বেছে পাঠ্যবই খুলুন।",["tutor","lang"]],
+ ["tutor","Tutor","শিক্ষক","Choose a class and practise subjects with explanations.","শ্রেণি বেছে ব্যাখ্যাসহ বিষয় অনুশীলন করুন।",["study","progress"]],
+ ["lang","Language learning","ভাষা শেখা","Choose a language and work through lessons.","ভাষা বেছে পাঠগুলো অনুশীলন করুন।",["camread","study","progress"]],
+ ["camread","Camera Reading","ছবি তুলে পড়ুন","Read writing from a photo with the camera or gallery.","ক্যামেরা বা গ্যালারির ছবি থেকে লেখা পড়ুন।",["lang","words"]],
+ ["words","Hard words","কঠিন শব্দ","Look up plain-language explanations of official terms.","সরকারি ও আইনি শব্দের সহজ ব্যাখ্যা দেখুন।",["g-rights","legal","learn"]]
+]);
+iaRows("account",[
+ ["account","My Account","আমার অ্যাকাউন্ট","Manage this device's profile, settings and privacy.","এই ডিভাইসের প্রোফাইল, সেটিংস ও গোপনীয়তা দেখুন।",["profile","settings","library"]],
+ ["profile","Device profile","ডিভাইসের প্রোফাইল","Set an optional name on this device.","এই ডিভাইসে চাইলে নাম দিন।",["settings","account"]],
+ ["settings","Settings","সেটিংস","Adjust display, voice and app preferences.","প্রদর্শন, কণ্ঠ ও অ্যাপের পছন্দ বদলান।",["settings-language","settings-accessibility","settings-privacy"]],
+ ["settings-language","Language","ভাষা","Choose Bangla or English.","বাংলা বা ইংরেজি বেছে নিন।",["settings","settings-accessibility"]],
+ ["settings-accessibility","Accessibility","সহজ ব্যবহার","Adjust text, contrast, motion and voice settings.","লেখা, কনট্রাস্ট, নড়াচড়া ও কণ্ঠের সেটিংস বদলান।",["settings","settings-language"]],
+ ["settings-privacy","Privacy and data","গোপনীয়তা ও তথ্য","Review local data and privacy controls.","স্থানীয় তথ্য ও গোপনীয়তার নিয়ন্ত্রণ দেখুন।",["settings","period-cal","path"]],
+ ["library","Saved library","সেভ করা লাইব্রেরি","Open saved guides and services.","সেভ করা গাইড ও সেবা খুলুন।",["saved","explore","path"]],
+ ["about","About NariPath","নারীপথ সম্পর্কে","Read how NariPath works and where information comes from.","নারীপথ কীভাবে কাজ করে ও তথ্যের উৎস জানুন।",["settings","gaps"]],
+ ["gaps","Coverage and limitations","তথ্যের সীমাবদ্ধতা","See which areas still need coverage.","কোন বিষয়ে আরও তথ্য দরকার দেখুন।",["about","explore"]]
+]);
+// Preserve earlier topic URLs and route families.
+function iaRecord(r){
+ const exact=IA_ROWS.find(x=>x.route===r);if(exact)return exact;
+ if(/^topic-[1-6]$/.test(r))return {group:"discover",title:IA_TOPICS[+r.slice(6)-1],desc:CATS.find(c=>c.id===+r.slice(6)).d,related:["discover","explore"]};
+ if(r.startsWith("g-")){const g=guideById(r.slice(2));return {group:"discover",title:g?.title||K(r,r),desc:g?.intro||K("",""),related:["guides","explore","support"]};}
+ if(r.startsWith("r-")){const x=byId(r.slice(2));return {group:"discover",title:x?.name||K(r,r),desc:x?.desc||K("",""),related:["explore","support"]};}
+ if(/^area-[13456]$/.test(r)){const c=CATS.find(x=>x.id===+r.slice(5));return {group:"discover",title:c.t,desc:c.d,related:["discover","explore","support"]};}
+ if(r.startsWith("tutor-")){
+  const [,sid,tid]=r.split("-"),s=TUTOR_SUBJECTS.find(x=>x.id===sid),t=s?.topics.find(x=>x.id===tid);
+  return {group:"learn",title:t?.t||s?.t||K("Tutor","শিক্ষক"),desc:K("Practise questions and review explanations.","প্রশ্ন অনুশীলন করে ব্যাখ্যা দেখুন।"),related:["tutor","study"]};
+ }
+ if(r.startsWith("lang-")){
+  const [,code,unit]=r.split("-"),l=LANGS.find(x=>x.code===code),u=LANG_UNITS[+unit-1];
+  return {group:"learn",title:u?K(u.en,u.bn):l?.name||K("Language learning","ভাষা শেখা"),desc:l?.note||K("Choose a language lesson.","ভাষার পাঠ বেছে নিন।"),related:["lang"]};
+ }
+ if(r.startsWith("period-")){const l=PS_LESSONS.find(x=>x.id===r.slice(7));return {group:"learn",title:l?.t||K("Period Shikkha","পিরিয়ড শিক্ষা"),desc:K("Read the lesson and review your learning.","পাঠ পড়ে শেখা ঝালিয়ে নিন।"),related:["period","period-check"]};}
+ if(r==="more"||r==="tools")return {group:"home",related:[]};
+ return null;
+}
+function iaGroup(r){return iaRecord(r)?.group||"home";}
+function iaTitle(r){const x=iaRecord(r);return x?.title?L(x.title):r;}
+
+function iaLink(r,label,cls=""){return `<a class="${cls}" href="#${esc(r)}">${label||iaTitle(r)}</a>`;}
+function iaCard(r){
+ const x=iaRecord(r);if(!x)return "";
+ return `<a class="ia-card" href="#${esc(r)}"><b>${L(x.title)}</b><span>${L(x.desc)}</span></a>`;
+}
+function iaCards(routes){return `<div class="ia-cards">${routes.map(iaCard).join("")}</div>`;}
+function iaUpdateNav(r){
+ const group=["more","tools"].includes(r)?"menu":iaGroup(r), top=document.querySelector(".np-topnav"), tabs=document.getElementById("tabs");
+ if(top)top.innerHTML=IA_GROUPS.map(([id,en,bn,ic])=>`<a href="#${id}" ${group===id?'aria-current="page"':""}>${icon(ic)}<span>${tx(en,bn)}</span></a>`).join("");
+ const mobile=IA_GROUPS.slice(0,3).concat([["more","Menu","মেনু","more"]]);
+ tabs.innerHTML=mobile.map(([id,en,bn,ic])=>`<a href="#${id}" ${(id==="more"?["support","learn","account","menu"].includes(group):group===id)?'aria-current="page"':""}>${icon(ic)}<span>${tx(en,bn)}</span></a>`).join("");
+}
+function iaHeading(r){const x=iaRecord(r);return `<header class="ia-heading"><h1>${L(x.title)}</h1><p>${L(x.desc)}</p></header>`;}
+function iaGroupPage(r,group){
+ return iaHeading(r)+iaCards(IA_ROWS.filter(x=>x.group===group&&x.route!==r&&!x.route.startsWith("settings-")).map(x=>x.route));
+}
+function iaNewRoute(r){return ["discover","support","account","more","guides","opportunities","legal","emergency","checklists","progress"].includes(r)||/^topic-[1-6]$/.test(r)||r.startsWith("settings-");}
+function iaPage(r){
+ if(typeof iaRichPage==="function")return iaRichPage(r);
+ if(r==="more")return `<header class="ia-heading"><h1>${tx("Menu","মেনু")}</h1></header>`+iaCards(["support","learn","account"]);
+ if(r.startsWith("settings-"))return viewSettings();
+ const group=iaRecord(r)?.group;return group?iaGroupPage(r,group):viewHome();
+}
 
 if(route()==="navigator") location.hash="home";
 render();
