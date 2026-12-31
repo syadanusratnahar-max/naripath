@@ -95,6 +95,12 @@ async function main(){
         await home();
         if(mobile){await tap('nav.tabs a[href="#more"]');await tap('a.ia-card[href="#learn"]');}
         else await tap('nav.np-topnav a[href="#learn"]');
+        if(mobile){
+          assert.ok(await evaluate("document.querySelector('.phone-section-switch [aria-current=page]')?.getAttribute('href')==='#learn'"));
+          await tap('.phone-section-switch a[href="#account"]');await at('account');
+          await tap('.phone-section-switch a[href="#support"]');await at('support');
+          await tap('.phone-section-switch a[href="#learn"]');
+        }
         await at('learn');await tap('.ia-card[href="#lang"]');await at('lang');
         await tap('a[href="#lang-ar"]');await at('lang-ar');await tap('a[href="#lang-ar-1"]');await at('lang-ar-1');
         await tap('[data-lgquiz]');assert.ok(await evaluate("!!S.lq"));
