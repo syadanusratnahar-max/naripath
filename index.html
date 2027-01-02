@@ -2572,6 +2572,66 @@ main#view [id^="set-"],main#view [id^="path-"],main#view [id^="plan-"]{scroll-ma
  .np-quick-actions{gap:7px!important}
 }
 
+/* NariPath heritage artwork. Text stays on a solid, high-contrast surface. */
+.heritage-hero{display:grid;grid-template-columns:minmax(0, .95fr) minmax(0,1.05fr);
+ overflow:hidden;border:1px solid #d7ab98;border-radius:22px;background:#f7dfce;color:#402c38;min-width:0}
+.heritage-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;
+ padding:clamp(20px,3vw,42px);min-width:0}
+.heritage-copy h1,.heritage-copy p{margin:0!important}
+.heritage-copy h1{color:#57263a;line-height:1.12}
+.heritage-copy .ia-kicker{color:#74283f}
+.heritage-copy>p:not(.ia-kicker){color:#563e43}
+.heritage-copy .ia-home-search{margin:4px 0 0!important;background:#fff6eb;border-color:#c79f91}
+.heritage-copy .ia-links a{background:#fff0e3;color:#74283f;border-color:#cda291}
+.heritage-scene{position:relative;min-width:0;align-self:stretch;overflow:hidden;background:#f7dfce}
+.heritage-scene>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.heritage-scene::after{content:"";position:absolute;inset:8px;pointer-events:none;
+ border:1px dashed #fff0d8;border-radius:12px;opacity:.8}
+.heritage-seal{position:absolute;right:14px;top:14px;width:27px;height:27px;pointer-events:none;
+ background:url("./assets/heritage/alpana.svg") center/contain no-repeat;opacity:.72;
+ animation:heritage-bloom 14s ease-in-out infinite}
+@keyframes heritage-bloom{0%,100%{transform:rotate(0deg)}50%{transform:rotate(8deg)}}
+.ia-topic.heritage-topic{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;
+ overflow:hidden;min-width:0;min-height:0}
+.heritage-topic img{display:block;width:100%;height:auto;aspect-ratio:26 / 15;object-fit:cover}
+.heritage-topic b{display:flex;align-items:center;min-height:44px;padding:8px 10px;line-height:1.3}
+.heritage-topic:hover,.heritage-topic:focus-visible{border-color:var(--primary)}
+.heritage-topic-heading{display:flex;align-items:center;gap:14px}
+.heritage-topic-heading>img{width:clamp(70px,15vw,130px);aspect-ratio:26 / 15;object-fit:cover;border-radius:12px;flex:none}
+.ia-block>h2::before,.ia-section-title>h2::before{content:"";display:inline-block;vertical-align:-.12em;
+ width:.85em;height:.85em;margin-right:.38em;background:url("./assets/heritage/alpana.svg") center/contain no-repeat;opacity:.72}
+main#view>.ia-heading:not(.heritage-topic-heading),.ia-split>section{position:relative;padding-right:48px}
+main#view>.ia-heading:not(.heritage-topic-heading)::after,.ia-split>section::after{content:"";position:absolute;
+ right:4px;top:6px;width:32px;height:32px;pointer-events:none;opacity:.25;
+ background:url("./assets/heritage/alpana.svg") center/contain no-repeat}
+@media(min-width:701px){
+ .ia-cards>.ia-card{position:relative}
+ .ia-cards>.ia-card::after{content:"";position:absolute;right:9px;top:9px;width:15px;height:15px;
+  background:url("./assets/heritage/alpana.svg") center/contain no-repeat;opacity:.3;pointer-events:none}
+}
+.np-topnav a[aria-current="page"]{position:relative}
+.np-topnav a[aria-current="page"]::after{content:"";position:absolute;bottom:1px;left:12%;right:12%;
+ border-bottom:1px dashed currentColor;opacity:.65;pointer-events:none}
+@media(max-width:900px){
+ .heritage-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .heritage-copy{padding:18px}
+}
+@media(max-width:700px){
+ .heritage-hero{grid-template-columns:minmax(0,1fr);border-radius:17px}
+ .heritage-copy{padding:16px;gap:8px}
+ .heritage-scene{height:auto;aspect-ratio:760 / 470}
+ .heritage-scene>img{object-position:center}
+ .heritage-scene::after{inset:5px}
+ .heritage-seal{width:20px;height:20px;right:9px;top:9px}
+ .heritage-topic b{font-size:.9rem;padding:6px 9px}
+}
+@media(prefers-reduced-motion:reduce){.heritage-seal{animation:none}}
+@media(forced-colors:active){
+ .heritage-seal,.ia-block>h2::before,.ia-section-title>h2::before,
+ main#view>.ia-heading::after,.ia-split>section::after,.ia-cards>.ia-card::after{display:none}
+ .heritage-hero,.heritage-topic{border:1px solid CanvasText}
+}
+
 </style>
 </head>
 <body>
@@ -9413,19 +9473,27 @@ function iaTasks(){
  <div class="ia-task-grid">${IA_TASKS.map(([id,en,bn,q,r])=>r?iaLink(r,tx(en,bn),"ia-task"):
   `<button class="ia-task" type="button" data-ia-query="${esc(q)}">${tx(en,bn)}</button>`).join("")}</div></section>`;
 }
+
 function iaTopics(){
  return `<section class="ia-block"><h2>${tx("Browse by topic","বিষয় অনুযায়ী দেখুন")}</h2>
- <div class="ia-topics">${PILLARS.map(p=>`<a class="ia-topic" href="#topic-${p.id}">${icon(p.icon)}<b>${iaTopicLabel(p.id)}</b></a>`).join("")}</div></section>`;
+ <div class="ia-topics">${PILLARS.map(p=>`<a class="ia-topic heritage-topic" href="#topic-${p.id}">
+ <img src="./assets/heritage/topic-${p.id}.svg" alt="" width="260" height="150" loading="lazy" decoding="async">
+ <b>${iaTopicLabel(p.id)}</b></a>`).join("")}</div></section>`;
 }
+
 function iaSearchForm(){
  return `<form class="search ia-home-search" id="home-search" role="search">${icon("search")}<input id="home-q" type="search" required placeholder="${tx("Search resources or tools","সেবা বা টুল খুঁজুন")}" aria-label="${tx("Search NariPath","নারীপথে খুঁজুন")}"><button class="btn primary" type="submit">${tx("Search","খুঁজুন")}</button></form>`;
 }
+
 function iaHome(){
  const picks=[byId("ugc1"),byId("hb16263"),guideById("rights"),guideById("career")].filter(Boolean);
- return `<section class="ia-welcome"><p class="ia-kicker">${tx("Welcome to NariPath","নারীপথে স্বাগতম")}</p>
+ return `<section class="heritage-hero">
+ <div class="heritage-copy"><p class="ia-kicker">${tx("Welcome to NariPath","নারীপথে স্বাগতম")}</p>
  <h1>${tx("Find resources, learning and support","সেবা, শেখা ও সহায়তা খুঁজুন")}</h1>
  <p>${tx("Explore practical information and services for your next step in Bangladesh.","বাংলাদেশে পরবর্তী পদক্ষেপের জন্য ব্যবহারিক তথ্য ও সেবা খুঁজুন।")}</p>
- ${iaSearchForm()}<div class="ia-links">${iaLink("district",tx("Find support near you","কাছাকাছি সহায়তা খুঁজুন"))}</div></section>
+ ${iaSearchForm()}<div class="ia-links">${iaLink("district",tx("Find support near you","কাছাকাছি সহায়তা খুঁজুন"))}</div></div>
+ <div class="heritage-scene"><img src="./assets/heritage/hero.svg" alt="" width="760" height="470" fetchpriority="high" decoding="async">
+ <span class="heritage-seal" aria-hidden="true"></span></div></section>
  ${iaTopics()}
  <section class="ia-block"><div class="ia-section-title"><h2>${tx("Suggested resources","প্রস্তাবিত সেবা")}</h2>${iaLink("explore",tx("All resources","সব সেবা"))}</div>
  <div class="ia-cards">${picks.map(x=>x.name?npResourceCard(x):npGuideCard(x)).join("")}</div></section>
@@ -9439,7 +9507,7 @@ function iaTopicPage(id){
  const p=PILLARS.find(x=>x.id===id);if(!p)return iaRichPage("discover");
  const rows=(IA_TOPIC_LINKS[id]||[]).map(route=>({route}));
  const gs=GUIDES.filter(g=>g.p===id);
- return `<header class="ia-heading"><p class="ia-kicker">${tx("Discover","খুঁজুন")}</p><h1>${iaTopicLabel(id)}</h1><p>${L(CATS.find(c=>c.id===id).d)}</p></header>
+ return `<header class="ia-heading heritage-topic-heading"><div><p class="ia-kicker">${tx("Discover","খুঁজুন")}</p><h1>${iaTopicLabel(id)}</h1><p>${L(CATS.find(c=>c.id===id).d)}</p></div><img src="./assets/heritage/topic-${id}.svg" alt="" width="260" height="150" decoding="async"></header>
  <div class="ia-links"><button class="ia-action" type="button" data-ia-category="${id}">${tx("Browse resources in this topic","এই বিষয়ের সেবা দেখুন")}</button></div>
  ${rows.length?`<section class="ia-block"><h2>${tx("Tools and guidance","টুল ও নির্দেশিকা")}</h2>${iaCards(rows.map(x=>x.route))}</section>`:""}
  ${gs.length?`<section class="ia-block"><h2>${tx("Related guides","সম্পর্কিত গাইড")}</h2><div class="ia-cards">${gs.map(npGuideCard).join("")}</div></section>`:""}
