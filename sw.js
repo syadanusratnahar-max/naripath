@@ -3,7 +3,7 @@
    Voice recordings live in their own cache so app updates don't make people download them again;
    bundle file names change whenever their content changes.
    Only same-origin files are handled; NariPath makes no third-party requests. */
-const CACHE = "naripath-v33";
+const CACHE = "naripath-v34";
 const VOICE = "naripath-voice";
 const OCR = "naripath-ocr";   // camera reading engine and language packs, kept across app updates
 const FONTS = [
@@ -11,7 +11,8 @@ const FONTS = [
   "hind-siliguri-latin-400-normal", "hind-siliguri-latin-500-normal", "hind-siliguri-latin-600-normal", "hind-siliguri-latin-700-normal",
   "tiro-bangla-bengali-400-normal", "tiro-bangla-latin-400-normal"
 ].map(f => "./fonts/" + f + ".woff2");
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"].concat(FONTS);
+const HERITAGE = ["hero", "topic-1", "topic-2", "topic-3", "topic-4", "topic-5", "topic-6", "alpana"].map(n => "./assets/heritage/" + n + ".svg");
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"].concat(FONTS, HERITAGE);
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
